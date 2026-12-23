@@ -120,6 +120,9 @@ dl{margin:0}dl div{display:flex;justify-content:space-between;gap:20px;padding:9
 dl div.t{color:#fff;font-weight:700}dd{margin:0;font-variant-numeric:tabular-nums}
 blockquote{margin:0;font-size:22px;line-height:1.35}
 cite{display:block;font-style:normal;font-size:16px;color:var(--rose);margin-top:12px}
+#map{position:relative;height:clamp(340px,46vw,580px);margin-top:clamp(40px,6vw,80px)!important;border-radius:24px;overflow:hidden;background:var(--deep);clip-path:inset(0 calc(var(--m,0)*18%) round 24px)}
+#map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#map div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:24px;font-size:20px}
 footer{margin-top:clamp(50px,7vw,100px)!important;padding-top:20px;border-top:1px solid #e2b9bd38;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;color:var(--rose);font-size:15px}
 @media(max-width:820px){.ct{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,::before{transition:none!important}}
@@ -212,6 +215,7 @@ footer{margin-top:clamp(50px,7vw,100px)!important;padding-top:20px;border-top:1p
   <div><h3>Program</h3><dl id="hrs"></dl></div>
   <div><h3>Ce spun clienții</h3><blockquote>„Foarte ok, și ca timp de așteptare, și ca preț.”</blockquote><cite>Recenzie pe Google</cite></div>
  </div>
+ <div id="map"><div><span>Strada Durău 127A, Sector 1, București</span><a class="btn" href="https://maps.app.goo.gl/qPLpstqeBqZqDAxj8" target="_blank" rel="noopener">Vezi în Google Maps</a></div></div>
  <footer><span>Auto Total Activ SRL, CUI 28508867</span><a href="despre.html">Despre noi</a><span>Întreținere și reparații auto din 2011</span></footer>
 </section>
 </main>
@@ -248,6 +252,11 @@ $$('#list button').forEach((b,i)=>{const go=()=>{tx=S[i][2];ty=S[i][3];pick(i)};
 const car=$('#car');
 const over=e=>{const r=car.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*1000;ty=(e.clientY-r.top)/r.height*350;let m=0,d=1e9;S.forEach((s,i)=>{const q=Math.hypot(s[2]-tx,s[3]-ty);if(q<d){d=q;m=i}});pick(m)};
 car.onpointermove=over;car.onpointerdown=over;pick(0);
+
+/* harta Google; unde e blocata ramane adresa cu link */
+{const f=document.createElement('iframe');f.title='Harta: Auto Total Activ, Strada Durău 127A';f.loading='lazy';f.allowFullscreen=true;f.referrerPolicy='no-referrer-when-downgrade';
+document.addEventListener('securitypolicyviolation',e=>{if(/frame|child/.test(e.effectiveDirective))f.remove()});
+f.src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2200!2d26.0326952!3d44.4931483!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b20396353ffd79%3A0x25f41a0cf3798338!2sAuto%20Total%20Activ!5e0!3m2!1sro!2sro';$('#map').append(f)}
 
 /* programare */
 $('#chips').innerHTML=[...S.map(s=>s[0]),'Nu știu, se aude ceva'].map((s,i)=>`<label><input type="checkbox" id="c${i}" value="${s}" ${i===1?'checked':''}><span>${s}</span></label>`).join('');
@@ -416,9 +425,10 @@ const frame=now=>{
  if(y<innerHeight&&!calm)for(const l of L){const r=l.e.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-mx,r.top+r.height/2-my),g=mx<0?104:mix(125,80,cl(d/420));l.w+=(g-l.w)*.09;l.e.style.setProperty('--w',l.w.toFixed(1))}
  const wr=work.getBoundingClientRect();
  if(wr.top<innerHeight&&wr.bottom>0){work.style.setProperty('--c',calm?0:cl(wr.top/innerHeight).toFixed(3));lx=mix(lx,tx,calm?1:.09);ly=mix(ly,ty,calm?1:.09);for(const c of[$lc,$ring]){c.setAttribute('cx',lx.toFixed(1));c.setAttribute('cy',ly.toFixed(1))}}
+ if(!calm){const b=$map.getBoundingClientRect();if(b.top<innerHeight&&b.bottom>0)$map.style.setProperty('--m',cl((b.top/innerHeight-.45)/.55).toFixed(3))}
  hd.classList.toggle('dk',wr.top<30&&wr.bottom>50);hd.classList.toggle('sc',y>40);
  requestAnimationFrame(frame)};
-const $$S=$$('.st'),$lc=$('#lc'),$ring=$('#ring');
+const $$S=$$('.st'),$lc=$('#lc'),$ring=$('#ring'),$map=$('#map');
 if(calm)L.forEach(l=>l.e.style.setProperty('--w',l.w));
 requestAnimationFrame(frame);
 }
