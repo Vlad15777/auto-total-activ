@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4b0b19">
+<title>Despre Auto Total Activ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap">
+<style>
+:root{color-scheme:dark;--wine:#4b0b19;--deep:#2c050e;--silver:#dfe1e4;--ink:#22060c;--pale:#f6eeee;--rose:#e2b9bd;--red:#ff4a36}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wine);color:var(--pale);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.in{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in>*{max-width:1240px;margin-inline:auto}
+h1,h2,h3,p{margin:0}a{color:inherit}
+h1{font-size:clamp(54px,9vw,132px);line-height:.88;font-weight:750;letter-spacing:-.035em;font-stretch:108%;margin-left:-.04em}
+h2{font-size:clamp(32px,4.6vw,56px);line-height:1.04;font-weight:650;font-stretch:112%;letter-spacing:-.02em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;border:1.5px solid currentColor;font-weight:600;text-decoration:none;transition:background .35s,color .35s}
+.btn.f{background:var(--red);border-color:var(--red);color:var(--deep)}
+@media(hover:hover){.btn:hover{background:var(--pale);border-color:var(--pale);color:var(--ink)}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;height:0;transition:color .3s}header.dk{color:var(--ink)}
+
+header::before{content:"";position:absolute;inset:0 0 auto;height:76px;max-width:none;z-index:-1;background:#4b0b19e6;opacity:0;transition:opacity .3s,background .3s}header.sc::before{opacity:1}header.dk::before{background:#dfe1e4f0}
+header>div{display:flex;align-items:center;gap:28px;height:76px}
+header a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+header .br{font-weight:700;font-stretch:118%;margin-right:auto}
+header nav{display:flex;gap:26px}
+header nav a{background:linear-gradient(currentColor,currentColor) 0 72%/0 1.5px no-repeat;transition:background-size .4s}
+header nav a:hover,header nav [aria-current]{background-size:100% 1.5px}
+header .tel{font-weight:650}
+@media(max-width:820px){header>div{gap:16px}header nav a:not(.ab){display:none}}
+@media(max-width:420px){header{font-size:15px}}
+#top{position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:radial-gradient(ellipse 60% 62% at 70% 50%,#8d1c31,#4b0b19 72%)}
+#stage canvas{display:block;width:100%;height:100%}
+#say{margin-top:-100vh;margin-top:-100lvh;position:relative}
+.st{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.st>div{width:100%}.st p{max-width:440px;margin-top:26px;font-size:19px}
+.st h2{max-width:480px}
+@media(max-width:820px){#stage{background:radial-gradient(ellipse 100% 42% at 50% 40%,#8d1c31,#4b0b19 78%)}
+ .st{justify-content:flex-end}.st>div{padding:110px 0 40px}.st:first-child{justify-content:space-between}.st:first-child>div:last-child{padding-top:0}
+ .st+.st{padding:0}.st+.st>div{padding:110px max(5vw,16px) 40px;background:linear-gradient(#4b0b1900,#4b0b19 90px)}.st p{font-size:17px;margin-top:16px}}
+#how{position:relative;z-index:2;background:var(--silver);color:var(--ink);padding-block:clamp(96px,11vw,160px);border-radius:50% 50% 0 0/calc(var(--c,1)*11vw) calc(var(--c,1)*11vw) 0 0}
+#how ul{list-style:none;padding:0;margin-top:clamp(32px,5vw,70px)}
+#how li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:10px 60px;align-items:baseline;padding:28px 0;border-top:1.5px solid #22060c40;position:relative}
+#how li::before{content:"";position:absolute;left:0;top:-2px;width:100%;height:4px;background:#b3182c;transform:scaleX(var(--s,1));transform-origin:left}
+h3{font-size:clamp(25px,3.2vw,40px);line-height:1.1;font-weight:650;letter-spacing:-.015em}
+#how li p{color:#4a2a31;font-size:18px;max-width:56ch}
+@media(max-width:820px){#how li{grid-template-columns:minmax(0,1fr)}}
+#love{background:var(--deep);padding-block:clamp(96px,13vw,200px)}
+#love p{font-size:clamp(29px,5vw,66px);line-height:1.14;font-weight:600;letter-spacing:-.02em}
+#love i{font-style:normal;color:color-mix(in srgb,#fff calc(var(--k,1)*100%),#a8707a)}
+#end{padding-block:clamp(96px,9vw,130px) 40px}
+#end>p{margin-top:16px;color:var(--rose)}
+footer{margin-top:clamp(50px,7vw,100px)!important;padding-top:20px;border-top:1px solid #e2b9bd38;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;color:var(--rose);font-size:15px}
+#cur{position:fixed;inset:0;z-index:50;background:var(--red);pointer-events:none;clip-path:inset(0 0 100% 0);animation:up .8s cubic-bezier(.7,0,.2,1)}
+#cur.go{animation:none;clip-path:inset(0);transition:clip-path .45s cubic-bezier(.7,0,.2,1)}
+@keyframes up{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="in"><div>
+ <a class="br" href="index.html">Auto Total Activ</a>
+ <nav aria-label="Principal"><a href="index.html#work">Lucrări</a><a class="ab" href="despre.html" aria-current="page">Despre</a><a href="index.html#book">Programare</a><a href="index.html#contact">Contact</a></nav>
+ <a class="tel" href="tel:+40740231693">0740 231 693</a>
+</div></header>
+<main>
+<section id="top">
+ <div id="stage" aria-hidden="true"></div>
+ <div id="say">
+  <div class="st in"><div><h1>Ne place<br>ce facem</h1></div><div><p>Suntem Auto Total Activ, service auto în București. Lucrăm cu mâinile, cu urechea și cu răbdare, pentru că o mașină bine făcută se simte de la primul kilometru.</p></div></div>
+  <div class="st in"><div><h2>Strâns cum trebuie, verificat încă o dată</h2><p>Firma există din 2011. De atunci, regula a rămas aceeași: o lucrare e gata când am urca și noi la volan fără să stăm pe gânduri.</p></div></div>
+ </div>
+</section>
+<section id="how" class="in">
+ <h2>Cum arată profesionalismul la noi</h2>
+ <ul>
+  <li><h3>Ascultăm întâi</h3><p>Tu îți cunoști mașina cel mai bine. Ne spui ce auzi, ce simți și când se întâmplă, iar de acolo pornește verificarea.</p></li>
+  <li><h3>Căutăm cauza</h3><p>O piesă schimbată la ghici costă de două ori. Preferăm să înțelegem de ce s-a stricat, nu doar ce s-a stricat.</p></li>
+  <li><h3>Nu ne grăbim</h3><p>Fiecare șurub își are strângerea lui și fiecare lucrare, timpul ei. Lucrăm cu grijă, chiar și acolo unde nu se vede.</p></li>
+  <li><h3>Vorbim pe înțeles</h3><p>Îți explicăm ce are mașina în cuvinte simple, ca să poți hotărî liniștit ce faci mai departe.</p></li>
+ </ul>
+</section>
+<section id="love" class="in"><p>Ne place momentul în care zgomotul dispare, motorul toarce egal și omul pleacă zâmbind. Pentru clipa asta ne murdărim pe mâini în fiecare zi.</p></section>
+<section id="end" class="in">
+ <h2>Hai să ne cunoaștem</h2>
+ <p>Strada Durău 127A, Sector 1, București</p>
+ <div class="cta"><a class="btn f" href="tel:+40740231693">Sună la 0740 231 693</a><a class="btn" href="index.html#book">Fă o programare</a></div>
+ <footer><span>Auto Total Activ SRL, CUI 28508867</span><a href="index.html">Înapoi la prima pagină</a></footer>
+</section>
+</main>
+<div id="cur"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl=v=>Math.min(1,Math.max(0,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
+$$('a[href*=".html"]').forEach(a=>a.onclick=e=>{if(calm||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();$('#cur').classList.add('go');setTimeout(()=>location.href=a.href,470)});
+addEventListener('pageshow',e=>e.persisted&&$('#cur').classList.remove('go'));
+const lp=$('#love p');lp.innerHTML=lp.textContent.split(' ').map(w=>`<i>${w}</i>`).join(' ');const words=$$('#love i'),li=$$('#how li');
+let lenis=null;try{if(!calm&&window.Lenis)lenis=new Lenis({lerp:.1})}catch(e){}
+let mx=0,my=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}});
+let gl=null;try{gl=build()}catch(e){console.warn(e)}
+function build(){
+ const T=THREE,R=new T.WebGLRenderer({antialias:true,alpha:true});R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.85;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;$('#stage').append(R.domElement);
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.5,80),C=x=>new T.Color(x).convertSRGBToLinear();
+ const ev=new T.Scene();ev.background=C('#1c1d21');const lb=(w,h,x,y,z,c,k)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:C(c).multiplyScalar(k),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);ev.add(m)};
+ lb(9,3,0,8,4,'#ffffff',8);lb(1.6,9,-8,1,5,'#fff4f0',7);lb(1,8,7,2,5,'#ffd0c8',6);lb(8,2,0,-7,4,'#8a3542',2);lb(2.4,6,3,1,10,'#ffffff',1.6);
+ sc.environment=new T.PMREMGenerator(R).fromScene(ev,.03).texture;
+ const sun=new T.DirectionalLight(0xffffff,1.5);sun.position.set(-3,6,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:25});sun.shadow.bias=-.001;sun.shadow.normalBias=.02;sc.add(sun);
+ const M=(c,m,r)=>new T.MeshStandardMaterial({color:C(c),metalness:m,roughness:r}),chr=M('#dfe2e7',1,.16),sat=M('#9ea2aa',1,.42),red=M('#e8301f',.3,.3),dk=M('#4a4d55',1,.38);
+ const root=new T.Group(),key=new T.Group(),bolt=new T.Group();sc.add(root);root.add(bolt,key);
+ const add=(g,s,d,b,m,z)=>{const o=new T.Mesh(new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:5,curveSegments:48}),m);o.position.z=z;o.castShadow=o.receiveShadow=true;g.add(o);return o};
+ const poly=(n,f,P=T.Shape)=>{const s=new P();for(let i=0;i<n;i++){const[r,a]=f(i);s[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}s.closePath();return s},TAU=Math.PI*2;
+ // inel cu 12 colturi
+ const ring=new T.Shape();ring.absarc(0,0,1.02,0,TAU);ring.holes.push(poly(24,i=>[i%2?.66:.735,-i/24*TAU],T.Path));add(key,ring,.42,.05,chr,-.21);
+ // maner cu canal
+ const bar=(x0,x1,w0,w1)=>{const s=new T.Shape();s.moveTo(x0,-w0);s.lineTo(x1,-w1);s.lineTo(x1,w1);s.lineTo(x0,w0);s.closePath();return s};
+ add(key,bar(.85,5.3,.4,.33),.2,.06,chr,-.1);
+ const gr=new T.Shape();gr.moveTo(1.7,-.17);gr.lineTo(4.5,-.14);gr.absarc(4.5,0,.14,-Math.PI/2,Math.PI/2);gr.lineTo(1.7,.17);gr.absarc(1.7,0,.17,Math.PI/2,Math.PI*1.5);add(key,gr,.02,.008,red,.155);
+ // capat fix, inclinat la 15 grade
+ const jaw=new T.Shape(),g=.62,r=1.2,a0=Math.asin(g/r);jaw.moveTo(Math.cos(a0)*r,g);jaw.absarc(0,0,r,a0,TAU-a0,false);jaw.lineTo(0,-g);jaw.lineTo(-.32,-g*.55);jaw.lineTo(-.32,g*.55);jaw.lineTo(0,g);jaw.closePath();const jm=add(key,jaw,.34,.05,chr,-.17);jm.position.x=6;jm.rotation.z=.26;
+ // surub
+ add(bolt,poly(6,i=>[.63,i/6*TAU]),.5,.04,red,-.22);const cy=(r,l,z,m)=>{const o=new T.Mesh(new T.CylinderGeometry(r,r,l,64),m);o.rotation.x=Math.PI/2;o.position.z=z;o.castShadow=o.receiveShadow=true;bolt.add(o)};
+ cy(.42,.06,.33,dk);cy(1.25,.1,-.42,sat);cy(.36,2.4,-1.6,sat);for(let i=0;i<17;i++){const t=new T.Mesh(new T.TorusGeometry(.37,.035,10,48),dk);t.position.z=-.7-i*.125;bolt.add(t)}
+ let W,H,mob;const size=()=>{const b=$('#stage');W=b.clientWidth;H=b.clientHeight;mob=W<=820;R.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.75:2));R.setSize(W,H,false);cam.aspect=W/H;cam.setViewOffset(W,H,mob?0:-W*.2,mob?H*.05:0,W,H);cam.updateProjectionMatrix()};new ResizeObserver(size).observe($('#stage'));size();
+ let px=0,py=0,T0=calm?9:0;
+ return(p,dt)=>{T0+=dt;px+=(mx-px)*.05;py+=(my-py)*.05;const q=1-Math.pow(1-cl(T0/1.6),4);
+  // trei strangeri: cheia trage, apoi se intoarce singura
+  const n=p*3,i=Math.floor(Math.min(n,2.999)),f=n-i,pull=ease(cl(f/.62)),back=ease(cl((f-.68)/.32));
+  key.rotation.z=(mob?.74:.84)-pull*.8+back*.8+(1-q)*2.4;key.position.z=Math.sin(back*Math.PI)*.75+(1-q)*4;bolt.rotation.z=-(i+pull)*.8+.12;bolt.position.z=-(i+pull)*-.0;
+  root.rotation.set(-.42+py*.25,-.5+px*.5+p*.25,0);root.position.set(mob?-2.05:-1.7,mob?-2.1:-2.15,0);
+  const half=mob?3.35/Math.min(cam.aspect,.72):4.5*Math.max(1,1.3/cam.aspect);cam.position.z=half/Math.tan(14*Math.PI/180);R.render(sc,cam)}
+}
+const how=$('#how'),hd=$('header'),top=$('#top');let last=performance.now();
+const frame=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;lenis&&lenis.raf(t);const y=scrollY,V=innerHeight;
+ if(gl&&y<top.offsetHeight)gl(cl(y/(top.offsetHeight-V*.35)),dt);
+ const r=how.getBoundingClientRect();hd.classList.toggle('dk',r.top<30&&r.bottom>50);hd.classList.toggle('sc',y>40);
+ if(!calm){how.style.setProperty('--c',cl(r.top/V).toFixed(3));
+  if(r.top<V&&r.bottom>0)li.forEach(l=>l.style.setProperty('--s',ease(cl((V*.95-l.getBoundingClientRect().top)/(V*.45))).toFixed(3)));
+  const b=lp.getBoundingClientRect();if(b.top<V&&b.bottom>0){const k=(V*.85-b.top)/(b.height+V*.35)*words.length;words.forEach((w,i)=>w.style.setProperty('--k',cl((k-i)/3).toFixed(2)))}}
+ requestAnimationFrame(frame)};
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
