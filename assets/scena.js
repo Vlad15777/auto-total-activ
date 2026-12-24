@@ -58,16 +58,17 @@ float hexd(vec2 p){p=abs(p);return max(dot(p,vec2(.5,.8660254)),p.x);}
 const DEF={ // culoare, metal, rugozitate, lac, emisie
  vopsea_sus:['#c4c9cd',.88,.25,1],vopsea_jos:['#0b4250',.62,.27,1],geam:['#06090a',.2,.03,1],negru_lucios:['#070809',0,.14,.6],negru_mat:['#0d0f10',0,.62],crom:['#eceef0',1,.07],satin:['#b9bfc4',1,.24],cupru:['#c9743f',1,.24],rost:['#020303',0,.9],
  led:['#ffffff',0,.3,0,'#f1f7ff',7],led_mic:['#ffffff',0,.3,0,'#eaf3ff',4],stop:['#5a0508',0,.12,1,'#ff1a10',1.2],clar:['#ffffff',0,0,0],plastic:['#17191b',0,.45],piele:['#7a4526',0,.55],bord:['#121516',0,.6],placuta:['#f2f3f1',0,.4],placuta_text:['#0a0c0d',0,.5],
- cauciuc:['#1a1b1d',0,.74],cauciuc_litere:['#2b2d30',0,.5],polisat:['#e9ecee',1,.2],grafit:['#3a4146',.9,.36],otel:['#c3c8cc',1,.24],fonta:['#4b5054',.75,.52],disc:['#b9bfc4',1,.27],etrier:['#c46a34',.72,.26,1],placute:['#3b3532',0,.85],spate_placuta:['#1b1d1f',.5,.45],burduf:['#17191b',0,.48],arc:['#c9743f',.55,.3,1],alb:['#f1f3f3',0,.45],zinc:['#9aa3a6',1,.38]};
-const G={mir:{value:0},flip:{value:1},edge:{value:new T.Color('#f39a5c')}};
+ cauciuc:['#1a1b1d',0,.74],cauciuc_litere:['#2b2d30',0,.5],polisat:['#e9ecee',1,.2],grafit:['#3a4146',.9,.36],otel:['#c3c8cc',1,.24],fonta:['#4b5054',.75,.52],disc:['#b9bfc4',1,.27],etrier:['#c46a34',.72,.26,1],placute:['#3b3532',0,.85],spate_placuta:['#1b1d1f',.5,.45],burduf:['#17191b',0,.48],arc:['#c9743f',.55,.3,1],alb:['#f1f3f3',0,.45],zinc:['#9aa3a6',1,.38],
+ alu_turnat:['#8f999d',.9,.42],alu_fin:['#c2c8cb',1,.26],plastic_n:['#15191b',0,.42],furtun_n:['#181b1d',0,.5],inox:['#b9b4ac',1,.24],inox_cald:['#a58f7c',1,.28],cablu_rosu:['#b3261e',0,.4],baterie:['#1a2428',0,.35],vas:['#d9e2e2',0,.35],gri:['#59636a',.2,.5],auriu:['#c9a35a',1,.3],tabla:['#1c4552',.55,.42],tabla2:['#123340',.4,.5]};
+const G={fog:{value:new T.Vector2(.34,1.6)},fogc:{value:new T.Color('#051d25')},mir:{value:0},flip:{value:1},edge:{value:new T.Color('#f39a5c')}};
 function material(name,o={}){
  const d=DEF[name]||['#888',0,.5],P={color:d[0],metalness:d[1],roughness:d[2],side:o.side??T.DoubleSide};let m;
  if(d[3]){m=new T.MeshPhysicalMaterial({...P,clearcoat:d[3],clearcoatRoughness:.03})}else m=new T.MeshStandardMaterial(P);
  if(d[4]){m.emissive.set(d[4]);m.emissiveIntensity=d[5]}
  if(name==='geam'){m.transparent=true;m.opacity=.93;m.envMapIntensity=.5}
  if(name==='clar'){m.transparent=true;m.opacity=.10;m.color.set('#cfe3e6');m.metalness=.5;m.roughness=.02}
- const u=o.u||{v:{value:1},cut:{value:-99}},off=o.off||new T.Vector3(),car=!!o.car,brush=name==='disc',grain=name==='fonta'||name==='cauciuc';m.userData.u=u;
- m.customProgramCacheKey=()=>[car,brush,grain].join();
+ const u=o.u||{v:{value:1},cut:{value:-99}},off=o.off||new T.Vector3(),car=!!o.car,brush=name==='disc',grain=!o.int&&(name==='fonta'||name==='cauciuc');m.userData.u=u;
+ m.customProgramCacheKey=()=>[car,brush,grain,!!o.int].join();
  m.onBeforeCompile=s=>{
   s.uniforms.uV=u.v;s.uniforms.uCut=u.cut;s.uniforms.uMir=G.mir;s.uniforms.uFlip=G.flip;s.uniforms.uEdge=G.edge;s.uniforms.uOff={value:off};
   s.vertexShader='attribute float ao;varying float vAo;varying vec3 vO;varying vec3 vNo;varying float vWy;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvAo=ao;vO=position;vNo=normal;vWy=(modelMatrix*vec4(transformed,1.)).y;');
@@ -75,8 +76,8 @@ function material(name,o={}){
   f='varying float vAo;varying vec3 vO;varying vec3 vNo;varying float vWy;uniform float uV,uCut,uMir,uFlip;uniform vec3 uEdge,uOff;\n'+HEX+f;
   f=f.replace('void main() {',`void main() {
    vec3 glow_=vec3(0.);
-   ${car?`if(uCut>-50.){vec3 o_=vO+uOff;vec3 a_=abs(vNo);vec2 p_=a_.y>max(a_.x,a_.z)?o_.xz:(a_.z>a_.x?o_.xy:o_.zy);const float S_=11.;vec4 h_=hexc(p_*S_);float cx=(a_.x>max(a_.y,a_.z))?o_.x:o_.x-h_.x/S_;float d_=uCut-cx-(h21(h_.zw)-.5)*.9;if(d_<0.)discard;float e_=hexd(h_.xy);glow_=uEdge*(smoothstep(.55,0.,d_)*smoothstep(.38,.5,e_)*2.6+smoothstep(.14,0.,d_)*1.0);}`
-   :`if(uV<.999){if(uV<.001)discard;vec2 p_=abs(vNo.z)>.6?vO.xy:vec2(vO.z,atan(vO.y,vO.x)*.3);const float S_=52.;vec4 h_=hexc(p_*S_);float d_=uV*1.25-h21(h_.zw)-.12*0.;if(d_<0.)discard;float e_=hexd(h_.xy);glow_=uEdge*(smoothstep(.30,0.,d_)*smoothstep(.34,.5,e_)*1.8+smoothstep(.09,0.,d_)*1.3);}`}`);
+   ${car?`if(uCut>.001){if(dot(vNormal,vViewPosition)<0.)discard;vec3 o_=vO+uOff,q_=o_;vec3 a_=abs(vNo);const float S_=13.;vec4 h_;if(a_.y>max(a_.x,a_.z)){h_=hexc(o_.xz*S_);q_.xz-=h_.xy/S_;}else if(a_.z>a_.x){h_=hexc(o_.xy*S_);q_.xy-=h_.xy/S_;}else{h_=hexc(o_.zy*S_);q_.zy-=h_.xy/S_;}float d_=length((q_-vec3(0.,.365,.812))*vec3(1.,1.15,.7))-uCut-(h21(h_.zw)-.5)*.34*min(1.,uCut);if(d_<0.)discard;float e_=hexd(h_.xy);glow_=uEdge*(smoothstep(.42,0.,d_)*smoothstep(.38,.5,e_)*2.6+smoothstep(.10,0.,d_)*1.0);}`
+   :o.int?`if(vO.z>.0&&vO.x>9.)discard;`:`if(uV<.999){if(uV<.001)discard;vec2 p_=abs(vNo.z)>.6?vO.xy:vec2(vO.z,atan(vO.y,vO.x)*.3);const float S_=52.;vec4 h_=hexc(p_*S_);float d_=uV*1.25-h21(h_.zw)-.12*0.;if(d_<0.)discard;float e_=hexd(h_.xy);glow_=uEdge*(smoothstep(.30,0.,d_)*smoothstep(.34,.5,e_)*1.8+smoothstep(.09,0.,d_)*1.3);}`}`);
   // reflexii corecte și pentru imaginea din podea
   f=f.replace('#include <envmap_physical_pars_fragment>',T.ShaderChunk.envmap_physical_pars_fragment.replace('vec3 worldNormal = inverseTransformDirection( normal, viewMatrix );','vec3 worldNormal = inverseTransformDirection( normal, viewMatrix );worldNormal.y*=uFlip;').replace('reflectVec = inverseTransformDirection( reflectVec, viewMatrix );','reflectVec = inverseTransformDirection( reflectVec, viewMatrix );reflectVec.y*=uFlip;'));
   f=f.replace('#include <normal_fragment_begin>',T.ShaderChunk.normal_fragment_begin.replace('float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;','float faceDirection = dot(vNormal,vViewPosition)<0. ? -1. : 1.;'));
@@ -90,6 +91,8 @@ function material(name,o={}){
     clearcoatSpecular*=mix(1.,o_,.8);
    #endif
   }`);
+  if(o.int)f=f.replace('#include <tonemapping_fragment>',`{float q_=length(vViewPosition);float k_=exp(-max(0.,q_-uFog.y)*uFog.x);gl_FragColor.rgb=mix(uFogC,gl_FragColor.rgb,k_);}\n#include <tonemapping_fragment>`).replace('void main() {','uniform vec2 uFog;uniform vec3 uFogC;\nvoid main() {');
+  if(o.int){s.uniforms.uFog=G.fog;s.uniforms.uFogC=G.fogc}
   f=f.replace('#include <tonemapping_fragment>','gl_FragColor.rgb+=glow_;gl_FragColor.rgb*=mix(1.,exp(vWy*2.6)*.9,uMir);\n#include <tonemapping_fragment>');
   s.fragmentShader=f;
  };

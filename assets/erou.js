@@ -1,10 +1,10 @@
-/* Scena din deschidere: mașina intră în hală, se dizolvă, rămâne roata, iar roata se desface la scroll. */
+/* Scena din deschidere: mașina intră în hală, aripa se deschide în jurul roții, camera intră în compartimentul motor și piesele se desfac acolo. La final mașina se închide la loc. */
 ATA3D.hero=async function(el,{calm=false,skip=false}={}){
  const{T,cl,mix,ease,TAU,unpack,meshPart,lathePart,merge,material,envScene,softTex,glowMat,G,HEX}=ATA3D,tick=()=>new Promise(r=>setTimeout(r));
  const small=Math.min(innerWidth,innerHeight)<700||(navigator.hardwareConcurrency||8)<=4;
  const R=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
  R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.CustomToneMapping;R.toneMappingExposure=1.25;R.autoClear=false;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
- const[BW,BC]=await Promise.all([unpack(ATA_ROATA),unpack(ATA_MASINA)]);
+ const[BW,BC,BI]=await Promise.all([unpack(ATA_ROATA),unpack(ATA_MASINA),unpack(ATA_INTERIOR)]);
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(26,1,.25,90),world=new T.Group();scene.add(world);
  const pm=new T.PMREMGenerator(R);const env=pm.fromScene(envScene(),.012,.1,80).texture;scene.environment=env;pm.dispose();await tick();
  const sun=new T.DirectionalLight('#fff6ee',1.9);sun.position.set(-1.6,3.6,3.4);sun.castShadow=true;sun.shadow.mapSize.set(small?1024:2048,small?1024:2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.004;scene.add(sun,sun.target);
@@ -15,11 +15,23 @@ ATA3D.hero=async function(el,{calm=false,skip=false}={}){
   let c=0;for(const k in by){const[g,m]=k.split('|');if(!gr[g]){gr[g]=new T.Group();gr[g].name=g;W.add(gr[g]);U[g]={v:{value:1},cut:{value:-99}}}
    const q=merge(by[k]);geo[k]=q;const o=new T.Mesh(q,material(m,{u:U[g]}));o.castShadow=o.receiveShadow=true;gr[g].add(o);if(++c%6===0)await tick()}}
  /* mașina */
- const car=new T.Group(),shell=new T.Group(),cut={value:99};world.add(car);car.add(shell);const cu=off=>({car:true,u:{v:{value:1},cut},off});
+ const car=new T.Group(),shell=new T.Group(),cut={value:0};world.add(car);car.add(shell);const cu=off=>({car:true,u:{v:{value:1},cut},off});
  let shade=null;const by2={};for(const e of ATA_MASINA.parts){if(e.g==='umbra'){const n=e.w*e.h,d=new Uint8Array(n);let s=0;for(let i=0;i<n;i++){s=(s+BC[e.a+i])&255;d[i]=s}shade=new T.DataTexture(d,e.w,e.h,T.RedFormat);shade.minFilter=shade.magFilter=T.LinearFilter;shade.needsUpdate=true;shade.userData=e.box;continue}(by2[e.g+'|'+e.m]??=[]).push(meshPart(BC,e))}
  for(const k in by2){const m=k.split('|')[1],o=new T.Mesh(merge(by2[k]),material(m,cu()));o.castShadow=false;o.receiveShadow=false;if(m==='geam'||m==='clar')o.renderOrder=3;shell.add(o)}await tick();
  const spinners=[];for(const[x,z,ry]of[[3.2,.812,0],[0,-.812,Math.PI],[3.2,-.812,Math.PI]]){const g=new T.Group(),q=new T.Group();g.position.set(x,.365,z);g.rotation.y=ry;g.add(q);const off=new T.Vector3(x,.365,z);
   for(const k in geo){const[a,m]=k.split('|');if(!['anvelopa','janta','prezoane','disc','etrier'].includes(a)||(z<0&&a!=='anvelopa'&&a!=='janta'))continue;const o=new T.Mesh(geo[k],material(m,cu(off)));(a==='etrier'?g:q).add(o)}car.add(g);spinners.push([q,ry?-1:1])}
+ /* compartimentul motor: se randează separat, puțin neclar, în spatele pieselor */
+ const inS=new T.Scene();inS.environment=env;const iw=new T.Group();inS.add(iw);
+ {const by={};for(const e of ATA_INTERIOR.parts)(by[e.m]??=[]).push(meshPart(BI,e));let c=0;for(const m in by){const mt=material(m,{int:true});mt.envMapIntensity=m.startsWith('tabla')?.42:.72;iw.add(new T.Mesh(merge(by[m]),mt));if(++c%6===0)await tick()}
+  const g=new T.Group();g.position.set(0,.365,-.812);g.rotation.y=Math.PI;for(const k in geo){const[a,m]=k.split('|');if(['anvelopa','janta','disc','etrier','arc','amortizor','amort_sus','brat','fuzeta'].includes(a)){const q=material(m,{int:true});q.envMapIntensity=.7;g.add(new T.Mesh(geo[k],q))}}iw.add(g)}
+ const L1=new T.PointLight('#ffd2a6',2.2,3.2,1.6),L2=new T.PointLight('#6fd3ea',2.4,3.4,1.5),L3=new T.DirectionalLight('#dff4fa',.55);L1.position.set(.25,.93,.15);L2.position.set(-.5,.30,.45);L3.position.set(1,2.2,2.6);inS.add(L1,L2,L3);
+ const rt=new T.WebGLRenderTarget(8,8,{type:T.HalfFloatType,samples:small?2:4}),bu={t:{value:rt.texture},px:{value:new T.Vector2()},b:{value:1},a:{value:1},l:{value:0}};
+ const bm=new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,uniforms:bu,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`uniform sampler2D t;uniform vec2 px;uniform float b,a,l;varying vec2 u;
+  void main(){vec4 s=texture2D(t,u);float w=1.;for(int i=1;i<${small?14:24};i++){float f=float(i),r=sqrt(f/${small?14:24}.)*b;vec2 o=vec2(cos(f*2.39996),sin(f*2.39996))*r*px;vec4 c=texture2D(t,u+o);c.rgb=min(c.rgb,vec3(6.));s+=c;w+=1.;}s/=w;
+   float v=1.-l*smoothstep(.62,.02,u.x)*.72;v*=1.-.45*smoothstep(.45,1.05,length((u-vec2(.62,.5))*vec2(1.25,1.15)));gl_FragColor=vec4(s.rgb/max(s.a,.001)*v,s.a*a);
+   #include <tonemapping_fragment>
+   #include <encodings_fragment>
+  }`});const bs=new T.Scene(),bq2=new T.Mesh(new T.PlaneGeometry(2,2),bm);bq2.frustumCulled=false;bs.add(bq2);
  /* faruri: halouri */
  const halo=softTex('dot'),HL=[];for(const[x,y,z,s]of[[-.80,.705,.56,.62],[-.70,.725,.76,.46],[-.80,.705,-.56,.5]]){const o=new T.Sprite(new T.SpriteMaterial({map:halo,color:'#dff1ff',transparent:true,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false}));o.position.set(x-.05,y,z);o.scale.setScalar(s*1.5);shell.add(o);HL.push(o)}
  /* hala */
@@ -46,15 +58,15 @@ ATA3D.hero=async function(el,{calm=false,skip=false}={}){
  const floor=new T.Mesh(new T.PlaneGeometry(44,34).rotateX(-Math.PI/2),fm);floor.position.set(1.6,0,0);floor.frustumCulled=false;fs.add(floor);
 
  /* stările de scroll: poziții [x,y,z] față de butuc și vizibilitate */
- const O={prezoane:[0,0,0,1],janta:[0,0,0,1],anvelopa:[0,0,0,1],etrier:[0,0,0,1],placute:[0,0,0,1],disc:[0,0,0,1],butuc:[0,0,0,1],rulment:[0,0,0,1],fuzeta:[0,0,0,0],planetara:[0,0,0,0],amortizor:[0,0,0,0],amort_sus:[0,0,0,0],arc:[0,0,0,0],brat:[0,0,0,0],bieleta:[0,0,0,0],furtun:[0,0,0,0]};
+ const O={prezoane:[0,0,0,1],janta:[0,0,0,1],anvelopa:[0,0,0,1],etrier:[0,0,0,1],placute:[0,0,0,1],disc:[0,0,0,1],butuc:[0,0,0,1],rulment:[0,0,0,1],fuzeta:[0,0,0,1],planetara:[0,0,0,1],amortizor:[0,0,0,1],amort_sus:[0,0,0,1],arc:[0,0,0,1],brat:[0,0,0,1],bieleta:[0,0,0,1],furtun:[0,0,0,1]};
  const susp=(z,v)=>Object.fromEntries(['fuzeta','planetara','amortizor','amort_sus','arc','brat','bieleta','furtun'].map(k=>[k,[0,0,z,v]]));
  const S=[
-  {az:-30,el:7,s:.505,t:[0,0,0],f:1,o:O},
-  {az:-40,el:11,s:.60,m:1.1,t:[.02,.015,-.02],f:0,o:{...O,...susp(-.44,1),prezoane:[0,0,.60,1],janta:[0,0,.36,1],anvelopa:[0,0,.06,1],etrier:[-.05,0,-.20,1],placute:[-.02,0,-.20,1],disc:[0,0,-.22,1],butuc:[0,0,-.32,1],rulment:[0,0,-.37,1]}},
+  {az:-37,el:8,s:.60,m:1.04,t:[.01,.055,0],f:1,o:O},
+  {az:-40,el:11,s:.64,m:1.1,t:[.02,.015,-.02],f:0,o:{...O,...susp(-.44,1),prezoane:[0,0,.47,1],janta:[0,0,.30,1],anvelopa:[0,0,.06,1],etrier:[-.05,0,-.20,1],placute:[-.02,0,-.20,1],disc:[0,0,-.22,1],butuc:[0,0,-.32,1],rulment:[0,0,-.37,1]}},
   {az:-34,el:12,s:.315,m:1.24,t:[-.045,.0,-.02],f:0,o:{...O,...susp(-.40,1),prezoane:[0,0,1.3,0],janta:[0,0,1.0,0],anvelopa:[0,0,.62,0],etrier:[-.17,.0,.045,1],placute:[-.045,0,.035,1],disc:[.02,0,0,1],butuc:[.02,0,-.20,1],rulment:[.02,0,-.27,1],furtun:[-.10,.02,-.12,1]}},
   {az:-46,el:13,s:.285,m:1.08,t:[0,.0,-.15],f:0,o:{...O,...susp(-.20,1),prezoane:[0,0,1.3,0],janta:[0,0,1.0,0],anvelopa:[0,0,.62,0],etrier:[-.5,0,.4,0],placute:[-.4,0,.4,0],disc:[0,0,.55,0],butuc:[0,0,.10,1],rulment:[0,0,-.03,1],planetara:[0,0,-.30,1],furtun:[0,0,-.2,0]}},
   {az:-28,el:7,s:.535,t:[.03,.178,-.12],f:0,o:{...O,...susp(0,1),prezoane:[0,0,1.3,0],janta:[0,0,1.0,0],anvelopa:[0,0,.62,0],etrier:[-.5,0,.4,0],placute:[-.4,0,.4,0],disc:[0,0,.55,0],butuc:[0,0,.0,1],rulment:[0,0,0,1],furtun:[0,0,0,0]}},
-  {az:26,el:8,s:.52,t:[0,0,0],f:1,o:O}];
+  {az:36,el:6,s:2.45,m:1.18,t:[1.62,.27,-.812],f:1,o:O,w:1}];
  const names=Object.keys(O),AX=new T.Vector3(-.0585,.980,-.187).normalize(),B0=new T.Vector3(.012,.135,-.085); // axa amortizorului
  /* etichete ancorate de piese */
  const TAGS=[[],
@@ -63,20 +75,20 @@ ATA3D.hero=async function(el,{calm=false,skip=false}={}){
   [['Butuc','butuc',[-.02,.074,-.012]],['Rulment cu bile','rulment',[-.01,.054,-.04]],['Fuzetă','fuzeta',[.10,.035,-.055]],['Burduf și planetară','planetara',[0,.030,-.20]]],
   [['Flanșă','amort_sus',[-.05,.545,-.165]],['Arc','arc',[-.075,.36,-.13]],['Amortizor','amortizor',[-.012,.262,-.085]],['Braț și pivot','brat',[.09,-.175,-.20]]],[]];
  let Wd=0,Hd=0,mob=false,lv0=0;
- const size=()=>{Wd=el.clientWidth;Hd=el.clientHeight;if(!Wd||!Hd)return;mob=Wd<=820;const pr=Math.min(devicePixelRatio||1,mob?1.75:2,Math.sqrt(3.4e6/(Wd*Hd)));if(!lv0)R.setPixelRatio(Math.max(1,pr));lv0=innerWidth;R.setSize(Wd,Hd,false);cam.aspect=Wd/Hd;dm.uniforms.px.value=Math.max(1,pr)*Hd/420};
+ const size=()=>{Wd=el.clientWidth;Hd=el.clientHeight;if(!Wd||!Hd)return;mob=Wd<=820;const pr=Math.min(devicePixelRatio||1,mob?1.75:2,Math.sqrt(3.4e6/(Wd*Hd)));if(!lv0)R.setPixelRatio(Math.max(1,pr));lv0=innerWidth;R.setSize(Wd,Hd,false);{const q=R.getPixelRatio()*(small?.55:.66);rt.setSize(Math.round(Wd*q),Math.round(Hd*q))}cam.aspect=Wd/Hd;dm.uniforms.px.value=Math.max(1,pr)*Hd/420};
  new ResizeObserver(size).observe(el);size();el.append(R.domElement);
  const END=3.7;let I=calm||skip?END:0,spin=0,px=0,py=0,mx=0,my=0,time=0,bounce=0,lastStep=0;const v3=new T.Vector3(),v4=new T.Vector3(),tgt=new T.Vector3(),q0=new T.Quaternion();
  addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}},{passive:true});
  const nmat=[];scene.traverse(o=>{if(o.material?.userData?.u&&o.parent&&o.material.customProgramCacheKey().startsWith('false,true'))nmat.push(o)});
  function draw(p,vel=0,dt=.016){
-  if(!Wd)return;time+=dt;const i=Math.min(S.length-2,Math.floor(p)),t=ease(cl((p-i-(mob?.36:.12))/(mob?.58:.76))),a=S[i],b=S[i+1],L=(k)=>mix(a[k],b[k],t);
+  if(!Wd)return;time+=dt;const i=Math.min(S.length-2,Math.floor(p)),u=cl((p-i-(mob?.36:.12))/(mob?.58:.76)),W5=S[i+1].w,t=W5?ease(cl(u/.46)):ease(u),tc=W5?ease(cl((u-.30)/.70)):t,a=S[i],b=S[i+1],L=(k)=>mix(a[k],b[k],tc);
   I=Math.min(END,I+dt*(p>.03?3.2:1));
-  const lit=cl(I/.55),zm=ease(cl((I-1.55)/1.95)),d0=cl(I/1.18),dx=16*(1-d0)**3.2,inn=I<END-.12;
+  const lit=cl(I/.55),zm=ease(cl((I-1.35)/1.9)),d0=cl(I/1.18),dx=16*(1-d0)**3.2,op=I<1.3?0:.02+5.2*cl((I-1.3)/1.9)**1.7,R0=W5&&u>.42?mix(5.2,0,cl((u-.42)/.50)**.62):op,inn=R0<5.1,ins=R0>.001;
   if(!calm){px+=(mx-px)*.05;py+=(my-py)*.05;spin-=vel*.0016+dt*.10*zm}
   // mașina
   car.visible=inn;car.position.x=dx;const st=Math.max(0,I-.98),pit=I<.98?.004*cl(I*3):.017*Math.exp(-st*3.1)*Math.cos(st*9.5);shell.rotation.z=calm?0:pit;shell.position.y=-Math.abs(pit)*.6;
-  cut.value=I<1.6?99:mix(5.1,-1.6,cl((I-1.6)/1.35));const roll=-dx/.365;for(const[g,k]of spinners)g.rotation.z=-roll*k;
-  const hl=cl((cut.value+1.5)/.8)*(.85+.15*Math.sin(time*2.1));for(const h of HL)h.material.opacity=hl*.55;
+  cut.value=R0;const roll=-dx/.365;for(const[g,k]of spinners)g.rotation.z=-roll*k;
+  const hl=cl((1.05-R0)/.3)*(.85+.15*Math.sin(time*2.1));for(const h of HL)h.material.opacity=hl*.55;
   W.position.x=dx;
   // piesele
   for(const k of names){const A=a.o[k],B=b.o[k],g=gr[k];if(!g)continue;g.position.set(mix(A[0],B[0],t),mix(A[1],B[1],t),mix(A[2],B[2],t));let v=mix(A[3],B[3],t);if(A[3]!==B[3])v=B[3]?cl((t-.28)/.72):1-cl(t/.72);U[k].v.value=v;g.visible=v>.002}
@@ -86,24 +98,26 @@ ATA3D.hero=async function(el,{calm=false,skip=false}={}){
   gr.amort_sus.position.addScaledVector(AX,-cq);{const g=gr.arc,k=1-cq/.27;q0.setFromUnitVectors(v3.set(0,1,0),AX);const zp=g.position.clone();g.matrixAutoUpdate=false;v4.copy(B0).addScaledVector(AX,.181);const m=g.matrix.makeTranslation(zp.x,zp.y,zp.z);const Q=new T.Matrix4().makeRotationFromQuaternion(q0),Qi=Q.clone().invert();m.multiply(new T.Matrix4().makeTranslation(v4.x,v4.y,v4.z)).multiply(Q).multiply(new T.Matrix4().makeScale(1,k,1)).multiply(Qi).multiply(new T.Matrix4().makeTranslation(-v4.x,-v4.y,-v4.z));g.matrixWorldNeedsUpdate=true}
   // camera
   const asp=cam.aspect,az0=mob?58:38,el0=mob?5.5:5,az=T.MathUtils.degToRad(mix(az0-I*1.6,L('az'),zm)-px*16*zm-px*5*(1-zm)),e_=T.MathUtils.degToRad(mix(el0,L('el'),zm)+py*9*zm);
-  const sv=L('s')*(mob?mix(a.m||1,b.m||1,t):1),h1=mob?sv*.91/Math.min(asp,.60):sv*Math.max(1,mix(1.42,1.80,cl(p))/asp),h0=mob?2.30/asp*.92:Math.max(2.95/asp,1.30),hs=Math.exp(mix(Math.log(h0),Math.log(h1),zm)),D=hs/Math.tan(T.MathUtils.degToRad(13));
-  tgt.set(mix(mob?1.0:1.62,mix(a.t[0],b.t[0],t),zm),mix(mob?.62:.74,.365+mix(a.t[1],b.t[1],t),zm),mix(0,.812+mix(a.t[2],b.t[2],t),zm));
+  const sv=(W5?Math.exp(mix(Math.log(a.s),Math.log(b.s),tc)):L('s'))*(mob?mix(a.m||1,b.m||1,tc):1),h1=mob?sv*.91/Math.min(asp,.60):sv*Math.max(1,mix(1.42,1.80,cl(p))/asp),h0=mob?2.30/asp*.92:Math.max(2.95/asp,1.30),hs=Math.exp(mix(Math.log(h0),Math.log(h1),zm)),fov=mix(26,W5?mix(40,26,tc):40,zm),D=hs/Math.tan(T.MathUtils.degToRad(fov/2));if(cam.fov!==fov)cam.fov=fov;
+  tgt.set(mix(mob?1.0:1.62,mix(a.t[0],b.t[0],tc),zm),mix(mob?.62:.74,.365+mix(a.t[1],b.t[1],tc),zm),mix(0,.812+mix(a.t[2],b.t[2],tc),zm));
   cam.position.set(tgt.x-Math.sin(az)*Math.cos(e_)*D,Math.max(.09,tgt.y+Math.sin(e_)*D),tgt.z+Math.cos(az)*Math.cos(e_)*D);cam.lookAt(tgt);cam.near=Math.max(.05,D*.08);cam.far=D+40;
   cam.setViewOffset(Wd,Hd,mob?(asp>.62?-Wd*.11*zm*(1-cl(p)):0):-Wd*mix(.195,asp<1.5?.225:.2,cl(p))*zm,mob?Hd*mix(.02,mix(-.012,.118,cl(p)),zm):-Hd*.045*(1-zm),Wd,Hd);cam.updateMatrixWorld();
   sun.position.set(tgt.x-1.5,tgt.y+3.4,tgt.z+2.7);sun.target.position.copy(tgt);{const r=mix(3.6,hs*1.55,zm),c=sun.shadow.camera;c.left=c.bottom=-r;c.right=c.top=r;c.near=.5;c.far=9;c.updateProjectionMatrix()}
   // lumini
-  R.toneMappingExposure=mix(.25,1.22,ease(lit))*(1);for(const[m,r,k]of ceil){const on=cl((I-.04-r*.42)/.05),fl=on<1?on*(Math.sin(I*90*r)>.2?1:.2):1;m.opacity=mob?0:fl*k*.95*(1-cl(p*2.2))}for(const[m,k]of lamps)m.opacity=k*lit*mix(1,.65,cl(p));
-  for(const[o,m,k]of rl){m.opacity=k*zm;o.rotation.z=time*.03*(k>.4?1:-1)+px*.3}rings.position.set(mix(a.t[0],b.t[0],t),mix(a.t[1],b.t[1],t),mix(a.t[2],b.t[2],t));
+  R.toneMappingExposure=mix(.25,1.22,ease(lit))*(1);for(const[m,r,k]of ceil){const on=cl((I-.04-r*.42)/.05),fl=on<1?on*(Math.sin(I*90*r)>.2?1:.2):1;m.opacity=mob?0:fl*k*.95*cl(1-R0/2)}for(const[m,k]of lamps)m.opacity=k*lit*cl(1-R0/2.5);
+  for(const[o,m,k]of rl){m.opacity=0;o.rotation.z=time*.03*(k>.4?1:-1)+px*.3}rings.position.set(mix(a.t[0],b.t[0],t),mix(a.t[1],b.t[1],t),mix(a.t[2],b.t[2],t));
   dm.uniforms.t.value=time;dm.uniforms.k.value=lit;
-  const fa=mix(1,mix(a.f,b.f,t),zm);
+  const fa=cl(1.0-R0/3.2),spun=spinners[1];cam.updateProjectionMatrix();
   for(const o of nmat)o.material.userData.nm&&o.material.userData.nm.value.copy(o.normalMatrix);
-  R.setRenderTarget(null);R.clear();
+  if(ins){L1.position.x=.25+px*.9;L1.position.y=.93-py*.3;L1.intensity=2.2*(1+.04*Math.sin(time*2.3));G.fog.value.y=D+.1;iw.position.copy(shell.position);const sp2=R.shadowMap.autoUpdate;R.shadowMap.autoUpdate=false;R.setRenderTarget(rt);R.setClearColor(0x051d25,W5?cl(1.15-tc*2.4):ease(cl((zm-.6)/.38)));R.clear();R.render(inS,cam);R.setClearColor(0,0);R.shadowMap.autoUpdate=sp2;bu.b.value=mix(.0,(p>.05||zm>.9)?1:zm,zm)*mix(.45,1,cl(p))*(W5?1-tc:1)*Hd*.0085;bu.px.value.set(1/Wd,1/Hd);bu.l.value=mob?0:zm*(W5?1-tc:1)}
+  R.setRenderTarget(null);R.clear();spun[0].parent.visible=!ins;
   if(fa>.01){ // imaginea din podea
    G.mir.value=1;G.flip.value=-1;world.scale.y=-1;const si=sun.intensity;sun.intensity=0;R.shadowMap.autoUpdate=false;dust.visible=false;R.render(scene,cam);world.scale.y=1;G.mir.value=0;G.flip.value=1;sun.intensity=si;R.shadowMap.autoUpdate=true;dust.visible=true;world.updateMatrixWorld(true);
-   fu.uX.value=dx;fu.uCarA.value=inn?cl((cut.value+1.2)/3.5):0;fu.uW.value=zm*cl(1-Math.abs(W.position.x));fu.uA.value=fa;fu.uL.value=lit;R.clearDepth();R.render(fs,cam);R.clearDepth()}
+   fu.uX.value=dx;fu.uCarA.value=cl(1-R0/4.5);fu.uW.value=0;fu.uA.value=fa;fu.uL.value=lit;R.clearDepth();R.render(fs,cam);R.clearDepth()}
+  if(ins){const cv=bu.l.value;bu.a.value=cl(R0/.05);R.render(bs,cam);R.clearDepth()}
   R.render(scene,cam);
  }
  function tags(step){const l=TAGS[step]||[];return l.map(([n,g,c])=>{v3.set(...c);if(g==='amort_sus'){}gr[g].updateWorldMatrix(true,false);const r=gr[g].rotation.z;if(r)v3.applyAxisAngle(v4.set(0,0,1),-r);v3.applyMatrix4(gr[g].matrixWorld).project(cam);return[n,(v3.x*.5+.5)*Wd,(-v3.y*.5+.5)*Hd,v3.z]})}
- let lvl=0;const lower=()=>{if(++lvl===1)R.setPixelRatio(Math.max(.75,R.getPixelRatio()*.72));else if(lvl===2){R.shadowMap.enabled=false;sun.castShadow=false;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true});R.setPixelRatio(Math.max(.6,R.getPixelRatio()*.8))}};
+ let lvl=0;const lower=()=>{if(++lvl===1)R.setPixelRatio(Math.max(.75,R.getPixelRatio()*.72));else if(lvl===2){R.shadowMap.enabled=false;sun.castShadow=false;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true});R.setPixelRatio(Math.max(.6,R.getPixelRatio()*.8))}size()};
  return{draw,tags,TAGS,lower,seek:t=>{I=t},get intro(){return I},END,R,scene,cam,gr,info:()=>R.info.render};
 };
