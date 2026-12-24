@@ -3,436 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Auto Total Activ</title>
-<meta name="description" content="Auto Total Activ, service auto în București, Sector 1, Strada Durău 127A. Program, telefon și programare rapidă.">
-<meta name="theme-color" content="#4b0b19">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap">
-<style>
-:root{color-scheme:dark;--wine:#4b0b19;--deep:#2c050e;--silver:#dfe1e4;--ink:#22060c;--pale:#f6eeee;--rose:#e2b9bd;--red:#ff4a36}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
-body{margin:0;background:var(--wine);color:var(--pale);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--wine);z-index:20}
-.in{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.in>*{max-width:1240px;margin-inline:auto}
-h1,h2,h3,p{margin:0}
-h2{font-size:clamp(32px,4.6vw,56px);line-height:1.04;font-weight:650;font-stretch:112%;letter-spacing:-.02em;text-wrap:balance}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;border:1.5px solid currentColor;background:none;color:inherit;font:600 17px/1 Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:transform .5s cubic-bezier(.2,.9,.2,1),color .35s}
-.btn::before{content:"";position:absolute;inset:-1px;background:var(--pale);z-index:-1;clip-path:circle(0 at var(--mx,50%) var(--my,100%));transition:clip-path .55s cubic-bezier(.2,.8,.2,1)}
-.btn.f{background:var(--red);border-color:var(--red);color:#2c050e}
-@media(hover:hover){.btn:hover{color:var(--ink)}.btn:hover::before{clip-path:circle(150% at var(--mx,50%) var(--my,100%))}}
-
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;height:0}
-
-header::before{content:"";position:absolute;inset:0 0 auto;height:76px;max-width:none;z-index:-1;background:#4b0b19e6;opacity:0;transition:opacity .3s,background .3s}header.sc::before{opacity:1}header.dk::before{background:#dfe1e4f0}
-header>div{display:flex;align-items:center;gap:28px;height:76px}
-header b{font-weight:700;font-stretch:118%;margin-right:auto;white-space:nowrap}
-header a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-header nav{display:flex;gap:26px}
-header nav a{background:linear-gradient(currentColor,currentColor) 0 72%/0 1.5px no-repeat;transition:background-size .4s}
-header nav a:hover{background-size:100% 1.5px}
-header{transition:color .3s}
-@media(min-width:821px){.st:first-child>div{transition:opacity .8s,transform 1s cubic-bezier(.2,.8,.2,1)}.wait .st:first-child>div{opacity:0;transform:translateX(-50px)}}header.dk{color:var(--ink)}
-header .tel{font-weight:650;white-space:nowrap}
-@media(max-width:820px){header>div{gap:16px}header nav a:not(.ab){display:none}}
-@media(max-width:420px){header{font-size:15px}}
-#cur{position:fixed;inset:0;z-index:50;background:var(--red);pointer-events:none;clip-path:inset(100% 0 0 0);transition:clip-path .45s cubic-bezier(.7,0,.2,1)}#cur.go{clip-path:inset(0)}
-
-/* scena 3D */
-#show{position:relative}
-#stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:radial-gradient(ellipse 60% 62% at 68% 50%,#8d1c31,#4b0b19 72%)}
-#stage canvas{display:block;width:100%;height:100%}
-#steps{margin-top:-100vh;margin-top:-100lvh;position:relative;pointer-events:none}
-#steps a,#steps .btn{pointer-events:auto}
-.st{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.st>div{max-width:1240px;width:100%;margin-inline:auto}
-.st>div>*{max-width:430px}
-.st h2{margin-bottom:18px}
-.st p+p{margin-top:14px;color:var(--rose)}
-.st+.st{min-height:125vh}
-h1{font-size:clamp(62px,11.5vw,168px);line-height:.84;font-weight:750;letter-spacing:-.035em;max-width:none!important;margin-left:-.04em!important}
-h1 span{display:block;white-space:nowrap}
-h1 i{font-style:normal;display:inline-block;font-variation-settings:"wdth" var(--w,100)}
-.lead{margin-top:30px;font-size:19px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.open{margin-top:22px;display:flex;gap:10px;align-items:center;color:var(--rose);font-size:16px}
-.open::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--rose)}
-.open.y::before{background:#fff;box-shadow:0 0 0 4px #ffffff40}
-@media(max-width:820px){
- #stage{background:radial-gradient(ellipse 100% 42% at 50% 40%,#8d1c31,#4b0b19 78%)}
- .st{justify-content:flex-end}
- .st>div{padding:90px 0 max(34px,env(safe-area-inset-bottom))}
- .st+.st{padding-left:0;padding-right:0;min-height:100svh;margin-top:25vh}
- .st+.st>div{padding:110px max(5vw,16px) 40px;background:linear-gradient(#4b0b1900,#4b0b19 90px)}
- .st+.st>div>*{max-width:560px}
- .st:first-child{justify-content:space-between}
- .st:first-child>div:last-child{padding-top:0}
- .lead{margin-top:0;font-size:17px}
-}
-
-/* raze X */
-#work{position:relative;z-index:2;background:var(--silver);color:var(--ink);padding-block:clamp(90px,12vw,170px) clamp(56px,8vw,110px);border-radius:50% 50% 0 0/calc(var(--c,1)*11vw) calc(var(--c,1)*11vw) 0 0}
-#work .hd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 60px;align-items:end}
-#car{display:block;width:100%;height:auto;margin-top:clamp(10px,3vw,40px);touch-action:pan-y;cursor:crosshair}
-#x .g{stroke:#e9b9bf;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s}
-#x .g.on{stroke:var(--red);stroke-width:4.5}
-#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:clamp(20px,3vw,44px)}
-#list button{all:unset;box-sizing:border-box;cursor:pointer;padding:20px 0 24px;border-top:1.5px solid #22060c40;position:relative}
-#list button::before{content:"";position:absolute;left:0;top:-2px;height:4px;width:100%;background:#b3182c;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-#list button[aria-pressed=true]::before{transform:none}
-#list button:focus-visible{outline:3px solid #b3182c;outline-offset:3px}
-#list b{display:block;font-size:23px;line-height:1.2;font-weight:650;font-stretch:100%;transition:font-stretch .5s}
-#list [aria-pressed=true] b{font-stretch:118%}
-#list span{display:block;margin-top:6px;color:#5a3a41}
-.note{font-size:15px;color:#5a3a41;margin-top:18px!important}
-@media(max-width:820px){#work .hd,#list{grid-template-columns:minmax(0,1fr)}#car{width:135%;margin-left:-17%;max-width:none}#work{overflow-x:clip}#list button{padding:15px 0 17px}}
-
-/* programare */
-#book{background:var(--deep);padding-block:clamp(96px,9vw,130px)}
-#book .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 80px;align-items:start}
-#book p{margin-top:18px;color:var(--rose);max-width:44ch}
-label,legend{display:block;font-weight:600;margin-bottom:8px;padding:0}
-fieldset{border:0;margin:0 0 24px;padding:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{margin:0;font-weight:500;position:relative}
-.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
-.chips span{display:flex;align-items:center;min-height:44px;padding:0 17px;border:1.5px solid #e2b9bd70;border-radius:99px;transition:.3s}
-.chips input:checked+span{background:var(--pale);border-color:var(--pale);color:var(--ink)}
-.chips input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
-.rw{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
-.fi{width:100%;min-height:52px;padding:0 16px;border-radius:12px;border:1.5px solid #e2b9bd70;background:#4b0b19;color:var(--pale);font:500 17px Archivo,Arial,sans-serif}
-.fi::placeholder{color:#c99aa0}
-#msg{padding:20px 22px;border-radius:18px 18px 4px 18px;background:var(--pale);color:var(--ink);min-height:104px;overflow-wrap:anywhere}
-#said{min-height:26px;margin-top:12px!important;font-size:16px}
-@media(max-width:820px){#book .two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.rw{grid-template-columns:minmax(0,1fr)}.btn{flex:1 1 auto}}
-
-/* contact */
-#contact{padding-block:clamp(96px,9vw,130px) 40px;overflow:clip}
-#num{display:block;font-size:clamp(40px,10.6vw,152px);line-height:1;font-weight:750;font-stretch:110%;letter-spacing:-.04em;text-decoration:none;white-space:nowrap;margin-top:14px;transition:color .3s}
-#num:hover{color:var(--red)}
-.ct{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:36px 60px;margin-top:clamp(36px,6vw,80px)!important}
-.ct h3{font-size:20px;margin-bottom:10px;font-weight:650}
-.ct .btn{margin-top:20px}
-dl{margin:0}dl div{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-bottom:1px solid #e2b9bd38;color:var(--rose)}
-dl div.t{color:#fff;font-weight:700}dd{margin:0;font-variant-numeric:tabular-nums}
-blockquote{margin:0;font-size:22px;line-height:1.35}
-cite{display:block;font-style:normal;font-size:16px;color:var(--rose);margin-top:12px}
-#map{position:relative;height:clamp(340px,46vw,580px);margin-top:clamp(40px,6vw,80px)!important;border-radius:24px;overflow:hidden;background:var(--deep);clip-path:inset(0 calc(var(--m,0)*18%) round 24px)}
-#map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#map div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:24px;font-size:20px}
-footer{margin-top:clamp(50px,7vw,100px)!important;padding-top:20px;border-top:1px solid #e2b9bd38;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;color:var(--rose);font-size:15px}
-@media(max-width:820px){.ct{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*,::before{transition:none!important}}
-</style>
-<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Auto Total Activ, service auto în București</title>
+<meta name="description" content="Service auto în București, Sector 1, Strada Durău 127A, din 2011. Vezi ce e sub caroserie, ce înseamnă martorii din bord și scrie-ți programarea în câteva secunde.">
+<meta name="theme-color" content="#04161c">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://auto-total-activ.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ro_RO"><meta property="og:title" content="Auto Total Activ, service auto în București"><meta property="og:description" content="Service auto în București, Sector 1, Strada Durău 127A, din 2011. Vezi ce e sub caroserie, ce înseamnă martorii din bord și scrie-ți programarea în câteva secunde."><meta property="og:url" content="https://auto-total-activ.vercel.app/"><meta property="og:image" content="https://auto-total-activ.vercel.app/preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/index.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "name": "Auto Total Activ", "legalName": "Auto Total Activ SRL", "taxID": "28508867", "foundingDate": "2011-05-19", "telephone": "+40740231693", "url": "https://auto-total-activ.vercel.app/", "image": "https://auto-total-activ.vercel.app/preview.jpg", "address": {"@type": "PostalAddress", "streetAddress": "Strada Durău 127A", "addressLocality": "București", "addressRegion": "Sector 1", "addressCountry": "RO"}, "geo": {"@type": "GeoCoordinates", "latitude": 44.4931483, "longitude": 26.0326952}, "hasMap": "https://maps.app.goo.gl/qPLpstqeBqZqDAxj8", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "16:00"}]}</script>
 </head>
 <body>
-
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="gcu" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fbd3b2"/><stop offset=".42" stop-color="#e2925a"/><stop offset="1" stop-color="#a9531f"/></linearGradient>
+ <symbol id="nut" viewBox="0 0 40 40"><path fill="url(#gcu)" fill-rule="evenodd" d="M18.3 1.9a3.4 3.4 0 0 1 3.4 0l12.2 7a3.4 3.4 0 0 1 1.7 3v14.2a3.4 3.4 0 0 1-1.7 3l-12.2 7a3.4 3.4 0 0 1-3.4 0l-12.2-7a3.4 3.4 0 0 1-1.7-3V11.9a3.4 3.4 0 0 1 1.7-3ZM20 10.7a8.3 8.3 0 1 0 0 16.6 8.3 8.3 0 0 0 0-16.6Z" transform="translate(0 1)"/><path d="M20 9.3a10.7 10.7 0 1 0 10.7 10.7" fill="none" stroke="#5c2c0e" stroke-opacity=".45" stroke-width="1.3" stroke-linecap="round"/><path d="M7 12.3 19 5.4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/></symbol>
+ <symbol id="tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.5H4.8A1.8 1.8 0 0 0 3 5.4C3.6 13.7 10.3 20.4 18.6 21a1.8 1.8 0 0 0 1.9-1.8v-2.7a1.6 1.6 0 0 0-1.2-1.5l-3-.8a1.6 1.6 0 0 0-1.6.5l-1 1.2a12.5 12.5 0 0 1-5.6-5.6l1.2-1a1.6 1.6 0 0 0 .5-1.6l-.8-3a1.6 1.6 0 0 0-1.5-1.2Z"/></symbol>
+<symbol id="i-ulei" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 23h17l11-6 5 2.4-8.6 13.2a4 4 0 0 1-3.3 1.8H14.5A4.5 4.5 0 0 1 10 30Z"/><path d="M10 27.5 4.5 24v-5l5.5 4M18 23v-4.5M13.5 18.5H22.5"/><path d="M43.5 25.5c1.7 2.5 2.3 3.6 2.3 4.7a2.3 2.3 0 0 1-4.6 0c0-1.1.6-2.2 2.3-4.7Z" fill="currentColor" stroke-width="1"/></g></symbol><symbol id="i-temp" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 27V10.5a3.5 3.5 0 0 1 7 0V27a6 6 0 1 1-7 0Z"/><path d="M24.5 16v15"/><path d="M28 12h5M28 17.5h5M28 23h5"/><path d="M4 32.5c2.2-1.8 4.4-1.8 6.6 0M38.5 32.5c2.2-1.8 4.4-1.8 6.5 0M4 41c3.4-2.6 6.8-2.6 10.2 0s6.9 2.6 10.3 0 6.9-2.6 10.3 0 6.8 2.6 10.2 0"/></g></symbol><symbol id="i-bat" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="15.5" width="38" height="23" rx="2.5"/><path d="M11 15.5v-4.5h7v4.5M30 15.5v-4.5h7v4.5M11.5 26.5h8M28.5 26.5h8M32.5 22.5v8"/></g></symbol><symbol id="i-frana" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="11.5"/><path d="M24 17v8.5M24 30.3v.4M9.5 10.5a19 19 0 0 0 0 27M38.5 10.5a19 19 0 0 1 0 27"/></g></symbol><symbol id="i-motor" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 17v-4.5M11.5 12.5h11M10.5 17h15.5l5.5 5h4v-3.5h5.5v15.5H35.5v-3.5h-2.5l-4.5 5.5H17.5L13 31.5h-2.5ZM10.5 24.2H5.5M5.5 19v10.5"/></g></symbol><symbol id="i-abs" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12.5"/><path d="M8.5 11a20 20 0 0 0 0 26M39.5 11a20 20 0 0 1 0 26"/><text x="24" y="28" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor" stroke="none" font-family="Mona,Arial">ABS</text></g></symbol><symbol id="i-pres" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 9.5C8.5 15 7.5 22 11 28.5c1.3 2.4 2 4.2 2 6.5h22c0-2.3.7-4.1 2-6.5C40.5 22 39.5 15 34.5 9.5"/><path d="M13 35v4.5M18.5 35v4.5M24 35v4.5M29.5 35v4.5M35 35v4.5M24 13.5v10.5M24 28.8v.4"/></g></symbol><symbol id="i-airbag" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="10.5" r="4"/><path d="M14.5 18.5c-1.8 5-2.4 9.5-2 14 .2 2 1.5 3 3.5 3h9l5 7M17 25.5l7 3.5"/><circle cx="33.5" cy="21" r="8"/></g></symbol></defs></svg>
 <header class="in"><div>
- <b>Auto Total Activ</b>
- <nav aria-label="Principal"><a href="#show">Sub mașină</a><a href="#work">Lucrări</a><a class="ab" href="despre.html">Despre</a><a href="#book">Programare</a><a href="#contact">Contact</a></nav>
- <a class="tel" href="tel:+40740231693">0740 231 693</a>
+ <a class="logo" href="#show" aria-label="Auto Total Activ, sus"><svg aria-hidden="true"><use href="#nut"/></svg>Auto Total Activ</a>
+ <nav aria-label="Principal"><a href="#work">Lucrări</a><a href="#dash">Martori bord</a><a href="#acte">Drepturile tale</a><a class="ab" href="despre.html">Despre</a><a class="mo" href="#book">Programare</a><a href="#contact">Contact</a></nav>
+ <a class="tel" href="tel:+40740231693" aria-label="Sună la 0740 231 693"><svg aria-hidden="true"><use href="#tel"/></svg><span>0740 231 693</span></a>
+ <button type="button" id="menu" aria-label="Meniu" aria-expanded="false"><i></i><i></i></button>
 </div></header>
 
 <main>
 <section id="show">
- <div id="stage" aria-hidden="true"></div>
+ <div id="stage">
+  <div class="bg"></div>
+  <div class="ttl in"><h1 id="ttl" aria-label="Auto Total Activ"><span aria-hidden="true">Auto</span><span aria-hidden="true">Total</span><span aria-hidden="true">Activ</span></h1></div>
+  <div id="gl" aria-hidden="true"></div>
+  <svg id="load" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5 89 27.5V72.5L50 95 11 72.5V27.5Z" pathLength="1"/><path d="M50 5 89 27.5V72.5L50 95 11 72.5V27.5Z" pathLength="1"/></svg>
+  <svg id="lines" aria-hidden="true"></svg><div id="tags" aria-hidden="true"></div>
+  <nav id="rail" aria-label="Piesele roții"><button type="button" data-s="1">Anvelopă</button><button type="button" data-s="2">Frână</button><button type="button" data-s="3">Rulment</button><button type="button" data-s="4">Amortizor</button></nav>
+ </div>
  <div id="steps">
-  <div class="st in">
-   <div><h1 aria-label="Auto Total Activ"><span aria-hidden="true">Auto</span><span aria-hidden="true">Total</span><span aria-hidden="true">Activ</span></h1></div>
-   <div><p class="lead">Service auto în București, Sector 1, pe Strada Durău 127A.</p>
-   <div class="cta"><a class="btn f" href="tel:+40740231693">Sună acum</a><a class="btn" href="#book">Fă o programare</a></div>
-   <p class="open" id="open">Luni–vineri 9–18, sâmbătă 9–16</p></div>
+  <div class="st first in"><div class="tx">
+   <p class="lead">Service auto în București, Sector 1, pe Strada Durău 127A. Din 2011.</p>
+   <div class="cta"><a class="btn f" href="tel:+40740231693"><svg aria-hidden="true"><use href="#tel"/></svg>Sună acum</a><a class="btn" href="#book">Fă o programare</a></div>
+   <p class="open" id="open">Luni–vineri 9–18, sâmbătă 9–16</p>
+  </div></div>
+  <div class="st in"><div class="tx"><h2>Anvelopa îți spune prima</h2><p>Uzura doar pe o margine înseamnă de obicei geometrie dereglată. Uzura pe mijloc, presiune prea mare.</p><figure class="fisa glass"><figcaption>Cât profil mai are?</figcaption><svg viewBox="0 0 420 92" aria-hidden="true"><defs><linearGradient id="gca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35474d"/><stop offset="1" stop-color="#151f23"/></linearGradient></defs><path d="M0 84V62h120v22a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8Z" fill="url(#gca)"/><rect x="3" y="18.0" width="33" height="47.0" rx="3" fill="url(#gca)"/><rect x="3" y="18.0" width="33" height="2.2" rx="1.1" fill="#c9d8db"/><rect x="43" y="18.0" width="33" height="47.0" rx="3" fill="url(#gca)"/><rect x="43" y="18.0" width="33" height="2.2" rx="1.1" fill="#c9d8db"/><rect x="83" y="18.0" width="33" height="47.0" rx="3" fill="url(#gca)"/><rect x="83" y="18.0" width="33" height="2.2" rx="1.1" fill="#c9d8db"/><path d="M124 18.0h6M124 62h6M127 18.0V62" stroke="#c9d8db" stroke-width="1.6" fill="none"/><path d="M150 84V62h120v22a8 8 0 0 1-8 8H158a8 8 0 0 1-8-8Z" fill="url(#gca)"/><rect x="153" y="40.0" width="33" height="25.0" rx="3" fill="url(#gca)"/><rect x="153" y="40.0" width="33" height="2.2" rx="1.1" fill="#c9d8db"/><rect x="193" y="40.0" width="33" height="25.0" rx="3" fill="url(#gca)"/><rect x="193" y="40.0" width="33" height="2.2" rx="1.1" fill="#c9d8db"/><rect x="233" y="40.0" width="33" height="25.0" rx="3" fill="url(#gca)"/><rect x="233" y="40.0" width="33" height="2.2" rx="1.1" fill="#c9d8db"/><path d="M274 40.0h6M274 62h6M277 40.0V62" stroke="#c9d8db" stroke-width="1.6" fill="none"/><path d="M300 84V62h120v22a8 8 0 0 1-8 8H308a8 8 0 0 1-8-8Z" fill="url(#gca)"/><rect x="303" y="53.2" width="33" height="11.8" rx="3" fill="url(#gca)"/><rect x="303" y="53.2" width="33" height="2.2" rx="1.1" fill="#e2925a"/><rect x="343" y="53.2" width="33" height="11.8" rx="3" fill="url(#gca)"/><rect x="343" y="53.2" width="33" height="2.2" rx="1.1" fill="#e2925a"/><rect x="383" y="53.2" width="33" height="11.8" rx="3" fill="url(#gca)"/><rect x="383" y="53.2" width="33" height="2.2" rx="1.1" fill="#e2925a"/><path d="M424 53.2h6M424 62h6M427 53.2V62" stroke="#e2925a" stroke-width="1.6" fill="none"/><path d="M0 53.2H420" stroke="#e2925a" stroke-width="1.4" stroke-dasharray="5 5"/></svg><ul><li><b>8 mm</b>nouă, în jur de</li><li><b>4 mm</b>minimul bun iarna</li><li><b>1,6 mm</b>limita legală</li></ul></figure></div></div>
+  <div class="st in"><div class="tx"><h2>Scârțâie? Vibrează? E frâna</h2><p>Scârțâitul metalic anunță plăcuțe pe terminate. Volanul care tremură la frânare arată, de regulă, spre discuri. Schimbate la timp, plăcuțele salvează discul.</p><figure class="fisa glass"><figcaption>Cât mai au plăcuțele?</figcaption><svg viewBox="0 0 420 94" aria-hidden="true"><defs><linearGradient id="got" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fa1a7"/><stop offset=".5" stop-color="#eef4f5"/><stop offset="1" stop-color="#76898f"/></linearGradient><linearGradient id="gfe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a5049"/><stop offset="1" stop-color="#8a7a6d"/></linearGradient><linearGradient id="gfr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9531f"/><stop offset="1" stop-color="#e2925a"/></linearGradient></defs><path d="M0 14a6 6 0 0 1 6-6h9a4 4 0 0 1 4 4v68a4 4 0 0 1-4 4H6a6 6 0 0 1-6-6Z" fill="url(#got)"/><path d="M20 15h60a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6H20Z" fill="url(#gfe)"/><path d="M20 46h66" stroke="#0006" stroke-width="3"/><path d="M20 87v4M86 87v4M20 89h66" stroke="#c9d8db" stroke-width="1.6"/><path d="M150 14a6 6 0 0 1 6-6h9a4 4 0 0 1 4 4v68a4 4 0 0 1-4 4H156a6 6 0 0 1-6-6Z" fill="url(#got)"/><path d="M170 15h27a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6H170Z" fill="url(#gfe)"/><path d="M170 46h33" stroke="#0006" stroke-width="3"/><path d="M170 87v4M203 87v4M170 89h33" stroke="#c9d8db" stroke-width="1.6"/><path d="M300 14a6 6 0 0 1 6-6h9a4 4 0 0 1 4 4v68a4 4 0 0 1-4 4H306a6 6 0 0 1-6-6Z" fill="url(#got)"/><path d="M320 15h8a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6H320Z" fill="url(#gfr)"/><path d="M320 46h14" stroke="#0006" stroke-width="3"/><path d="M320 87v4M334 87v4M320 89h14" stroke="#e2925a" stroke-width="1.6"/></svg><ul><li><b>12 mm</b>noi, în jur de</li><li><b>6 mm</b>la jumătate</li><li><b>3 mm</b>de schimbat</li></ul></figure></div></div>
+  <div class="st in"><div class="tx"><h2>Zgomotul care crește cu viteza</h2><p>Un huruit constant, care se schimbă în viraj, vine adesea de la rulmentul roții. Pocnetele cu volanul bracat trimit la capătul de planetară și la burduful lui.</p><figure class="fisa glass"><figcaption>Cum se aude rulmentul uzat</figcaption><svg viewBox="0 0 420 92" aria-hidden="true"><defs><linearGradient id="ghu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7f9da3"/><stop offset=".6" stop-color="#f0b083"/><stop offset="1" stop-color="#e2925a"/></linearGradient></defs><path d="M0 46H420" stroke="#ffffff24"/><path id="hum" d="M0.0 46.0L0.8 45.8L1.6 45.7L2.4 45.5L3.2 45.3L4.0 45.1L4.8 44.9L5.7 44.7L6.5 44.5L7.3 44.4L8.1 44.2L8.9 44.1L9.7 44.0L10.5 44.0L11.3 43.9L12.1 44.0L12.9 44.0L13.7 44.1L14.5 44.2L15.3 44.3L16.2 44.5L17.0 44.7L17.8 44.9L18.6 45.1L19.4 45.3L20.2 45.5L21.0 45.7L21.8 45.9L22.6 46.1L23.4 46.3L24.2 46.4L25.0 46.5L25.8 46.7L26.7 46.7L27.5 46.8L28.3 46.9L29.1 46.9L29.9 47.0L30.7 47.0L31.5 47.0L32.3 47.0L33.1 47.0L33.9 47.0L34.7 47.0L35.5 47.0L36.3 47.0L37.2 46.9L38.0 46.8L38.8 46.7L39.6 46.6L40.4 46.5L41.2 46.3L42.0 46.1L42.8 45.9L43.6 45.6L44.4 45.4L45.2 45.1L46.0 44.8L46.8 44.5L47.7 44.2L48.5 43.9L49.3 43.7L50.1 43.5L50.9 43.4L51.7 43.3L52.5 43.2L53.3 43.3L54.1 43.4L54.9 43.5L55.7 43.7L56.5 44.0L57.3 44.3L58.2 44.6L59.0 45.0L59.8 45.4L60.6 45.8L61.4 46.1L62.2 46.5L63.0 46.8L63.8 47.1L64.6 47.3L65.4 47.5L66.2 47.7L67.0 47.7L67.8 47.8L68.7 47.8L69.5 47.8L70.3 47.7L71.1 47.6L71.9 47.5L72.7 47.4L73.5 47.2L74.3 47.1L75.1 46.9L75.9 46.7L76.7 46.5L77.5 46.3L78.3 46.1L79.2 45.8L80.0 45.6L80.8 45.3L81.6 45.0L82.4 44.7L83.2 44.3L84.0 44.0L84.8 43.7L85.6 43.5L86.4 43.3L87.2 43.1L88.0 43.0L88.8 43.0L89.7 43.1L90.5 43.3L91.3 43.5L92.1 43.9L92.9 44.4L93.7 44.9L94.5 45.5L95.3 46.1L96.1 46.8L96.9 47.5L97.7 48.1L98.5 48.7L99.3 49.2L100.2 49.6L101.0 49.9L101.8 50.0L102.6 50.1L103.4 50.0L104.2 49.8L105.0 49.6L105.8 49.2L106.6 48.7L107.4 48.2L108.2 47.7L109.0 47.1L109.8 46.6L110.7 46.1L111.5 45.6L112.3 45.2L113.1 44.8L113.9 44.5L114.7 44.2L115.5 44.0L116.3 43.9L117.1 43.8L117.9 43.7L118.7 43.7L119.5 43.8L120.3 43.9L121.2 44.0L122.0 44.2L122.8 44.5L123.6 44.8L124.4 45.2L125.2 45.7L126.0 46.2L126.8 46.8L127.6 47.4L128.4 48.1L129.2 48.7L130.0 49.3L130.8 49.9L131.7 50.4L132.5 50.8L133.3 51.0L134.1 51.0L134.9 50.9L135.7 50.5L136.5 50.0L137.3 49.3L138.1 48.4L138.9 47.4L139.7 46.4L140.5 45.3L141.3 44.1L142.2 43.1L143.0 42.2L143.8 41.4L144.6 40.7L145.4 40.3L146.2 40.2L147.0 40.2L147.8 40.5L148.6 40.9L149.4 41.5L150.2 42.3L151.0 43.1L151.8 44.0L152.7 44.9L153.5 45.7L154.3 46.5L155.1 47.2L155.9 47.9L156.7 48.4L157.5 48.8L158.3 49.0L159.1 49.2L159.9 49.3L160.7 49.2L161.5 49.1L162.3 48.9L163.2 48.6L164.0 48.2L164.8 47.7L165.6 47.2L166.4 46.5L167.2 45.8L168.0 45.0L168.8 44.1L169.6 43.3L170.4 42.4L171.2 41.6L172.0 40.9L172.8 40.4L173.7 40.0L174.5 39.9L175.3 40.1L176.1 40.6L176.9 41.3L177.7 42.4L178.5 43.7L179.3 45.1L180.1 46.7L180.9 48.4L181.7 50.0L182.5 51.5L183.3 52.8L184.2 53.7L185.0 54.4L185.8 54.6L186.6 54.5L187.4 54.0L188.2 53.1L189.0 51.9L189.8 50.5L190.6 49.0L191.4 47.4L192.2 45.8L193.0 44.3L193.8 43.0L194.7 41.9L195.5 41.1L196.3 40.6L197.1 40.3L197.9 40.4L198.7 40.6L199.5 41.1L200.3 41.8L201.1 42.6L201.9 43.4L202.7 44.4L203.5 45.3L204.3 46.3L205.2 47.2L206.0 48.1L206.8 48.9L207.6 49.7L208.4 50.3L209.2 50.8L210.0 51.1L210.8 51.3L211.6 51.1L212.4 50.7L213.2 50.1L214.0 49.1L214.8 47.8L215.7 46.3L216.5 44.6L217.3 42.8L218.1 41.0L218.9 39.3L219.7 37.8L220.5 36.7L221.3 36.0L222.1 35.8L222.9 36.2L223.7 37.1L224.5 38.6L225.3 40.6L226.2 42.9L227.0 45.4L227.8 48.0L228.6 50.5L229.4 52.7L230.2 54.6L231.0 56.0L231.8 56.7L232.6 56.9L233.4 56.4L234.2 55.4L235.0 54.0L235.8 52.1L236.7 50.1L237.5 48.0L238.3 45.9L239.1 44.0L239.9 42.3L240.7 41.0L241.5 40.1L242.3 39.5L243.1 39.4L243.9 39.6L244.7 40.1L245.5 40.9L246.3 41.8L247.2 43.0L248.0 44.2L248.8 45.6L249.6 46.9L250.4 48.3L251.2 49.6L252.0 50.8L252.8 51.9L253.6 52.7L254.4 53.2L255.2 53.3L256.0 52.9L256.8 52.1L257.7 50.8L258.5 49.1L259.3 46.9L260.1 44.4L260.9 41.8L261.7 39.2L262.5 36.9L263.3 34.9L264.1 33.5L264.9 32.9L265.7 33.1L266.5 34.1L267.3 36.0L268.2 38.7L269.0 41.9L269.8 45.4L270.6 49.1L271.4 52.6L272.2 55.6L273.0 58.0L273.8 59.6L274.6 60.2L275.4 60.0L276.2 58.8L277.0 56.8L277.8 54.2L278.7 51.2L279.5 48.1L280.3 45.0L281.1 42.2L281.9 39.9L282.7 38.2L283.5 37.1L284.3 36.7L285.1 36.9L285.9 37.7L286.7 38.9L287.5 40.5L288.3 42.3L289.2 44.2L290.0 46.1L290.8 48.0L291.6 49.7L292.4 51.2L293.2 52.4L294.0 53.3L294.8 53.8L295.6 53.8L296.4 53.2L297.2 52.1L298.0 50.5L298.8 48.4L299.7 45.8L300.5 43.0L301.3 40.1L302.1 37.3L302.9 34.9L303.7 33.1L304.5 32.1L305.3 32.2L306.1 33.3L306.9 35.5L307.7 38.7L308.5 42.7L309.3 47.2L310.2 51.8L311.0 56.2L311.8 59.9L312.6 62.7L313.4 64.2L314.2 64.3L315.0 63.1L315.8 60.5L316.6 56.8L317.4 52.4L318.2 47.5L319.0 42.8L319.8 38.5L320.7 34.9L321.5 32.4L322.3 31.1L323.1 31.0L323.9 32.1L324.7 34.2L325.5 37.0L326.3 40.2L327.1 43.7L327.9 47.0L328.7 49.9L329.5 52.3L330.3 54.1L331.2 55.1L332.0 55.4L332.8 55.1L333.6 54.1L334.4 52.5L335.2 50.6L336.0 48.2L336.8 45.7L337.6 43.1L338.4 40.5L339.2 38.2L340.0 36.3L340.8 35.1L341.7 34.6L342.5 35.0L343.3 36.5L344.1 39.0L344.9 42.4L345.7 46.5L346.5 50.9L347.3 55.4L348.1 59.5L348.9 62.7L349.7 64.7L350.5 65.1L351.3 63.7L352.2 60.7L353.0 56.2L353.8 50.6L354.6 44.3L355.4 37.9L356.2 32.2L357.0 27.6L357.8 24.6L358.6 23.6L359.4 24.5L360.2 27.4L361.0 31.8L361.8 37.4L362.7 43.5L363.5 49.6L364.3 55.1L365.1 59.4L365.9 62.3L366.7 63.5L367.5 63.1L368.3 61.1L369.1 58.0L369.9 54.1L370.7 49.9L371.5 45.6L372.3 41.8L373.2 38.6L374.0 36.3L374.8 35.0L375.6 34.7L376.4 35.3L377.2 36.8L378.0 39.1L378.8 41.9L379.6 45.1L380.4 48.5L381.2 51.8L382.0 54.8L382.8 57.2L383.7 58.8L384.5 59.3L385.3 58.6L386.1 56.4L386.9 53.0L387.7 48.5L388.5 43.2L389.3 37.6L390.1 32.3L390.9 28.0L391.7 25.1L392.5 24.2L393.3 25.5L394.2 29.1L395.0 34.6L395.8 41.7L396.6 49.5L397.4 57.4L398.2 64.3L399.0 69.5L399.8 72.4L400.6 72.6L401.4 70.1L402.2 65.1L403.0 58.1L403.8 50.1L404.7 41.9L405.5 34.4L406.3 28.3L407.1 24.4L407.9 22.9L408.7 23.9L409.5 27.0L410.3 31.9L411.1 37.8L411.9 44.1L412.7 50.0L413.5 55.1L414.3 58.7L415.2 60.8L416.0 61.2L416.8 60.1L417.6 57.7L418.4 54.3L419.2 50.3L420.0 46.0" fill="none" stroke="url(#ghu)" stroke-width="2.4" stroke-linejoin="round"/></svg><ul><li><b>30 km/h</b>abia se simte</li><li><b>70 km/h</b>huruit</li><li><b>110 km/h</b>acoperă radioul</li></ul></figure></div></div>
+  <div class="st in"><div class="tx"><h2>Amortizorul ține roata pe drum</h2><p>Mașina care se leagănă după o denivelare sau „plonjează” la frânare are nevoie de o verificare la suspensie. Uleiul scurs pe amortizor se vede cu ochiul liber.</p><figure class="fisa glass f4"><figcaption>Testul gropii</figcaption><svg viewBox="0 0 420 92" aria-hidden="true"><path d="M0 46H420" stroke="#ffffff24"/><path d="M0.0 46L3.0 46L6.0 46L9.0 46L12.0 46L15.0 46L18.0 46L21.0 46L24.0 46.0L27.0 54.2L30.0 61.9L33.0 68.8L36.0 74.5L39.0 78.9L42.0 81.8L45.0 83.0L48.0 82.7L51.0 80.7L54.0 77.3L57.0 72.6L60.0 66.8L63.0 60.2L66.0 53.2L69.0 46.0L72.0 38.9L75.0 32.3L78.0 26.4L81.0 21.5L84.0 17.8L87.0 15.3L90.0 14.2L93.0 14.6L96.0 16.2L99.0 19.2L102.0 23.2L105.0 28.2L108.0 33.8L111.0 39.8L114.0 46.0L117.0 52.1L120.0 57.7L123.0 62.8L126.0 67.0L129.0 70.2L132.0 72.3L135.0 73.2L138.0 73.0L141.0 71.5L144.0 69.0L147.0 65.5L150.0 61.3L153.0 56.5L156.0 51.3L159.0 46.0L162.0 40.8L165.0 35.9L168.0 31.6L171.0 28.0L174.0 25.2L177.0 23.4L180.0 22.6L183.0 22.9L186.0 24.1L189.0 26.3L192.0 29.2L195.0 32.9L198.0 37.0L201.0 41.5L204.0 46.0L207.0 50.5L210.0 54.6L213.0 58.3L216.0 61.4L219.0 63.8L222.0 65.4L225.0 66.0L228.0 65.8L231.0 64.8L234.0 62.9L237.0 60.4L240.0 57.3L243.0 53.7L246.0 49.9L249.0 46.0L252.0 42.2L255.0 38.6L258.0 35.4L261.0 32.7L264.0 30.7L267.0 29.4L270.0 28.8L273.0 29.0L276.0 29.9L279.0 31.5L282.0 33.7L285.0 36.3L288.0 39.4L291.0 42.7L294.0 46.0L297.0 49.3L300.0 52.3L303.0 55.1L306.0 57.4L309.0 59.1L312.0 60.3L315.0 60.8L318.0 60.6L321.0 59.8L324.0 58.5L327.0 56.6L330.0 54.3L333.0 51.7L336.0 48.9L339.0 46.0L342.0 43.2L345.0 40.6L348.0 38.2L351.0 36.3L354.0 34.8L357.0 33.8L360.0 33.3L363.0 33.5L366.0 34.1L369.0 35.3L372.0 36.9L375.0 38.9L378.0 41.1L381.0 43.5L384.0 46.0L387.0 48.4L390.0 50.7L393.0 52.7L396.0 54.4L399.0 55.6L402.0 56.5L405.0 56.9L408.0 56.7L411.0 56.2L414.0 55.2L417.0 53.8L420.0 52.1" fill="none" stroke="#e2925a" stroke-width="2.6"/><path d="M0.0 46L3.0 46L6.0 46L9.0 46L12.0 46L15.0 46L18.0 46L21.0 46L24.0 46.0L27.0 53.4L30.0 59.7L33.0 64.9L36.0 69.0L39.0 72.0L42.0 74.0L45.0 75.0L48.0 75.2L51.0 74.5L54.0 73.3L57.0 71.5L60.0 69.2L63.0 66.7L66.0 63.9L69.0 61.0L72.0 58.0L75.0 55.1L78.0 52.4L81.0 49.7L84.0 47.4L87.0 45.2L90.0 43.4L93.0 41.8L96.0 40.5L99.0 39.6L102.0 38.9L105.0 38.5L108.0 38.3L111.0 38.3L114.0 38.5L117.0 38.9L120.0 39.5L123.0 40.1L126.0 40.8L129.0 41.6L132.0 42.3L135.0 43.1L138.0 43.9L141.0 44.6L144.0 45.3L147.0 45.9L150.0 46.4L153.0 46.9L156.0 47.2L159.0 47.6L162.0 47.8L165.0 47.9L168.0 48.0L171.0 48.0L174.0 48.0L177.0 47.9L180.0 47.8L183.0 47.7L186.0 47.5L189.0 47.3L192.0 47.1L195.0 46.9L198.0 46.7L201.0 46.5L204.0 46.3L207.0 46.1L210.0 46.0L213.0 45.8L216.0 45.7L219.0 45.6L222.0 45.6L225.0 45.5L228.0 45.5L231.0 45.5L234.0 45.5L237.0 45.5L240.0 45.5L243.0 45.5L246.0 45.6L249.0 45.6L252.0 45.7L255.0 45.7L258.0 45.8L261.0 45.8L264.0 45.9L267.0 45.9L270.0 46.0L273.0 46.0L276.0 46.1L279.0 46.1L282.0 46.1L285.0 46.1L288.0 46.1L291.0 46.1L294.0 46.1L297.0 46.1L300.0 46.1L303.0 46.1L306.0 46.1L309.0 46.1L312.0 46.1L315.0 46.1L318.0 46.1L321.0 46.1L324.0 46.0L327.0 46.0L330.0 46.0L333.0 46.0L336.0 46.0L339.0 46.0L342.0 46.0L345.0 46.0L348.0 46.0L351.0 46.0L354.0 46.0L357.0 46.0L360.0 46.0L363.0 46.0L366.0 46.0L369.0 46.0L372.0 46.0L375.0 46.0L378.0 46.0L381.0 46.0L384.0 46.0L387.0 46.0L390.0 46.0L393.0 46.0L396.0 46.0L399.0 46.0L402.0 46.0L405.0 46.0L408.0 46.0L411.0 46.0L414.0 46.0L417.0 46.0L420.0 46.0" fill="none" stroke="#f1f7f7" stroke-width="2.6"/></svg><ul><li><b>Amortizor bun</b>se oprește imediat</li><li><b>Amortizor obosit</b>continuă să se legene</li></ul></figure></div></div>
+  <div class="st in"><div class="tx"><h2>Și totul la loc</h2><p>Spune-ne ce auzi sau ce simți la volan. De acolo începe verificarea.</p><div class="cta"><a class="btn f" href="#book">Descrie problema</a></div></div></div>
+ </div>
+</section>
+
+<section id="work" class="lt">
+ <div class="in"><div class="hd"><h2>Treci peste mașină și vezi ce e sub caroserie</h2><p>Mișcă lupa peste mașină sau alege o lucrare din listă. Se luminează piesele de care ne ocupăm.</p></div></div>
+ <div id="xr" role="img" aria-label="Mașină văzută din lateral. Lupa arată piesele de sub caroserie."><div class="pan">
+  <img class="car" loading="lazy" decoding="async" src="assets/img/masina-1200.webp" srcset="assets/img/masina-1200.webp 1200w, assets/img/masina-2400.webp 2400w" sizes="(max-width:820px) 175vw, min(100vw,1560px)" width="2400" height="1056" alt="" draggable="false">
+  <div id="lens"><div class="im"><img loading="lazy" decoding="async" src="assets/img/raze-1200.webp" srcset="assets/img/raze-1200.webp 1200w, assets/img/raze-2400.webp 2400w" sizes="(max-width:820px) 175vw, min(100vw,1560px)" alt="" draggable="false"><img loading="lazy" decoding="async" class="hl" data-i="0" src="assets/img/lumina-0.webp" alt="" draggable="false"><img loading="lazy" decoding="async" class="hl on" data-i="1" src="assets/img/lumina-1.webp" alt="" draggable="false"><img loading="lazy" decoding="async" class="hl" data-i="2" src="assets/img/lumina-2.webp" alt="" draggable="false"><img loading="lazy" decoding="async" class="hl" data-i="3" src="assets/img/lumina-3.webp" alt="" draggable="false"><img loading="lazy" decoding="async" class="hl" data-i="4" src="assets/img/lumina-4.webp" alt="" draggable="false"><img loading="lazy" decoding="async" class="hl" data-i="5" src="assets/img/lumina-5.webp" alt="" draggable="false"></div></div>
+  <div id="ring"><span id="cap"></span></div>
+ </div></div>
+ <div class="in"><div id="list"><button type="button" class="lc" aria-pressed="false" data-i="0"><span class="th"><img src="assets/img/lucrare-0.webp" width="720" height="360" loading="lazy" alt=""></span><span class="tt"><b>Revizie și ulei</b><span>Ulei, filtre și verificarea nivelurilor.</span><em>Când a trecut anul sau numărul de kilometri din manual.</em></span></button><button type="button" class="lc" aria-pressed="true" data-i="1"><span class="th"><img src="assets/img/lucrare-1.webp" width="720" height="360" loading="lazy" alt=""></span><span class="tt"><b>Frâne</b><span>Plăcuțe, discuri, etriere, lichid de frână.</span><em>Când scârțâie, vibrează sau pedala coboară prea mult.</em></span></button><button type="button" class="lc" aria-pressed="false" data-i="2"><span class="th"><img src="assets/img/lucrare-2.webp" width="720" height="360" loading="lazy" alt=""></span><span class="tt"><b>Suspensie și direcție</b><span>Amortizoare, brațe, bucșe, bielete.</span><em>Când bate peste gropi sau volanul stă strâmb.</em></span></button><button type="button" class="lc" aria-pressed="false" data-i="3"><span class="th"><img src="assets/img/lucrare-3.webp" width="720" height="360" loading="lazy" alt=""></span><span class="tt"><b>Diagnoză electronică</b><span>Citirea erorilor și căutarea cauzei.</span><em>Când s-a aprins un martor sau motorul merge în avarie.</em></span></button><button type="button" class="lc" aria-pressed="false" data-i="4"><span class="th"><img src="assets/img/lucrare-4.webp" width="720" height="360" loading="lazy" alt=""></span><span class="tt"><b>Baterie și electrică</b><span>Baterie, alternator, electromotor, lumini.</span><em>Când pornește greu sau farurile scad.</em></span></button><button type="button" class="lc" aria-pressed="false" data-i="5"><span class="th"><img src="assets/img/lucrare-5.webp" width="720" height="360" loading="lazy" alt=""></span><span class="tt"><b>Evacuare</b><span>Țevi, garnituri, tobă, prinderi.</span><em>Când s-a îngroșat zgomotul sau miroase a gaze.</em></span></button></div>
+ <p class="note">Lista este orientativă. Confirmă la telefon lucrarea pentru modelul tău.</p></div>
+</section>
+
+<section id="dash" class="sec">
+ <div class="in">
+  <div class="hd"><h2>S-a aprins un martor în bord? Apasă pe el</h2><p>Roșu înseamnă că te oprești. Galben înseamnă că vii la verificare cât mai curând.</p></div>
+  <div class="bord">
+   <svg class="cad l" viewBox="-160 -160 320 320" aria-hidden="true"><defs><radialGradient id="gcl" r=".75"><stop offset="0" stop-color="#143843"/><stop offset=".62" stop-color="#07222b"/><stop offset="1" stop-color="#02090c"/></radialGradient><linearGradient id="grl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9e6e8"/><stop offset=".3" stop-color="#4b6168"/><stop offset=".7" stop-color="#1a2b31"/><stop offset="1" stop-color="#7d959b"/></linearGradient></defs><circle r="157" fill="#01070a"/><circle r="153" fill="url(#grl)"/><circle r="147" fill="url(#gcl)"/><g font-size="19" font-weight="600" fill="#e6f0f1" font-family="Mona,Arial" stroke-linecap="round"><path d="M-87.7 79.0L-101.8 91.7" stroke="#dfecee" stroke-width="3"/><text x="-72.8" y="72.1" text-anchor="middle">0</text><path d="M-104.8 70.0L-113.9 76.1" stroke="#5c7a81" stroke-width="1.6"/><path d="M-113.7 54.2L-123.7 59.0" stroke="#5c7a81" stroke-width="1.6"/><path d="M-120.3 37.4L-130.8 40.6" stroke="#5c7a81" stroke-width="1.6"/><path d="M-116.5 18.5L-135.3 21.4" stroke="#dfecee" stroke-width="3"/><text x="-96.8" y="21.8" text-anchor="middle">1</text><path d="M-126.0 1.6L-137.0 1.8" stroke="#5c7a81" stroke-width="1.6"/><path d="M-124.9 -16.4L-135.8 -17.9" stroke="#5c7a81" stroke-width="1.6"/><path d="M-121.3 -34.2L-131.9 -37.2" stroke="#5c7a81" stroke-width="1.6"/><path d="M-107.8 -48.0L-125.2 -55.7" stroke="#dfecee" stroke-width="3"/><text x="-89.5" y="-33.4" text-anchor="middle">2</text><path d="M-106.6 -67.2L-115.9 -73.1" stroke="#5c7a81" stroke-width="1.6"/><path d="M-95.8 -81.8L-104.2 -89.0" stroke="#5c7a81" stroke-width="1.6"/><path d="M-83.1 -94.7L-90.3 -103.0" stroke="#5c7a81" stroke-width="1.6"/><path d="M-64.3 -99.0L-74.6 -114.9" stroke="#dfecee" stroke-width="3"/><text x="-53.4" y="-75.7" text-anchor="middle">3</text><path d="M-52.8 -114.4L-57.4 -124.4" stroke="#5c7a81" stroke-width="1.6"/><path d="M-35.8 -120.8L-38.9 -131.4" stroke="#5c7a81" stroke-width="1.6"/><path d="M-18.1 -124.7L-19.7 -135.6" stroke="#5c7a81" stroke-width="1.6"/><path d="M0.0 -118.0L0.0 -137.0" stroke="#dfecee" stroke-width="3"/><text x="0.0" y="-91.5" text-anchor="middle">4</text><path d="M18.1 -124.7L19.7 -135.6" stroke="#5c7a81" stroke-width="1.6"/><path d="M35.8 -120.8L38.9 -131.4" stroke="#5c7a81" stroke-width="1.6"/><path d="M52.8 -114.4L57.4 -124.4" stroke="#5c7a81" stroke-width="1.6"/><path d="M64.3 -99.0L74.6 -114.9" stroke="#dfecee" stroke-width="3"/><text x="53.4" y="-75.7" text-anchor="middle">5</text><path d="M83.1 -94.7L90.3 -103.0" stroke="#5c7a81" stroke-width="1.6"/><path d="M95.8 -81.8L104.2 -89.0" stroke="#5c7a81" stroke-width="1.6"/><path d="M106.6 -67.2L115.9 -73.1" stroke="#5c7a81" stroke-width="1.6"/><path d="M107.8 -48.0L125.2 -55.7" stroke="#dfecee" stroke-width="3"/><text x="89.5" y="-33.4" text-anchor="middle">6</text><path d="M121.3 -34.2L131.9 -37.2" stroke="#5c7a81" stroke-width="1.6"/><path d="M124.9 -16.4L135.8 -17.9" stroke="#ff5a45" stroke-width="1.6"/><path d="M126.0 1.6L137.0 1.8" stroke="#ff5a45" stroke-width="1.6"/><path d="M116.5 18.5L135.3 21.4" stroke="#ff5a45" stroke-width="3"/><text x="96.8" y="21.8" text-anchor="middle">7</text><path d="M120.3 37.4L130.8 40.6" stroke="#ff5a45" stroke-width="1.6"/><path d="M113.7 54.2L123.7 59.0" stroke="#ff5a45" stroke-width="1.6"/><path d="M104.8 70.0L113.9 76.1" stroke="#ff5a45" stroke-width="1.6"/><path d="M87.7 79.0L101.8 91.7" stroke="#ff5a45" stroke-width="3"/><text x="72.8" y="72.1" text-anchor="middle">8</text><path d="M141.8 -18.7A143 143 0 0 1 106.3 95.7" fill="none" stroke="#ff5a45" stroke-width="4"/><text y="62" text-anchor="middle" font-size="15" fill="#8fb0b7" stroke="none">x1000 rot/min</text></g><g class="ac"><path d="M-22 -2.6L112 -1.2V1.2L-22 2.6Z" fill="#ff9a5c"/><path d="M-22 0H108" stroke="#ffe0c8" stroke-width=".9"/></g><circle r="17" fill="#0a1d24"/><circle r="17" fill="none" stroke="#5c7a81" stroke-width="1.5"/><path d="M-96 -92A133 133 0 0 1 96 -92A190 190 0 0 0 -96 -92Z" fill="#fff" opacity=".07"/></svg>
+   <div class="ecran"><svg id="big" aria-hidden="true"><use href="#i-ulei"/></svg><b id="mn">Presiune ulei</b><span id="mu">Oprește motorul</span></div>
+   <svg class="cad d" viewBox="-160 -160 320 320" aria-hidden="true"><defs><radialGradient id="gcd" r=".75"><stop offset="0" stop-color="#143843"/><stop offset=".62" stop-color="#07222b"/><stop offset="1" stop-color="#02090c"/></radialGradient><linearGradient id="grd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9e6e8"/><stop offset=".3" stop-color="#4b6168"/><stop offset=".7" stop-color="#1a2b31"/><stop offset="1" stop-color="#7d959b"/></linearGradient></defs><circle r="157" fill="#01070a"/><circle r="153" fill="url(#grd)"/><circle r="147" fill="url(#gcd)"/><g font-size="19" font-weight="600" fill="#e6f0f1" font-family="Mona,Arial" stroke-linecap="round"><path d="M-87.7 79.0L-101.8 91.7" stroke="#dfecee" stroke-width="3"/><text x="-72.8" y="72.1" text-anchor="middle">0</text><path d="M-108.0 64.9L-117.4 70.6" stroke="#5c7a81" stroke-width="1.6"/><path d="M-110.9 40.4L-128.7 46.9" stroke="#dfecee" stroke-width="3"/><path d="M-124.4 19.7L-135.3 21.4" stroke="#5c7a81" stroke-width="1.6"/><path d="M-117.9 -4.1L-136.9 -4.8" stroke="#dfecee" stroke-width="3"/><text x="-97.9" y="3.1" text-anchor="middle">40</text><path d="M-122.8 -28.3L-133.5 -30.8" stroke="#5c7a81" stroke-width="1.6"/><path d="M-107.8 -48.0L-125.2 -55.7" stroke="#dfecee" stroke-width="3"/><path d="M-103.2 -72.3L-112.2 -78.6" stroke="#5c7a81" stroke-width="1.6"/><path d="M-82.0 -84.9L-95.2 -98.5" stroke="#dfecee" stroke-width="3"/><text x="-68.1" y="-64.0" text-anchor="middle">80</text><path d="M-68.6 -105.7L-74.6 -114.9" stroke="#5c7a81" stroke-width="1.6"/><path d="M-44.2 -109.4L-51.3 -127.0" stroke="#dfecee" stroke-width="3"/><path d="M-24.0 -123.7L-26.1 -134.5" stroke="#5c7a81" stroke-width="1.6"/><path d="M0.0 -118.0L0.0 -137.0" stroke="#dfecee" stroke-width="3"/><text x="0.0" y="-91.5" text-anchor="middle">120</text><path d="M24.0 -123.7L26.1 -134.5" stroke="#5c7a81" stroke-width="1.6"/><path d="M44.2 -109.4L51.3 -127.0" stroke="#dfecee" stroke-width="3"/><path d="M68.6 -105.7L74.6 -114.9" stroke="#5c7a81" stroke-width="1.6"/><path d="M82.0 -84.9L95.2 -98.5" stroke="#dfecee" stroke-width="3"/><text x="68.1" y="-64.0" text-anchor="middle">160</text><path d="M103.2 -72.3L112.2 -78.6" stroke="#5c7a81" stroke-width="1.6"/><path d="M107.8 -48.0L125.2 -55.7" stroke="#dfecee" stroke-width="3"/><path d="M122.8 -28.3L133.5 -30.8" stroke="#5c7a81" stroke-width="1.6"/><path d="M117.9 -4.1L136.9 -4.8" stroke="#dfecee" stroke-width="3"/><text x="97.9" y="3.1" text-anchor="middle">200</text><path d="M124.4 19.7L135.3 21.4" stroke="#5c7a81" stroke-width="1.6"/><path d="M110.9 40.4L128.7 46.9" stroke="#dfecee" stroke-width="3"/><path d="M108.0 64.9L117.4 70.6" stroke="#5c7a81" stroke-width="1.6"/><path d="M87.7 79.0L101.8 91.7" stroke="#dfecee" stroke-width="3"/><text x="72.8" y="72.1" text-anchor="middle">240</text><text y="62" text-anchor="middle" font-size="15" fill="#8fb0b7" stroke="none">km/h</text></g><g class="ac"><path d="M-22 -2.6L112 -1.2V1.2L-22 2.6Z" fill="#ff9a5c"/><path d="M-22 0H108" stroke="#ffe0c8" stroke-width=".9"/></g><circle r="17" fill="#0a1d24"/><circle r="17" fill="none" stroke="#5c7a81" stroke-width="1.5"/><path d="M-96 -92A133 133 0 0 1 96 -92A190 190 0 0 0 -96 -92Z" fill="#fff" opacity=".07"/></svg>
+   <div class="mart" role="group" aria-label="Alege martorul aprins"><button type="button" class="r" aria-pressed="true" aria-label="Presiune ulei" data-i="0"><svg aria-hidden="true"><use href="#i-ulei"/></svg><span>Presiune ulei</span></button><button type="button" class="r" aria-pressed="false" aria-label="Temperatură motor" data-i="1"><svg aria-hidden="true"><use href="#i-temp"/></svg><span>Temperatură motor</span></button><button type="button" class="r" aria-pressed="false" aria-label="Baterie" data-i="2"><svg aria-hidden="true"><use href="#i-bat"/></svg><span>Baterie</span></button><button type="button" class="r" aria-pressed="false" aria-label="Frână" data-i="3"><svg aria-hidden="true"><use href="#i-frana"/></svg><span>Frână</span></button><button type="button" class="g" aria-pressed="false" aria-label="Motor" data-i="4"><svg aria-hidden="true"><use href="#i-motor"/></svg><span>Motor</span></button><button type="button" class="g" aria-pressed="false" aria-label="ABS" data-i="5"><svg aria-hidden="true"><use href="#i-abs"/></svg><span>ABS</span></button><button type="button" class="g" aria-pressed="false" aria-label="Presiune anvelope" data-i="6"><svg aria-hidden="true"><use href="#i-pres"/></svg><span>Presiune anvelope</span></button><button type="button" class="r" aria-pressed="false" aria-label="Airbag" data-i="7"><svg aria-hidden="true"><use href="#i-airbag"/></svg><span>Airbag</span></button></div>
   </div>
-  <div class="st in"><div><h2>Anvelopa îți spune prima</h2><p>Uzură doar pe o margine înseamnă de obicei geometrie dereglată. Uzură pe mijloc, presiune prea mare.</p><p>Limita legală a profilului este de 1,6 mm. Iarna, sub 4 mm aderența scade serios.</p></div></div>
-  <div class="st in"><div><h2>Scârțâie? Vibrează? E frâna</h2><p>Scârțâitul metalic anunță plăcuțe pe terminate. Volanul care tremură la frânare arată, de regulă, spre discuri.</p><p>Schimbate la timp, plăcuțele salvează discul.</p></div></div>
-  <div class="st in"><div><h2>Zgomotul care crește cu viteza</h2><p>Un huruit constant, care se schimbă în viraj, vine adesea de la rulmentul roții.</p><p>Pocnetele cu volanul bracat trimit la capătul de planetară și la burduful lui.</p></div></div>
-  <div class="st in"><div><h2>Amortizorul ține roata pe drum</h2><p>Mașina care se leagănă după o denivelare sau „plonjează” la frânare are nevoie de o verificare la suspensie.</p><p>Uleiul scurs pe amortizor se vede cu ochiul liber.</p></div></div>
-  <div class="st in"><div><h2>Și totul la loc</h2><p>Spune-ne ce auzi sau ce simți la volan. De acolo începe verificarea.</p><div class="cta"><a class="btn f" href="#book">Descrie problema</a></div></div></div>
+  <div class="expl glass" aria-live="polite"><div><h3>Ce înseamnă</h3><p id="m1"></p></div><div><h3>Ce faci acum</h3><p id="m2"></p></div><button class="btn f" type="button" id="mb">Pune-l în programare</button></div>
  </div>
 </section>
 
-<section id="work" class="in">
- <div class="hd"><h2>Treci peste mașină și vezi ce e sub caroserie</h2><p>Mișcă degetul sau cursorul peste desen ori alege o lucrare din listă.</p></div>
- <svg id="car" viewBox="0 0 1000 350" role="img" aria-label="Mașină văzută din lateral, cu piesele de sub caroserie">
-  <defs>
-   <linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a52238"/><stop offset=".55" stop-color="#7c1428"/><stop offset="1" stop-color="#4b0b19"/></linearGradient>
-   <linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d6b78"/><stop offset="1" stop-color="#1d252d"/></linearGradient>
-   <path id="b" d="M58 250C46 214 60 190 112 178C160 167 208 160 262 154C312 108 360 78 436 70C490 65 548 65 596 68C684 73 746 106 806 148C862 153 914 162 934 182C950 204 950 238 940 256L922 266L857 268A67 67 0 0 0 723 268L292 268A67 67 0 0 0 158 268L78 266Z"/>
-   <clipPath id="bc"><use href="#b"/></clipPath>
-   <clipPath id="lens"><circle id="lc" cx="225" cy="225" r="125"/></clipPath>
-   <g id="wh"><circle r="55" fill="#1b1b1e"/><circle r="39" fill="#c9ccd1"/><circle r="34" fill="#4c4f55"/><g id="sp" stroke="#dfe2e6" stroke-width="8" stroke-linecap="round"></g><circle r="9" fill="#eceef0"/></g>
-  </defs>
-  <ellipse cx="505" cy="312" rx="455" ry="9" fill="#22060c" opacity=".28"/>
-  <g>
-   <path d="M150 200h150v70H150zM715 200h150v70H715z" fill="#1a0408"/>
-   <use href="#b" fill="url(#p)"/>
-   <g clip-path="url(#bc)"><path d="M40 246C300 226 700 226 960 240V300H40Z" fill="#22060c" opacity=".35"/><path d="M96 190C330 160 720 158 930 184" fill="none" stroke="#ee8f9a" stroke-width="3" opacity=".75"/></g>
-   <path d="M292 152C332 114 372 91 438 84L506 82V150Z" fill="url(#w)"/><path d="M520 82L594 83C660 88 706 110 752 147L520 150Z" fill="url(#w)"/>
-   <path d="M352 150L420 86L446 84L382 150ZM560 150L604 84L620 86L580 150Z" fill="#fff" opacity=".16"/>
-   <path d="M306 158C300 200 304 236 312 262M513 82V262M716 156C722 180 712 200 704 222" fill="none" stroke="#33060f" stroke-width="2.5"/>
-   <path d="M462 176h34M664 176h34" stroke="#f2b6bd" stroke-width="5" stroke-linecap="round"/>
-   <path d="M296 150c-14-14-4-22 14-20l12 18z" fill="#7c1428"/>
-   <path d="M74 200C96 186 122 180 150 178C142 196 112 206 72 210Z" fill="#fdf3ea"/><path d="M936 186C910 178 884 176 866 178C874 194 906 202 943 204Z" fill="#ff4a36"/>
-   <use href="#wh" class="wl" transform="translate(225 256)"/><use href="#wh" class="wl" transform="translate(790 256)"/>
-  </g>
-  <g clip-path="url(#lens)" id="x">
-   <rect width="1000" height="350" fill="#2c050e"/>
-   <use href="#b" fill="#3d0914" stroke="#e9b9bf" stroke-width="2"/>
-   <path class="g" opacity=".5" d="M292 152C332 114 372 91 438 84L752 147M392 236c10-46 14-60 30-70 14 2 8 34 14 62h54M600 236c10-46 14-60 30-70 14 2 8 34 14 62h54"/>
-   <g class="g" data-k="0"><path d="M176 176h74v50h-74zM186 176v-10h54v10M190 226v12h46v-12M194 190h12v22h-12zM214 190h12v22h-12zM234 190h8v22h-8z"/><path d="M250 194h34l16 14v18h-50"/></g>
-   <g class="g" data-k="1"><circle cx="225" cy="256" r="55"/><circle cx="225" cy="256" r="33"/><circle cx="225" cy="256" r="12"/><path d="M196 232a38 38 0 0 0-8 34l12-3a26 26 0 0 1 6-22z"/><circle cx="790" cy="256" r="33"/></g>
-   <g class="g" data-k="2"><circle cx="790" cy="256" r="55"/><path d="M790 254V176M776 186l28 8-28 8 28 8-28 8 28 8-28 8M772 178h36M790 256L700 244"/></g>
-   <g class="g" data-k="3"><path d="M330 158h44l8 22h-46zM340 166h18M382 166l22-14M396 140a20 22 25 1 0 14 34M356 180v20h-22v14M334 214h-60"/></g>
-   <g class="g" data-k="4"><path d="M112 192h46v32h-46zM120 192v-7h9v7M141 192v-7h9v7M119 206h8M143 206h8M147 202v8M112 212H88v-8"/></g>
-   <g class="g" data-k="5"><path d="M262 240c20 14 40 16 70 16h70M402 246h70v20h-70zM472 256h226M698 246h0c20-30 60-34 110-22h36M844 212h70v26h-70zM914 226h28"/></g>
-  </g>
-  <circle id="ring" cx="225" cy="225" r="125" fill="none" stroke="#fff" stroke-width="5"/>
- </svg>
- <div id="list"></div>
- <p class="note">Lista este orientativă. Confirmă la telefon lucrarea pentru modelul tău.</p>
+<section id="acte" class="sec lt">
+ <div class="in"><div class="two">
+  <div class="tx"><h2>Fără surprize: ce ai dreptul să primești</h2><p class="sub">Sunt drepturile tale la orice service din România, nu favoruri. Cere-le și la noi.</p>
+   <ol id="dr"><li><button type="button" aria-pressed="true" data-i="0"><i>Când lași mașina</i><b>Comanda</b><span>Mașina, kilometrii și lucrările cerute de tine. Dacă pe factură apare altceva, ai dovada.</span></button></li><li><button type="button" aria-pressed="false" data-i="1"><i>Înainte de lucrare</i><b>Devizul</b><span>Ce se face, ce piese intră, cât costă manopera și cât durează. Îl ceri înainte să înceapă reparația.</span></button></li><li><button type="button" aria-pressed="false" data-i="2"><i>La plată</i><b>Factura detaliată</b><span>Piesele cu cantități și prețuri, plus felul în care s-a calculat manopera.</span></button></li><li><button type="button" aria-pressed="false" data-i="3"><i>La plecare</i><b>Garanția și piesele vechi</b><span>Piesele și manopera au garanție. Piesele înlocuite îți aparțin, în afara celor schimbate în garanție.</span></button></li></ol>
+   <p class="note">După ghidul <a href="https://infocons.ro/stiati-ca-cu-autoturismul-la-service-7/" target="_blank" rel="noopener">InfoCons pentru clienții de service auto</a>.</p></div>
+  <div class="teanc" aria-hidden="true"><div class="foaie" data-i="0" style="--k:0"><div class="cap"><b>Comandă de reparație</b><em>exemplu</em></div><div class="r"><span>Client</span><s style="width:60%"></s></div><div class="r"><span>Mașina</span><s style="width:60%"></s></div><div class="r"><span>Kilometri</span><s style="width:42%"></s></div><h4>Lucrări cerute</h4><div class="k"><svg viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="4" fill="none" stroke="#b8622b" stroke-width="1.8"/><path d="m5.5 10.5 3 3 6-7" fill="none" stroke="#b8622b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Verificare frâne față</div><div class="k"><svg viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="4" fill="none" stroke="#b8622b" stroke-width="1.8"/><path d="m5.5 10.5 3 3 6-7" fill="none" stroke="#b8622b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Zgomot la viraj</div><div class="sm"><s></s><span>Semnătura ta</span></div></div><div class="foaie" data-i="1" style="--k:1"><div class="cap"><b>Deviz</b><em>exemplu</em></div><div class="r"><span>Mașina</span><s style="width:60%"></s></div><table><tr><td>Operație</td><td>Cant.</td><td>Preț</td></tr><tr><td>Plăcuțe față</td><td>1 set</td><td><s></s></td></tr><tr><td>Discuri față</td><td>2 buc.</td><td><s></s></td></tr><tr><td>Manoperă</td><td>ore</td><td><s></s></td></tr></table><div class="r"><span>Durata lucrării</span><s style="width:40%"></s></div><div class="r"><span>Valabil până la</span><s style="width:40%"></s></div><div class="sm"><s></s><span>De acord</span></div></div><div class="foaie" data-i="2" style="--k:2"><div class="cap"><b>Factură</b><em>exemplu</em></div><table><tr><td>Piesă</td><td>Cant.</td><td>Preț</td></tr><tr><td>Set plăcuțe</td><td>1</td><td><s></s></td></tr><tr><td>Disc frână</td><td>2</td><td><s></s></td></tr><tr><td>Lichid</td><td>1</td><td><s></s></td></tr></table><table><tr><td>Manoperă</td><td>ore × tarif</td><td><s></s></td></tr><tr><td><b>Total cu TVA</b></td><td></td><td><s></s></td></tr></table><div class="r"><span>Nr. înmatriculare</span><s style="width:38%"></s></div></div><div class="foaie" data-i="3" style="--k:3"><div class="cap"><b>Garanție</b><em>exemplu</em></div><div class="r"><span>Piese</span><s style="width:52%"></s></div><div class="r"><span>Manoperă</span><s style="width:44%"></s></div><div class="r"><span>Kilometri la predare</span><s style="width:30%"></s></div><h4>La plecare</h4><div class="k"><svg viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="4" fill="none" stroke="#b8622b" stroke-width="1.8"/><path d="m5.5 10.5 3 3 6-7" fill="none" stroke="#b8622b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Piese vechi predate</div><div class="k"><svg viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="4" fill="none" stroke="#b8622b" stroke-width="1.8"/><path d="m5.5 10.5 3 3 6-7" fill="none" stroke="#b8622b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Factură și bon</div><div class="st_"><svg viewBox="0 0 40 40"><use href="#nut"/></svg></div></div></div>
+ </div></div>
 </section>
 
-<section id="book" class="in"><div class="two">
- <div><h2>Programarea ta, scrisă în câteva secunde</h2><p>Alege ce are mașina și ziua care îți convine. Mesajul se scrie singur, iar tu îl trimiți prin SMS sau îl citești la telefon.</p></div>
- <form id="form">
-  <fieldset><legend>Ce are nevoie mașina?</legend><div class="chips" id="chips"></div></fieldset>
-  <div class="rw"><div><label for="carm">Mașina</label><input class="fi" id="carm" placeholder="ex. Dacia Logan 2018" autocomplete="off" maxlength="60"></div><div><label for="day">Ziua</label><select class="fi" id="day"></select></div></div>
-  <div id="msg" aria-live="polite"></div>
-  <div class="cta"><a class="btn f" id="sms" href="sms:+40740231693">Deschide în SMS</a><button class="btn" type="button" id="copy">Copiază mesajul</button></div>
-  <p id="said" role="status">Mesajul pleacă doar când îl trimiți tu, la 0740 231 693.</p>
- </form>
-</div></section>
+<section id="book" class="sec">
+ <div class="ph"></div>
+ <div class="in"><div class="hd"><h2>Programarea ta, scrisă în câteva secunde</h2><p>Alege ce are mașina și ziua care îți convine. Mesajul se scrie singur, iar tu îl trimiți prin SMS sau îl citești la telefon.</p></div>
+ <div class="two">
+  <form id="form" class="glass">
+   <fieldset><legend>Ce are nevoie mașina?</legend><div class="chips" id="chips"><label><input type="checkbox" id="c0" value="Revizie și ulei"><span>Revizie și ulei</span></label><label><input type="checkbox" id="c1" value="Frâne"><span>Frâne</span></label><label><input type="checkbox" id="c2" value="Suspensie și direcție"><span>Suspensie și direcție</span></label><label><input type="checkbox" id="c3" value="Diagnoză electronică"><span>Diagnoză electronică</span></label><label><input type="checkbox" id="c4" value="Baterie și electrică"><span>Baterie și electrică</span></label><label><input type="checkbox" id="c5" value="Evacuare"><span>Evacuare</span></label><label><input type="checkbox" id="c6" value="Nu știu, se aude ceva"><span>Nu știu, se aude ceva</span></label></div></fieldset>
+   <p id="mt" hidden></p>
+   <div class="rw"><div><label for="carm">Mașina</label><input class="fi" id="carm" placeholder="ex. Dacia Logan 2018" autocomplete="off" maxlength="60"></div><div><label for="day">Ziua</label><select class="fi" id="day"></select></div></div>
+   <div class="cta"><a class="btn f" id="sms" href="sms:+40740231693">Deschide în SMS</a><button class="btn" type="button" id="copy">Copiază mesajul</button></div>
+   <p id="said" role="status">Mesajul pleacă doar când îl trimiți tu, la 0740 231 693.</p>
+  </form>
+  <div class="tfn"><div class="scr"><div class="cam"></div><div class="top"><svg aria-hidden="true"><use href="#nut"/></svg><b>Auto Total Activ</b><span>0740 231 693</span></div><div class="msgs"><div id="msg" aria-live="polite"></div><span class="ora" id="ora"></span></div><div class="inp" aria-hidden="true">Mesaj SMS</div></div></div>
+ </div></div>
+</section>
 
-<section id="contact" class="in">
- <h2>Sună și vino</h2>
- <a id="num" href="tel:+40740231693">0740 231 693</a>
- <div class="ct">
-  <div><h3>Adresa</h3><p>Strada Durău 127A<br>Sector 1, București</p><a class="btn" href="https://maps.app.goo.gl/qPLpstqeBqZqDAxj8" target="_blank" rel="noopener">Deschide harta</a></div>
-  <div><h3>Program</h3><dl id="hrs"></dl></div>
-  <div><h3>Ce spun clienții</h3><blockquote>„Foarte ok, și ca timp de așteptare, și ca preț.”</blockquote><cite>Recenzie pe Google</cite></div>
+<section id="contact" class="sec">
+ <div class="in">
+  <div class="fir"><div><h2>Nu ne crede pe cuvânt. Verifică-ne</h2><p>Avem nume, adresă și istoric. Datele de pe plăcuță sunt publice la Registrul Comerțului, iar părerile clienților, pe Google.</p>
+    <blockquote>„Foarte ok, și ca timp de așteptare, și ca preț.”</blockquote><cite>Recenzie de pe Google</cite>
+    <div class="cta"><a class="btn" href="https://maps.app.goo.gl/qPLpstqeBqZqDAxj8" target="_blank" rel="noopener">Citește recenziile pe Google</a></div></div>
+   <div class="vin" id="vin"><i></i><b>AUTO TOTAL ACTIV SRL</b><dl><div><dt>Cod fiscal</dt><dd>28508867</dd></div><div><dt>Registrul Comerțului</dt><dd>J2011006112402</dd></div><div><dt>Înființată</dt><dd>19 mai 2011</dd></div><div><dt>Activitate</dt><dd>Întreținerea și repararea autovehiculelor</dd></div><div><dt>Atelier</dt><dd>Strada Durău 127A, București</dd></div></dl></div></div>
+  <h2 class="sv">Sună și vino</h2>
+  <div><a id="num" href="tel:+40740231693">0740 231 693</a></div>
+  <div class="ct">
+   <div class="glass pr"><h3>Program</h3><div id="azi" hidden><i></i><u></u><span></span></div><dl id="hrs"></dl></div>
+   <div id="map" class="glass"><div class="fb"><span>Strada Durău 127A, Sector 1, București</span></div><div class="adr"><h3>Strada Durău 127A</h3><p>Sector 1, București</p><a href="https://maps.app.goo.gl/qPLpstqeBqZqDAxj8" target="_blank" rel="noopener">Deschide în Google Maps</a></div></div>
+  </div>
  </div>
- <div id="map"><div><span>Strada Durău 127A, Sector 1, București</span><a class="btn" href="https://maps.app.goo.gl/qPLpstqeBqZqDAxj8" target="_blank" rel="noopener">Vezi în Google Maps</a></div></div>
- <footer><span>Auto Total Activ SRL, CUI 28508867</span><a href="despre.html">Despre noi</a><span>Întreținere și reparații auto din 2011</span></footer>
+ <footer class="ft in"><div class="g">
+  <div><a class="logo" href="#show"><svg aria-hidden="true"><use href="#nut"/></svg>Auto Total Activ</a><p>Întreținere și reparații auto în București, Sector 1. Din 2011.</p></div>
+  <div><h3>Pe site</h3><ul><li><a href="#work">Lucrări</a></li><li><a href="#dash">Martori bord</a></li><li><a href="#acte">Drepturile tale</a></li><li><a href="despre.html">Despre noi</a></li></ul></div>
+  <div><h3>Contact</h3><ul><li><a href="tel:+40740231693">0740 231 693</a></li><li><a href="https://maps.app.goo.gl/qPLpstqeBqZqDAxj8" target="_blank" rel="noopener">Strada Durău 127A</a></li><li><a href="#book">Fă o programare</a></li></ul></div>
+  <div><h3>Program</h3><ul><li>Luni–vineri, 9:00–18:00</li><li>Sâmbătă, 9:00–16:00</li><li>Duminică, închis</li></ul></div></div>
+  <details><summary>Confidențialitate</summary><p>Site-ul nu are formulare care trimit date și nu pune cookie-uri proprii. Mesajul de programare se scrie pe telefonul tău și pleacă doar când îl trimiți tu. Harta este încărcată de la Google, care poate folosi cookie-uri. Dacă nu vrei asta, deschide adresa direct în aplicația de hărți.</p></details>
+  <div class="bot"><span>Auto Total Activ SRL, CUI 28508867, J2011006112402</span><span><a href="https://anpc.ro" target="_blank" rel="noopener">ANPC</a></span></div></footer>
 </section>
 </main>
-<div id="cur"></div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script>
-{
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
-
-/* program si stare deschis/inchis, ora Bucurestiului */
-const H=[null,[9,18],[9,18],[9,18],[9,18],[9,18],[9,16]],N=['Duminică','Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă'];
-const P=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Bucharest',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,+p.value]));
-const today=new Date(P.year,P.month-1,P.day),plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
-const easter=y=>{const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,m=Math.floor((d+e+114)/31),k=(d+e+114)%31+1;return new Date(y,m-1,k+13)};
-const holiday=d=>{const k=(d.getMonth()+1)+'-'+d.getDate(),e=easter(d.getFullYear());return ['1-1','1-2','1-6','1-7','1-24','5-1','6-1','8-15','11-30','12-1','12-25','12-26'].includes(k)||[-2,1,50].some(n=>+plus(e,n)===+d)};
-const wd=today.getDay(),h=P.hour+P.minute/60,o=$('#open');
-const next=()=>{for(let i=1;i<15;i++){const d=plus(today,i);if(H[d.getDay()]&&!holiday(d))return (i===1?'mâine':N[d.getDay()].toLowerCase())+' la 9:00'}};
-if(holiday(today))o.textContent='Azi e sărbătoare legală. Sună înainte să vii';
-else if(H[wd]&&h>=H[wd][0]&&h<H[wd][1]){o.classList.add('y');o.textContent='Deschis acum, până la '+H[wd][1]+':00'}
-else o.textContent='Închis acum. Deschidem '+(H[wd]&&h<9?'azi la 9:00':next());
-$('#hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="${i===wd?'t':''}"><dt>${N[i]}</dt><dd>${H[i]?H[i][0]+':00–'+H[i][1]+':00':'Închis'}</dd></div>`).join('');
-
-/* lucrari */
-const S=[['Revizie și ulei','Ulei, filtre și verificarea nivelurilor.',212,205],['Frâne','Plăcuțe, discuri, etriere, lichid de frână.',225,250],['Suspensie și direcție','Amortizoare, brațe, bucșe, bielete.',790,225],['Diagnoză electronică','Citirea erorilor și căutarea cauzei.',360,182],['Baterie și electrică','Baterie, alternator, electromotor, lumini.',135,206],['Evacuare','Țevi, garnituri, tobă, prinderi.',850,232]];
-$('#list').innerHTML=S.map((s,i)=>`<button type="button" aria-pressed="false" data-i="${i}"><b>${s[0]}</b><span>${s[1]}</span></button>`).join('');
-$('#sp').innerHTML=[0,1,2,3,4].map(i=>`<path d="M0-8V-33" transform="rotate(${i*72})"/>`).join('');
-let lx=-140,ly=205,tx=S[0][2],ty=S[0][3];
-const pick=i=>{$$('#list button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$$('#x [data-k]').forEach(g=>g.classList.toggle('on',+g.dataset.k===i))};
-$$('#list button').forEach((b,i)=>{const go=()=>{tx=S[i][2];ty=S[i][3];pick(i)};b.onclick=go;b.onpointerenter=e=>e.pointerType==='mouse'&&go()});
-const car=$('#car');
-const over=e=>{const r=car.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*1000;ty=(e.clientY-r.top)/r.height*350;let m=0,d=1e9;S.forEach((s,i)=>{const q=Math.hypot(s[2]-tx,s[3]-ty);if(q<d){d=q;m=i}});pick(m)};
-car.onpointermove=over;car.onpointerdown=over;pick(0);
-
-/* harta Google; unde e blocata ramane adresa cu link */
-{const f=document.createElement('iframe');f.title='Harta: Auto Total Activ, Strada Durău 127A';f.loading='lazy';f.allowFullscreen=true;f.referrerPolicy='no-referrer-when-downgrade';
-document.addEventListener('securitypolicyviolation',e=>{if(/frame|child/.test(e.effectiveDirective))f.remove()});
-f.src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2200!2d26.0326952!3d44.4931483!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b20396353ffd79%3A0x25f41a0cf3798338!2sAuto%20Total%20Activ!5e0!3m2!1sro!2sro';$('#map').append(f)}
-
-/* programare */
-$('#chips').innerHTML=[...S.map(s=>s[0]),'Nu știu, se aude ceva'].map((s,i)=>`<label><input type="checkbox" id="c${i}" value="${s}" ${i===1?'checked':''}><span>${s}</span></label>`).join('');
-const days=[];for(let i=1;days.length<8;i++){const d=plus(today,i);if(H[d.getDay()]&&!holiday(d))days.push(d.toLocaleDateString('ro-RO',{weekday:'long',day:'numeric',month:'long'}))}
-$('#day').innerHTML=days.map(d=>`<option>${d}</option>`).join('');
-let text='';
-const compose=()=>{const c=$$('#chips input:checked').map(x=>x.value.toLowerCase()),m=$('#carm').value.trim();
- text=`Bună ziua! Aș dori o programare ${$('#day').value}${m?' pentru '+m:''}. ${c.length?'Este vorba despre: '+c.join(', ')+'.':'Vă spun la telefon despre ce este vorba.'} Mulțumesc!`;
- $('#msg').textContent=text;$('#sms').href='sms:+40740231693?body='+encodeURIComponent(text)};
-$('#form').oninput=compose;$('#form').onsubmit=e=>e.preventDefault();compose();
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('#said').textContent='Mesaj copiat. Trimite-l la 0740 231 693.'}catch(e){getSelection().selectAllChildren($('#msg'));$('#said').textContent='Mesajul e selectat. Copiază-l și trimite-l la 0740 231 693.'}};
-
-/* litere care se latesc langa cursor */
-$$('h1 span').forEach(s=>s.innerHTML=[...s.textContent].map(c=>`<i>${c}</i>`).join(''));
-const L=$$('h1 i').map(e=>({e,w:calm?112:62}));let mx=-1e4,my=-1e4;
-addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX;my=e.clientY}});
-$$('.btn').forEach(b=>{b.onpointermove=e=>{const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;b.style.setProperty('--mx',x+'px');b.style.setProperty('--my',y+'px');if(!calm&&e.pointerType==='mouse')b.style.transform=`translate(${(x-r.width/2)*.14}px,${(y-r.height/2)*.22}px)`};b.onpointerleave=()=>b.style.transform=''});
-
-/* trecerea spre alta pagina */
-$$('a[href$="despre.html"]').forEach(a=>a.onclick=e=>{if(calm||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();$('#cur').classList.add('go');setTimeout(()=>location.href=a.href,470)});
-addEventListener('pageshow',e=>e.persisted&&$('#cur').classList.remove('go'));
-
-/* scroll lin */
-let lenis=null;try{if(!calm&&window.Lenis)lenis=new Lenis({lerp:.1,anchors:false})}catch(e){}
-$$('a[href^="#"]').forEach(a=>a.onclick=e=>{const t=$(a.getAttribute('href'));e.preventDefault();const y=t.id==='show'?innerHeight:t.getBoundingClientRect().top+scrollY-(t.id==='work'?0:20);lenis?lenis.scrollTo(y,{duration:1.5}):scrollTo(0,y)});
-
-/* roata 3D */
-let gl=null;
-try{gl=build()}catch(e){console.warn(e)}
-function build(){
- const T=THREE,R=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
- R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.82;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
- $('#stage').append(R.domElement);
- const sc=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.5,160);
- const C=x=>new T.Color(x).convertSRGBToLinear();
- // studio de lumini pentru reflexii
- const ev=new T.Scene();ev.background=C('#26272b');
- const lb=(w,hh,x,y,z,c,k)=>{const m=new T.Mesh(new T.PlaneGeometry(w,hh),new T.MeshBasicMaterial({color:C(c).multiplyScalar(k),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);ev.add(m)};
- lb(9,4,0,8,3,'#ffffff',9);lb(2,9,-8,1,4,'#fff4f0',7);lb(1.2,8,8,2,3,'#ffd0c8',6);lb(8,2,0,-7,4,'#8a3542',1.6);lb(4,4,3,3,10,'#ffffff',2.2);
- const pm=new T.PMREMGenerator(R);sc.environment=pm.fromScene(ev,.03).texture;
- const sun=new T.DirectionalLight(0xffffff,1.6);sun.position.set(-3,5,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:20});sun.shadow.bias=-.0015;sun.shadow.normalBias=.02;sc.add(sun);
- const M=(c,m,r)=>new T.MeshStandardMaterial({color:C(c),metalness:m,roughness:r,side:2});
- const rub=M('#1d1c1f',0,.78),al=M('#d5d8dd',1,.24),dark=M('#6b6e75',1,.42),st=M('#b9bcc2',1,.3),red=M('#e8301f',.25,.32),blk=M('#232226',.3,.55),pad=M('#5d5552',.2,.8);
- const root=new T.Group();sc.add(root);
- const G=n=>{const g=new T.Group();root.add(g);return g};
- const add=(g,geo,m,x=0,y=0,z=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);return o};
- const lathe=(p,n=96)=>{const g=new T.LatheGeometry(p.map(a=>new T.Vector2(a[0],a[1])),n);g.rotateX(Math.PI/2);return g};
- const cyl=(r,l,n=48,r2=r)=>{const g=new T.CylinderGeometry(r,r2,l,n);g.rotateX(Math.PI/2);return g};
- const ext=(s,d,b=.012,seg=24)=>new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:b>0,bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:seg});
-
- // anvelopa
- const tire=G();
- add(tire,lathe([[.7,-.27],[.73,-.31],[.82,-.345],[.92,-.335],[.975,-.29],[.99,-.24],[.99,.24],[.975,.29],[.92,.335],[.82,.345],[.73,.31],[.7,.27],[.69,0],[.7,-.27]]),rub);
- const tr=new T.InstancedMesh(new T.BoxGeometry(.075,.032,.1),rub,72*4),mt=new T.Object3D();let k=0;
- for(let j=0;j<4;j++)for(let i=0;i<72;i++){const a=(i+(j%2)*.5)/72*Math.PI*2;mt.position.set(Math.cos(a)*1.0,Math.sin(a)*1.0,-.186+j*.124);mt.rotation.set(0,0,a-Math.PI/2);mt.rotateY((j<2?1:-1)*.35);mt.updateMatrix();tr.setMatrixAt(k++,mt.matrix)}
- tr.castShadow=true;tire.add(tr);
- [.8,.88].forEach(r=>add(tire,new T.TorusGeometry(r,.006,8,120),rub,0,0,.345));
-
- // janta
- const rim=G();
- add(rim,lathe([[.71,-.29],[.7,-.26],[.64,-.24],[.6,-.1],[.62,.12],[.665,.24],[.7,.265],[.725,.29],[.715,.305],[.69,.295],[.655,.25],[.61,.12],[.59,-.1],[.63,-.25],[.71,-.29]]),al);
- for(let i=0;i<5;i++)for(const s of[-1,1]){const p=new T.Shape();p.moveTo(.1,-.035);p.quadraticCurveTo(.35,-.02,.66,-.036);p.lineTo(.66,.036);p.quadraticCurveTo(.35,.02,.1,.035);const o=add(rim,ext(p,.05,.014,12),al,0,0,.17);o.rotation.z=i/5*Math.PI*2+s*.155+Math.PI/2}
- add(rim,lathe([[0,.2],[.2,.19],[.215,.16],[.2,.02],[.16,0],[0,0]],64),al,0,0,.05);
- add(rim,lathe([[0,.05],[.06,.047],[.085,.03],[.088,0]],48),red,0,0,.24);
- // prezoane
- const nuts=G();for(let i=0;i<5;i++){const a=i/5*Math.PI*2+.3;add(nuts,cyl(.026,.09,6),st,Math.cos(a)*.14,Math.sin(a)*.14,.27)}
-
- // disc ventilat si gaurit
- const disc=G(),ds=new T.Shape();ds.absarc(0,0,.54,0,Math.PI*2);const hh=new T.Path();hh.absarc(0,0,.27,0,Math.PI*2,true);ds.holes.push(hh);
- for(let i=0;i<14;i++)for(let j=0;j<4;j++){const a=i/14*Math.PI*2+j*.13,r=.32+j*.06,p=new T.Path();p.absarc(Math.cos(a)*r,Math.sin(a)*r,.012,0,Math.PI*2,true);ds.holes.push(p)}
- const plate=ext(ds,.022,0,48);add(disc,plate,st,0,0,.018);add(disc,plate,st,0,0,-.04);
- for(let i=0;i<36;i++){const a=i/36*Math.PI*2,o=add(disc,new T.BoxGeometry(.24,.012,.04),dark,Math.cos(a)*.4,Math.sin(a)*.4,0);o.rotation.z=a+.25}
- add(disc,lathe([[.29,-.02],[.27,.02],[.235,.12],[.22,.13],[.08,.13],[.075,.12]],72),dark);
-
- // etrier si placute
- const arc=(r1,r2,a)=>{const s=new T.Shape();s.absarc(0,0,r2,-a,a,false);s.absarc(0,0,r1,a,-a,true);return s};
- const cal=G();add(cal,ext(arc(.36,.585,.5),.09,.02),red,0,0,.06);add(cal,ext(arc(.36,.585,.5),.09,.02),red,0,0,-.15);add(cal,ext(arc(.555,.6,.42),.2,.015),red,0,0,-.1);
- [-.25,.25].forEach(a=>add(cal,cyl(.065,.05,32),dark,Math.cos(a)*.47,Math.sin(a)*.47,.18));
- const pads=G();add(pads,ext(arc(.34,.53,.4),.03,.006),pad,0,0,.05);add(pads,ext(arc(.34,.53,.4),.03,.006),pad,0,0,-.08);
-
- // butuc, rulment, planetara cu burduf
- const hub=G();add(hub,cyl(.21,.045,64),st,0,0,.03);add(hub,cyl(.075,.13,48),dark,0,0,.09);add(hub,cyl(.17,.17,64),dark,0,0,-.08);
- for(let i=0;i<5;i++){const a=i/5*Math.PI*2+.3;add(hub,cyl(.014,.16,16),st,Math.cos(a)*.14,Math.sin(a)*.14,.12)}
- add(hub,new T.TorusGeometry(.19,.035,20,72),st,0,0,-.2);
- for(let i=0;i<14;i++){const a=i/14*Math.PI*2;add(hub,new T.SphereGeometry(.03,20,16),al,Math.cos(a)*.13,Math.sin(a)*.13,-.2)}
- const bp=[];for(let i=0;i<=40;i++){const t=i/40;bp.push([mix(.15,.06,t)+(i%5<2?.018:0)*(1-t*.4),-.26-t*.34])}add(hub,lathe(bp,64),blk);
- add(hub,cyl(.04,.9,32),st,0,0,-.95);
-
- // arc si amortizor
- const sus=G();class Hx extends T.Curve{getPoint(t){const a=t*Math.PI*2*6.5;return new T.Vector3(Math.cos(a)*.2,.35+t*.85,Math.sin(a)*.2)}}
- add(sus,new T.TubeGeometry(new Hx(),260,.027,12),red);
- const V=(r,l,y,m,r2)=>add(sus,new T.CylinderGeometry(r,r2||r,l,40),m,0,y,0);
- V(.085,.75,.02,blk);V(.032,.75,.72,al);V(.25,.035,.33,dark,.2);V(.25,.05,1.23,dark);V(.13,.07,1.3,blk);
- const eye=add(sus,new T.TorusGeometry(.075,.035,16,40),dark,0,-.42,0);
-
- // masina din care face parte roata; se dizolva dupa un plan care trece prin ea
- const car=G(),uP={value:new T.Vector4()},CZ=-2.3;
- const pt=m=>{m=m.clone();m.side=2;m.onBeforeCompile=q=>{q.uniforms.uP=uP;
-  q.vertexShader='varying vec3 vWp;\n'+q.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;\n#endif\nvWp=(modelMatrix*wq).xyz;');
-  q.fragmentShader='varying vec3 vWp;uniform vec4 uP;\n'+q.fragmentShader.replace('void main() {','void main() {\nfloat cd=dot(vWp,uP.xyz)+uP.w;if(cd<0.)discard;').replace('#include <tonemapping_fragment>','gl_FragColor.rgb+=vec3(3.,.5,.3)*smoothstep(.22,0.,cd);\n#include <tonemapping_fragment>')};return m};
- const px2=(c,m,q)=>pt(new T.MeshPhysicalMaterial({color:C(c),metalness:m,roughness:q,clearcoat:1,clearcoatRoughness:.04})),paint=px2('#c3c6cd',.8,.28),low=px2('#23262e',.7,.3),chr=pt(M('#eef0f3',1,.1)),glass=pt(M('#0b0d11',.6,.06)),trim=pt(M('#0c0c0e',.1,.6)),seam=pt(M('#3a3c42',.2,.6)),lampM=M('#ffffff',.1,.2),tailM=M('#ff2a1a',.1,.25);lampM.emissive=C('#fff3e4');lampM.emissiveIntensity=2.2;tailM.emissive=C('#ff2412');tailM.emissiveIntensity=1.2;const lamp=pt(lampM),tail=pt(tailM);
- const curve=K=>x=>{let i=0;while(i<K.length-2&&x>K[i+1][0])i++;const g=j=>K[Math.min(K.length-1,Math.max(0,j))],a=g(i-1),b=g(i),c=g(i+1),d=g(i+2),h=c[0]-b[0],t=cl((x-b[0])/h),m1=(c[1]-a[1])/(c[0]-a[0])*h,m2=(d[1]-b[1])/(d[0]-b[0])*h;return (2*t**3-3*t*t+1)*b[1]+(t**3-2*t*t+t)*m1+(3*t*t-2*t**3)*c[1]+(t**3-t*t)*m2};
- const X0=-2.5,X1=12.3,WB=9.4,AR=1.14,YB=-.55;
- const top=curve([[X0,1.18],[-2.36,1.36],[-1.7,1.53],[0,1.68],[2.6,1.82],[5.5,1.9],[9,1.98],[11.2,1.98],[12,1.9],[X1,1.66]]);
- const roof=curve([[2.7,1.7],[3.8,2.52],[4.9,3.12],[6.1,3.38],[7.6,3.36],[9,3],[10.2,2.4],[11.1,1.86]]);
- const wid=x=>{const u=Math.abs((x-(X0+X1)/2)/((X1-X0)/2));return (2.72+.11*Math.exp(-(((x-WB)/1.7)**2))+.05*Math.exp(-((x/1.5)**2)))*Math.pow(Math.max(0,1-u**(x<4?24:16)),.42)};
- // punct pe caroserie: x, inaltime relativa h
- const zf=h=>Math.pow(Math.max(0,1-h**14),1/3)*(1-.13*(1-h)**2-.034*Math.exp(-(((h-.44)/.15)**2))+.02*Math.max(0,1-Math.abs(h-.77)/.1));
- const bot=x=>{let b=YB+.22*Math.exp(-(x-X0)*1.4)+.3*Math.exp(-(X1-x)*1.2);for(const c of[0,WB]){const d=Math.abs(x-c);if(d<AR)b=Math.max(b,Math.sqrt(AR*AR-d*d))}return b};
- const loft=(xs,nv,fn,mat)=>{const by=new Map(),pos=[],n=nv*2;xs.forEach(x=>{const row=[];for(let j=0;j<nv;j++)row.push(fn(x,j));for(let j=0;j<nv;j++)pos.push(x,row[j][0],CZ+row[j][1]);for(let j=nv-1;j>=0;j--)pos.push(x,row[j][0],CZ-row[j][1])});
-  const all=[];for(let i=0;i<xs.length-1;i++)for(let j=0;j<n-1;j++){const a=i*n+j,f=[a,a+n,a+1,a+1,a+n,a+n+1];all.push(...f);const m=mat((xs[i]+xs[i+1])/2,Math.min(j,n-2-j));by.has(m)||by.set(m,[]);by.get(m).push(...f)}
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(all);g.computeVertexNormals();const nm=g.attributes.normal;
-  by.forEach((ix,m)=>{const q=new T.BufferGeometry();q.setAttribute('position',g.attributes.position);q.setAttribute('normal',nm);q.setIndex(ix);car.add(new T.Mesh(q,m))})};
- let xs=[];for(let i=0;i<=150;i++)xs.push(mix(X0,X1,(1-Math.cos(i/150*Math.PI))/2));for(const c of[0,WB])for(let i=0;i<=36;i++)xs.push(c-Math.cos(i/36*Math.PI)*AR*(i%36?1:1.0005));
- xs=xs.sort((a,b)=>a-b).filter((x,i,a)=>!i||x-a[i-1]>.002);
- const NS=22,NT=20,HS=.86,hs=(j,h0)=>{if(j<=16)return mix(h0,Math.max(h0,.77),j/16);if(j<NS)return mix(Math.max(h0,.77),Math.max(h0,HS),(j-16)/(NS-16));const a0=Math.asin(Math.max(h0,HS)**7);return Math.pow(Math.sin(mix(a0,Math.PI/2,((j-NS)/(NT-1))**1.0)),1/7)};
- loft(xs,NS+NT,(x,j)=>{const t=top(x),h0=cl((bot(x)-YB)/(t-YB),0,.97),h=hs(j,h0);return[mix(YB,t,h),wid(x)*zf(h)]},(x,j)=>{const h=j<16?(j+.5)/16*.77:.8;return x<-1.35&&h>.64&&h<.73?lamp:x>11.1&&h>.68&&h<.77?tail:x<-2.3&&h>.06&&h<.24?trim:h<.07?trim:j>=16?paint:low});
- const gx=[];for(let i=0;i<=90;i++)gx.push(mix(2.7,11.1,i/90));
- const gh=(x,j)=>{const b=top(x)-.12,t=Math.max(b+.01,roof(x)),v=j/33,k=Math.min(1,wid(x)/2.76);if(v<.5){const h=v/.5*.88;return[mix(b,t,h),k*mix(2.5,2.5-.36*(t-b),h)]}const a=(v-.5)/.5*Math.PI/2,w=2.5-.36*(t-b);return[mix(b,t,.88+.12*Math.sin(a)),k*w*Math.pow(Math.cos(a),.75)]};
- loft(gx,34,gh,(x,j)=>j<2?chr:j<15?(x>3.5&&x<9.6?(Math.abs(x-6.55)<.1?trim:glass):paint):j<20?paint:x>5&&x<8.5?paint:glass);
- const on=(x,h,k=1)=>new T.Vector3(x,mix(YB,top(x),h),CZ+k*(wid(x)*zf(h)+.004));
- for(const k of[1,-1]){for(const[a,b,h0]of[[2.85,2.7,.1],[6.5,6.5,.1],[9.3,8.02,.1]]){const P=[];for(let i=0;i<=24;i++)P.push(on(mix(b,a,cl(i/12)),mix(h0,.93,i/24),k));car.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(P),40,.014,6),seam))}
-  const S=[];for(let i=0;i<=30;i++)S.push(on(mix(1.3,8.1,i/30),.13,k));car.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(S),50,.028,8),chr));const D=[];for(let i=0;i<=40;i++){const x=mix(3.5,9.6,i/40),q=gh(x,15);D.push(new T.Vector3(x,q[0],CZ+k*(q[1]+.01)))}car.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(D),80,.026,8),chr));
-  for(const x of[5.95,8.6]){const h=new T.Mesh(new T.SphereGeometry(1,20,12),chr);h.scale.set(.32,.035,.04);h.position.copy(on(x,.76,k));car.add(h)}
-  const mr=new T.Mesh(new T.SphereGeometry(1,28,20),paint);mr.scale.set(.2,.15,.34);mr.position.set(3.75,2.14,CZ+k*2.82);car.add(mr);
-  for(const c of[0,WB]){const P=[];for(let i=0;i<=40;i++){const a=i/40*Math.PI,x=c+Math.cos(a)*AR,y=Math.sin(a)*AR;P.push(new T.Vector3(x,y,CZ+k*(wid(x)*zf(cl((y-YB)/(top(x)-YB),0,.97))-.01)))}car.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(P),60,.05,8),trim))}}
- const bx=new T.Mesh(new T.BoxGeometry(12.6,1.3,3.6),trim);bx.position.set(4.9,.12,CZ);car.add(bx);
- // grila: lamele fine intr-un trapez
- const gs=(m,o,d,x)=>{const q=new T.Shape();q.moveTo(-1.3-o,-.1-o);q.lineTo(1.3+o,-.1-o);q.lineTo(1.05+o,1+o);q.lineTo(-1.05-o,1+o);const e=new T.Mesh(ext(q,d,.02,4),m);e.rotation.y=-Math.PI/2;e.position.set(x,0,CZ);car.add(e)};
- gs(chr,.045,.1,X0+.09);gs(trim,0,.1,X0+.065);
- for(let i=-8;i<=8;i++){const z=i*.142,a=Math.abs(z),hi=(a<1.03?1:1-(a-1.03)/.25*1.1)-.05;const b=new T.Mesh(new T.BoxGeometry(.03,hi+.03,.03),chr);b.position.set(X0-.07,(hi-.05)/2,CZ+z);car.add(b)}
- const pm2=new Map(),pc=m=>pm2.get(m)||pm2.set(m,pt(m)).get(m),others=[];
- for(const[x,z,ry]of[[WB,0,0],[0,2*CZ,Math.PI],[WB,2*CZ,Math.PI]]){const g=new T.Group(),q=new T.Group();[tire,rim,nuts,disc].forEach(o=>q.add(o.clone()));q.traverse(o=>{if(o.isMesh){o.material=pc(o.material);o.castShadow=o.receiveShadow=false}});g.position.set(x,0,z);g.rotation.y=ry;g.add(q);car.add(g);others.push([q,ry?-1:1])}
- // umbra de pe asfalt
- const cv=document.createElement('canvas');cv.width=cv.height=128;const cx=cv.getContext('2d'),gr=cx.createRadialGradient(64,64,8,64,64,64);gr.addColorStop(0,'rgba(12,0,3,.95)');gr.addColorStop(.6,'rgba(12,0,3,.55)');gr.addColorStop(1,'rgba(12,0,3,0)');cx.fillStyle=gr;cx.fillRect(0,0,128,128);
- const shm=new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),transparent:true,depthWrite:false}),sh=new T.Mesh(new T.PlaneGeometry(18.5,8.6),shm);sh.rotation.x=-Math.PI/2;sh.position.set(4.9,-1.03,CZ);car.add(sh);
-
- // cadre: desfacere, rotatii, piesa urmarita, marime
- const K=[{e:0,y:-.55,x:.12,f:0,s:1.32,a:0,b:0},{e:.55,y:-.95,x:.16,f:.85,s:1.5,a:0,b:0},{e:1,y:-.75,x:.2,f:-.5,s:1.3,a:1,b:0},{e:1,y:-1,x:.22,f:-1.95,s:1.4,a:1,b:1},{e:1,y:-.6,x:.1,f:-2.5,s:1.4,a:1,b:1},{e:0,y:.45,x:.08,f:0,s:1.3,a:0,b:0}];
- let W=0,Hh=0,mob=false;
- const size=()=>{const b=$('#stage');W=b.clientWidth;Hh=b.clientHeight;mob=W<=820;R.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.75:2));R.setSize(W,Hh,false);cam.aspect=W/Hh;
-  const sx=mob?0:-W*.2,sy=mob?Hh*.1:0;cam.setViewOffset(W,Hh,sx,sy,W,Hh);cam.updateProjectionMatrix()};
- new ResizeObserver(size).observe($('#stage'));size();
- const END=2.9;let spin=0,px=0,py=0,intro=calm||scrollY>80?END:0;if(!intro)$('#show').classList.add('wait');
- return{draw(p,vel,dt){
-  const i=Math.min(K.length-2,Math.floor(p)),t=ease(cl((p-i-.12)/.76)),a=K[i],b=K[i+1],v=n=>mix(a[n],b[n],t),e=v('e');
-  intro=Math.min(END,intro+dt*(p>.03?3:1));if(intro>2.35)$('#show').classList.remove('wait');const zm=ease(cl((intro-1.25)/1.65)),drive=24*(1-cl(intro/1.05))**3;car.visible=intro<END-.3;
-  if(!calm){px+=((mx>0?mx/innerWidth-.5:0)-px)*.05;py+=((my>0?my/innerHeight-.5:0)-py)*.05;spin-=vel*.0022+dt*.12*zm}
-  const sp=spin-drive;others.forEach(([g,k])=>g.rotation.z=sp*k);
-  rim.position.z=e*1.75;nuts.position.z=e*2.6;tire.position.z=e*.75;disc.position.z=-e*.75-.02;cal.position.z=-e*.05-.02;cal.position.x=-e*.55;pads.position.z=-e*.35-.02;pads.position.x=-e*.32;hub.position.z=-e*1.5-.02;sus.position.set(0,-e*.35,-.62-e*1.95);
-  rim.position.y=tire.position.y=nuts.position.y=-v('a')*5;disc.position.y=cal.position.y=pads.position.y=-v('b')*4.5;const g0=ease(cl(e/.45));sus.visible=g0>.01;sus.scale.setScalar(Math.max(.01,g0));cam.setViewOffset(W,Hh,mob?0:-W*.2*zm,mob?Hh*mix(-.01,.1,cl(p)):0,W,Hh);[rim,tire,nuts].forEach(g=>g.rotation.z=sp);disc.rotation.z=hub.rotation.z=sp;cal.rotation.z=pads.rotation.z=Math.PI*(.93);
-  root.rotation.set(mix(.1,v('x'),zm)+py*.25*zm,mix(.62,v('y'),zm)+px*.5*zm,0);
-  // piesa urmarita ramane in centru
-  const f=v('f'),fy=i===3?-.35*t+.45*t:i===4?.1*(1-t):0;root.position.set(0,0,0);root.updateMatrixWorld();const c=new T.Vector3(mix(4.9-drive,0,zm),mix(1,fy,zm),mix(CZ,f,zm)).applyMatrix4(root.matrixWorld);root.position.sub(c);if(car.visible){root.updateMatrixWorld();const d=new T.Vector3().setFromMatrixColumn(root.matrixWorld,0),sw=mix(13.8,-3.4,ease(cl((intro-1.3)/1.15)));uP.value.set(-d.x,-d.y,-d.z,d.dot(root.position)+sw);shm.opacity=1-cl((intro-1.3)/.6)}
-  const half=v('s')*(mob?1.0:1.02),fit=mob?half/Math.min(cam.aspect,.72)*.98:half*Math.max(1,1.25/cam.aspect);const far=Math.max(8.9/cam.aspect,4.4);cam.position.set(0,0,Math.exp(mix(Math.log(far),Math.log(fit),zm))/Math.tan(14*Math.PI/180));
-  R.render(sc,cam)}};
-}
-
-/* bucla unica */
-const show=$('#show'),work=$('#work'),hd=$('header');let last=performance.now(),ls=scrollY,vel=0;
-const frame=now=>{
- const dt=Math.min(.05,(now-last)/1000);last=now;lenis&&lenis.raf(now);
- const y=scrollY;vel+=((y-ls)-vel)*.18;ls=y;
- const vis=y<show.offsetTop+show.offsetHeight;
- if(gl&&vis){const st=$$S,mid=y+innerHeight*.5;let p=0;for(let i=0;i<st.length-1;i++){const a=st[i].offsetTop+st[i].offsetHeight/2,b=st[i+1].offsetTop+st[i+1].offsetHeight/2;if(mid>=a)p=i+cl((mid-a)/(b-a))}gl.draw(Math.min(p,st.length-1.0001),vel,dt)}
- if(y<innerHeight&&!calm)for(const l of L){const r=l.e.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-mx,r.top+r.height/2-my),g=mx<0?104:mix(125,80,cl(d/420));l.w+=(g-l.w)*.09;l.e.style.setProperty('--w',l.w.toFixed(1))}
- const wr=work.getBoundingClientRect();
- if(wr.top<innerHeight&&wr.bottom>0){work.style.setProperty('--c',calm?0:cl(wr.top/innerHeight).toFixed(3));lx=mix(lx,tx,calm?1:.09);ly=mix(ly,ty,calm?1:.09);for(const c of[$lc,$ring]){c.setAttribute('cx',lx.toFixed(1));c.setAttribute('cy',ly.toFixed(1))}}
- if(!calm){const b=$map.getBoundingClientRect();if(b.top<innerHeight&&b.bottom>0)$map.style.setProperty('--m',cl((b.top/innerHeight-.45)/.55).toFixed(3))}
- hd.classList.toggle('dk',wr.top<30&&wr.bottom>50);hd.classList.toggle('sc',y>40);
- requestAnimationFrame(frame)};
-const $$S=$$('.st'),$lc=$('#lc'),$ring=$('#ring'),$map=$('#map');
-if(calm)L.forEach(l=>l.e.style.setProperty('--w',l.w));
-requestAnimationFrame(frame);
-}
-</script>
-
+<div id="bar"><a class="btn f" href="tel:+40740231693"><svg aria-hidden="true"><use href="#tel"/></svg>Sună</a><a class="btn" href="#book">Programare</a></div>
+<div id="cur"><svg aria-hidden="true" viewBox="0 0 40 40"><use href="#nut"/></svg></div>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/index.js"></script>
 </body>
 </html>
