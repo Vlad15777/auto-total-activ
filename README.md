@@ -1,10 +1,10 @@
-# Auto Total Activ
+# Best Car Service
 
-Site de prezentare pentru service-ul auto **Auto Total Activ**, Strada Durău 127A, Sector 1, București.
+Site de prezentare pentru service-ul auto **Best Car Service**, Intrarea Borceag 11, Sector 3, București.
 
 **[Vezi site-ul live](https://auto-total-activ.vercel.app)**
 
-[![Prima pagină Auto Total Activ](preview.jpg)](https://auto-total-activ.vercel.app)
+[![Prima pagină Best Car Service](preview.jpg)](https://auto-total-activ.vercel.app)
 
 ## Ce are
 
@@ -35,9 +35,9 @@ Merge pe telefon, tabletă și calculator. Respectă setarea „Reduce mișcarea
 
 Site-ul este static, fără instalare sau build. Ca să îl vezi local, pornește un server simplu în folder (de exemplu `python3 -m http.server`) și deschide adresa afișată. Orice modificare urcată pe `main` se publică automat pe Vercel.
 
-- **Telefonul** apare în ambele pagini și în `assets/index.js`: caută `0740 231 693` și `+40740231693`.
+- **Telefonul** apare în ambele pagini și în `assets/index.js`: caută `0722 200 528` și `+40722200528`.
 - **Programul** este la începutul fișierului `assets/index.js` și în subsolul paginilor.
 
-Versiunile dinainte sunt păstrate în ramurile `versiunea-limuzina` și `versiunea-bordo`.
+Site-ul dinainte, Auto Total Activ, este păstrat în ramura `versiunea-auto-total-activ`, iar variantele lui mai vechi în `versiunea-limuzina` și `versiunea-bordo`.
 
 Făcut cu [Three.js](https://threejs.org), [Lenis](https://github.com/darkroomengineering/lenis) și fontul [Mona Sans](https://github.com/github/mona-sans). Modelele 3D sunt originale, create în Blender.

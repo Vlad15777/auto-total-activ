@@ -2,25 +2,25 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
-const TEL='0740 231 693';
+const TEL='0722 200 528';
 
 /* ---------- program, ora Bucureștiului ---------- */
-const H=[null,[9,18],[9,18],[9,18],[9,18],[9,18],[9,16]],N=['Duminică','Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă'];
+const H=[null,[10,21],[10,21],[10,21],[10,21],[10,21],[10,17]],N=['Duminică','Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă'];
 const P=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Bucharest',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,+p.value]));
 const today=new Date(P.year,P.month-1,P.day),plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const easter=y=>{const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,m=Math.floor((d+e+114)/31),k=(d+e+114)%31+1;return new Date(y,m-1,k+13)};
 const holiday=d=>{const k=(d.getMonth()+1)+'-'+d.getDate(),e=easter(d.getFullYear());return['1-1','1-2','1-6','1-7','1-24','5-1','6-1','8-15','11-30','12-1','12-25','12-26'].includes(k)||[-2,1,50].some(n=>+plus(e,n)===+d)};
 const wd=today.getDay(),h=P.hour+P.minute/60,o=$('#open'),fest=(P.month===12&&P.day>=24)||(P.month===1&&P.day<=2);
-const next=()=>{for(let i=1;i<15;i++){const d=plus(today,i);if(H[d.getDay()]&&!holiday(d))return(i===1?'mâine':N[d.getDay()].toLowerCase())+' la 9:00'}};
+const next=()=>{for(let i=1;i<15;i++){const d=plus(today,i);if(H[d.getDay()]&&!holiday(d))return(i===1?'mâine':N[d.getDay()].toLowerCase())+' la 10:00'}};
 {let t;if(holiday(today))t='Azi e sărbătoare legală. Sună înainte să vii';
  else if(H[wd]&&h>=H[wd][0]&&h<H[wd][1]){o.classList.add('y');t='Deschis acum, până la '+H[wd][1]+':00'}
- else t='Închis acum. Deschidem '+(H[wd]&&h<9?'azi la 9:00':next());
+ else t='Închis acum. Deschidem '+(H[wd]&&h<10?'azi la 10:00':next());
  if(fest&&!holiday(today))t+='. De sărbători, sună înainte';o.textContent=t}
 $('#hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="${i===wd?'t':''}"><dt>${N[i]}</dt><dd>${H[i]?H[i][0]+':00–'+H[i][1]+':00':'Închis'}</dd></div>`).join('');
-if(H[wd]&&!holiday(today)){const a=$('#azi'),f=x=>cl((x-7)/13)*100+'%';a.hidden=false;a.style.setProperty('--a',f(H[wd][0]));a.style.setProperty('--b',f(H[wd][1]));a.style.setProperty('--n',f(h));a.querySelector('span').textContent='Acum e ora '+P.hour+':'+String(P.minute).padStart(2,'0')}
+if(H[wd]&&!holiday(today)){const a=$('#azi'),f=x=>cl((x-7)/15)*100+'%';a.hidden=false;a.style.setProperty('--a',f(H[wd][0]));a.style.setProperty('--b',f(H[wd][1]));a.style.setProperty('--n',f(h));a.querySelector('span').textContent='Acum e ora '+P.hour+':'+String(P.minute).padStart(2,'0')}
 
 /* ---------- lucrări și lupa ---------- */
-const S=[[.2676,.531],[.2808,.6596],[.774,.485],[.4505,.483],[.4021,.5],[.5702,.6412]],SN=$$('.lc b').map(b=>b.textContent);
+const S=[[.2676,.531],[.2808,.6596],[.4505,.483],[.4021,.5],[.70,.47],[.5702,.6412]],SN=$$('.lc b').map(b=>b.textContent);
 const xr=$('#xr'),pan=$('.pan'),lens=$('#lens'),im=$('#lens .im'),ring=$('#ring'),cap=$('#cap'),lc=$$('.lc'),hl=$$('.hl');
 let sel=1,tx=S[1][0],ty=S[1][1],lx=-.12,ly=.5,sx=0;
 const pick=i=>{if(sel===i&&cap.textContent)return;sel=i;lc.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));hl.forEach((g,j)=>g.classList.toggle('on',i===j));cap.textContent=SN[i]};
@@ -33,14 +33,14 @@ let XW=0,XH=0,VW=0;const xs=()=>{XW=pan.offsetWidth;XH=pan.offsetHeight;VW=xr.of
 
 /* ---------- martorii din bord ---------- */
 const MA=[
- ['Presiunea uleiului a scăzut prea mult. Fără ulei, motorul se poate gripa în câteva minute.','Oprește motorul imediat ce poți în siguranță. Verifică nivelul și sună. Nu mai porni.',0,'Oprește motorul'],
- ['Motorul se supraîncălzește. Cauze obișnuite: lichid de răcire puțin, pompă, termostat sau ventilator.','Oprește și lasă motorul să se răcească. Nu deschide bușonul cât e cald.',0,'Oprește motorul'],
- ['Bateria nu se mai încarcă. De vină poate fi alternatorul, cureaua sau o legătură slăbită.','Mai mergi puțin, cât ține bateria. Închide consumatorii și vino direct la verificare.',4,'Nu amâna'],
+ ['Presiunea uleiului a scăzut prea mult. Fără ulei, motorul se poate gripa în câteva minute.','Oprește motorul imediat ce poți în siguranță. Verifică nivelul și sună. Nu mai porni.',1,'Oprește motorul'],
+ ['Motorul se supraîncălzește. Cauze obișnuite: lichid de răcire puțin, pompă, termostat sau ventilator.','Oprește și lasă motorul să se răcească. Nu deschide bușonul cât e cald.',1,'Oprește motorul'],
+ ['Bateria nu se mai încarcă. De vină poate fi alternatorul, cureaua sau o legătură slăbită.','Mai mergi puțin, cât ține bateria. Închide consumatorii și vino direct la verificare.',3,'Nu amâna'],
  ['Frâna de mână e trasă, lichidul de frână a scăzut sau există o defecțiune.','Dacă frâna de mână e jos și martorul rămâne aprins, nu mai pleca de pe loc.',1,'Oprește mașina'],
- ['Calculatorul a înregistrat o eroare la motor sau la evacuare. Cauza se află cu testerul.','Dacă stă aprins, mergi domol până la service. Dacă clipește, oprește: se poate distruge catalizatorul.',3,'Programează diagnoza'],
- ['ABS-ul nu mai lucrează. Frâna obișnuită merge, dar roțile se pot bloca la o frânare bruscă.','Condu mai încet, mai ales pe ud, și programează o verificare.',1,'Verifică în curând'],
+ ['Calculatorul a înregistrat o eroare la motor sau la evacuare. Cauza se află cu testerul.','Dacă stă aprins, mergi domol până la service. Dacă clipește, oprește: se poate distruge catalizatorul.',2,'Programează diagnoza'],
+ ['ABS-ul nu mai lucrează. Frâna obișnuită merge, dar roțile se pot bloca la o frânare bruscă.','Condu mai încet, mai ales pe ud, și programează o verificare.',2,'Verifică în curând'],
  ['Una dintre anvelope are presiunea prea mică.','Măsoară presiunea la rece, în toate patru. Dacă scade din nou, ai o pană lentă.',-1,'Verifică azi'],
- ['Sistemul airbag are o defecțiune. La un accident s-ar putea să nu se deschidă.','Programează o verificare cât mai repede.',3,'Nu amâna']];
+ ['Sistemul airbag are o defecțiune. La un accident s-ar putea să nu se deschidă.','Programează o verificare cât mai repede.',2,'Nu amâna']];
 const mb=$$('.mart button'),big=$('#big use'),ek=$('.ecran');let mi=0,mar='',boot=calm?9:-1,ga=[-222,-222],gt=[-195.6,-222];
 const warn=(i,q)=>{mi=i;mb.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));big.setAttribute('href',mb[i].querySelector('use').getAttribute('href'));$('#mn').textContent=mb[i].getAttribute('aria-label');$('#mu').textContent=MA[i][3];$('#m1').textContent=MA[i][0];$('#m2').textContent=MA[i][1];ek.classList.toggle('g',mb[i].className==='g');if(!q)ga[0]+=9};
 mb.forEach((b,i)=>b.onclick=()=>warn(i));warn(0,1);
@@ -50,9 +50,9 @@ const dr=$$('#dr button'),fo=$$('.foaie');const doc=i=>{dr.forEach((b,j)=>b.setA
 dr.forEach((b,i)=>{b.onclick=()=>doc(i);b.onpointerenter=e=>e.pointerType==='mouse'&&doc(i)});
 
 /* ---------- harta; unde e blocată rămâne adresa ---------- */
-{const f=document.createElement('iframe');f.title='Harta: Auto Total Activ, Strada Durău 127A';f.loading='lazy';f.allowFullscreen=true;f.referrerPolicy='no-referrer-when-downgrade';
+{const f=document.createElement('iframe');f.title='Harta: Best Car Service, Intrarea Borceag 11';f.loading='lazy';f.allowFullscreen=true;f.referrerPolicy='no-referrer-when-downgrade';
 document.addEventListener('securitypolicyviolation',e=>{if(/frame|child/.test(e.effectiveDirective))f.remove()});
-f.src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2200!2d26.0326952!3d44.4931483!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b20396353ffd79%3A0x25f41a0cf3798338!2sAuto%20Total%20Activ!5e0!3m2!1sro!2sro';$('.fb').after(f)}
+f.src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2200!2d26.1283172!3d44.4132777!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b1ff800132ee69%3A0x9d8274fce0a243c5!2sBest%20Car%20Service%20Auto%20Sector%203!5e0!3m2!1sro!2sro';$('.fb').after(f)}
 
 /* ---------- programare ---------- */
 const days=[];for(let i=1;days.length<8;i++){const d=plus(today,i);if(H[d.getDay()]&&!holiday(d))days.push(d.toLocaleDateString('ro-RO',{weekday:'long',day:'numeric',month:'long'}))}
@@ -61,7 +61,7 @@ $('#ora').textContent=P.hour+':'+String(P.minute).padStart(2,'0');
 let text='';const mt=$('#mt');
 const compose=()=>{const c=$$('#chips input:checked').map(x=>x.value.toLowerCase()),m=$('#carm').value.trim();
  text=`Bună ziua! Aș dori o programare ${$('#day').value}${m?' pentru '+m:''}. ${c.length?'Este vorba despre: '+c.join(', ')+'.':mar?'':'Vă spun la telefon despre ce este vorba.'}${mar?` S-a aprins martorul „${mar}”.`:''} Mulțumesc!`.replace(/ {2,}/g,' ');
- $('#msg').textContent=text;$('#sms').href='sms:+40740231693?body='+encodeURIComponent(text)};
+ $('#msg').textContent=text;$('#sms').href='sms:+40722200528?body='+encodeURIComponent(text)};
 $('#form').oninput=compose;$('#form').onsubmit=e=>e.preventDefault();compose();
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('#said').textContent=`Mesaj copiat. Trimite-l la ${TEL}.`}catch(e){getSelection().selectAllChildren($('#msg'));$('#said').textContent=`Mesajul e selectat. Copiază-l și trimite-l la ${TEL}.`}};
 $('#mb').onclick=()=>{mar=mb[mi].getAttribute('aria-label').toLowerCase();const k=MA[mi][2];$$('#chips input').forEach((x,i)=>x.checked=i===k);
