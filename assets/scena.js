@@ -24,7 +24,8 @@ const unz=z=>z&1?-((z+1)>>1):z>>1;
 function meshPart(B,e){
  const v=e.v,pos=new Float32Array(v*3),nor=new Float32Array(v*3),ao=new Float32Array(v),q=[0,0,0];
  for(let a=0;a<3;a++){let s=0;const o=e.p+a*v,h=e.p+3*v+a*v;const lo=e.lo[a],k=e.s;for(let i=0;i<v;i++){s=(s+unz(B[o+i]|B[h+i]<<8))&65535;const x=lo+s*k;if(a===0)pos[i*3]=x;else if(a===1)pos[i*3+2]=-x;else pos[i*3+1]=x}}
- for(let a=0;a<3;a++){let s=0;const o=e.q+a*v;for(let i=0;i<v;i++){s=(s+B[o+i])&255;const x=(s>127?s-256:s)/127;if(a===0)nor[i*3]=x;else if(a===1)nor[i*3+2]=-x;else nor[i*3+1]=x}}
+ if(e.h)for(let a=0;a<3;a++){let s=0;const o=e.q+a*v,h=e.q+3*v+a*v;for(let i=0;i<v;i++){s=(s+unz(B[o+i]|B[h+i]<<8))&65535;const x=s/32767.5-1;if(a===0)nor[i*3]=x;else if(a===1)nor[i*3+2]=-x;else nor[i*3+1]=x}}
+ else for(let a=0;a<3;a++){let s=0;const o=e.q+a*v;for(let i=0;i<v;i++){s=(s+B[o+i])&255;const x=(s>127?s-256:s)/127;if(a===0)nor[i*3]=x;else if(a===1)nor[i*3+2]=-x;else nor[i*3+1]=x}}
  {let s=0;for(let i=0;i<v;i++){s=(s+B[e.a+i])&255;ao[i]=s/255}}
  const n=e.i,idx=new Uint32Array(n);let s=0;for(let i=0;i<n;i++){let z=0;for(let k=0;k<e.w;k++)z|=B[e.x+k*n+i]<<(8*k);s+=unz(z);idx[i]=s}
  return{pos,nor,ao,idx,n:e.n};
@@ -56,14 +57,14 @@ vec4 hexc(vec2 p){const vec2 s=vec2(1.,1.7320508);vec4 h=floor(vec4(p,p-vec2(.5,
 float hexd(vec2 p){p=abs(p);return max(dot(p,vec2(.5,.8660254)),p.x);}
 `;
 const DEF={ // culoare, metal, rugozitate, lac, emisie
- vopsea_sus:['#c4c9cd',.88,.25,1],vopsea_jos:['#0b4250',.62,.27,1],geam:['#06090a',.2,.03,1],negru_lucios:['#070809',0,.14,.6],negru_mat:['#0d0f10',0,.62],crom:['#eceef0',1,.07],satin:['#b9bfc4',1,.24],cupru:['#c9743f',1,.24],rost:['#020303',0,.9],
+ vopsea_sus:['#0b586c',.66,.25,1],vopsea_jos:['#0b586c',.66,.25,1],geam:['#06090a',.2,.03,1],negru_lucios:['#070809',0,.14,.6],negru_mat:['#0d0f10',0,.62],crom:['#eceef0',1,.07],satin:['#b9bfc4',1,.24],cupru:['#c9743f',1,.24],rost:['#020303',0,.9],
  led:['#ffffff',0,.3,0,'#f1f7ff',7],led_mic:['#ffffff',0,.3,0,'#eaf3ff',4],stop:['#5a0508',0,.12,1,'#ff1a10',1.2],clar:['#ffffff',0,0,0],plastic:['#17191b',0,.45],piele:['#7a4526',0,.55],bord:['#121516',0,.6],placuta:['#f2f3f1',0,.4],placuta_text:['#0a0c0d',0,.5],
  cauciuc:['#1a1b1d',0,.74],cauciuc_litere:['#2b2d30',0,.5],polisat:['#e9ecee',1,.2],grafit:['#3a4146',.9,.36],otel:['#c3c8cc',1,.24],fonta:['#4b5054',.75,.52],disc:['#b9bfc4',1,.27],etrier:['#c46a34',.72,.26,1],placute:['#3b3532',0,.85],spate_placuta:['#1b1d1f',.5,.45],burduf:['#17191b',0,.48],arc:['#c9743f',.55,.3,1],alb:['#f1f3f3',0,.45],zinc:['#9aa3a6',1,.38],
  alu_turnat:['#8f999d',.9,.42],alu_fin:['#c2c8cb',1,.26],plastic_n:['#15191b',0,.42],furtun_n:['#181b1d',0,.5],inox:['#b9b4ac',1,.24],inox_cald:['#a58f7c',1,.28],cablu_rosu:['#b3261e',0,.4],baterie:['#1a2428',0,.35],vas:['#d9e2e2',0,.35],gri:['#59636a',.2,.5],auriu:['#c9a35a',1,.3],tabla:['#1c4552',.55,.42],tabla2:['#123340',.4,.5]};
 const G={fog:{value:new T.Vector2(.34,1.6)},fogc:{value:new T.Color('#051d25')},mir:{value:0},flip:{value:1},edge:{value:new T.Color('#f39a5c')}};
 function material(name,o={}){
  const d=DEF[name]||['#888',0,.5],P={color:d[0],metalness:d[1],roughness:d[2],side:o.side??T.DoubleSide};let m;
- if(d[3]){m=new T.MeshPhysicalMaterial({...P,clearcoat:d[3],clearcoatRoughness:.03})}else m=new T.MeshStandardMaterial(P);
+ if(d[3]){m=new T.MeshPhysicalMaterial({...P,clearcoat:d[3],clearcoatRoughness:name.startsWith('vopsea')?.15:.05})}else m=new T.MeshStandardMaterial(P);
  if(d[4]){m.emissive.set(d[4]);m.emissiveIntensity=d[5]}
  if(name==='geam'){m.transparent=true;m.opacity=.93;m.envMapIntensity=.5}
  if(name==='clar'){m.transparent=true;m.opacity=.10;m.color.set('#cfe3e6');m.metalness=.5;m.roughness=.02}

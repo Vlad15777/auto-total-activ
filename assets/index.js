@@ -20,7 +20,7 @@ $('#hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="${i===wd?'t':''}"><dt>${
 if(H[wd]&&!holiday(today)){const a=$('#azi'),f=x=>cl((x-7)/13)*100+'%';a.hidden=false;a.style.setProperty('--a',f(H[wd][0]));a.style.setProperty('--b',f(H[wd][1]));a.style.setProperty('--n',f(h));a.querySelector('span').textContent='Acum e ora '+P.hour+':'+String(P.minute).padStart(2,'0')}
 
 /* ---------- lucrări și lupa ---------- */
-const S=[[.2542,.5428],[.2646,.6621],[.7656,.5],[.4235,.5],[.3781,.515],[.546,.6433]],SN=$$('.lc b').map(b=>b.textContent);
+const S=[[.2676,.531],[.2808,.6596],[.774,.485],[.4505,.483],[.4021,.5],[.5702,.6412]],SN=$$('.lc b').map(b=>b.textContent);
 const xr=$('#xr'),pan=$('.pan'),lens=$('#lens'),im=$('#lens .im'),ring=$('#ring'),cap=$('#cap'),lc=$$('.lc'),hl=$$('.hl');
 let sel=1,tx=S[1][0],ty=S[1][1],lx=-.12,ly=.5,sx=0;
 const pick=i=>{if(sel===i&&cap.textContent)return;sel=i;lc.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));hl.forEach((g,j)=>g.classList.toggle('on',i===j));cap.textContent=SN[i]};
