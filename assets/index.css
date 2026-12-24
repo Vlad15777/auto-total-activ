@@ -168,3 +168,8 @@ blockquote{margin-top:30px;font-size:clamp(22px,2.2vw,29px);line-height:1.3;font
 .adr{position:absolute;left:18px;bottom:28px;z-index:2;padding:18px 22px;border-radius:18px;background:linear-gradient(#fff,#f4f7f7);color:var(--ink);box-shadow:0 24px 44px -16px #000a,0 6px 12px -4px #0006}.adr p{color:var(--ink2)}.adr a{display:inline-flex;min-height:40px;align-items:center;font-weight:600;color:var(--cu-ink);text-underline-offset:4px}
 @media(max-width:900px){.fir,.ct{grid-template-columns:minmax(0,1fr)}#map{min-height:430px}}
 @media(max-width:480px){.pr{padding:22px 20px 14px}}
+
+/* nouă lucrări în loc de patru */
+@media(min-width:821px){.st{min-height:118vh}}
+#rail{gap:2px}#rail button{padding:0 clamp(8px,.86vw,14px);font-size:clamp(13.5px,1.04vw,15px)}
+.pr p{color:var(--mist);margin-bottom:20px}

@@ -22,7 +22,7 @@ ATA3D.hero=async function(el,{calm=false,skip=false,data}={}){
  const bu={t:{value:rt.texture},px:{value:new T.Vector2()},b:{value:1},a:{value:1},l:{value:0}};
  const bm=new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,uniforms:bu,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`uniform sampler2D t;uniform vec2 px;uniform float b,a,l;varying vec2 u;
   void main(){vec4 s=texture2D(t,u);float w=1.;for(int i=1;i<${small?14:24};i++){float f=float(i),r=sqrt(f/${small?14:24}.)*b;vec2 o=vec2(cos(f*2.39996),sin(f*2.39996))*r*px;vec4 c=texture2D(t,u+o);c.rgb=min(c.rgb,vec3(6.));s+=c;w+=1.;}s/=w;
-   float v=1.-l*smoothstep(.62,.02,u.x)*.72;v*=1.-.45*smoothstep(.45,1.05,length((u-vec2(.62,.5))*vec2(1.25,1.15)));gl_FragColor=vec4(s.rgb/max(s.a,.001)*v,s.a*a);
+   float v=1.-l*smoothstep(.62,.02,u.x)*.84;v*=1.-.45*smoothstep(.45,1.05,length((u-vec2(.62,.5))*vec2(1.25,1.15)));gl_FragColor=vec4(s.rgb/max(s.a,.001)*v,s.a*a);
    #include <tonemapping_fragment>
    #include <encodings_fragment>
   }`});const bs=new T.Scene(),bq2=new T.Mesh(new T.PlaneGeometry(2,2),bm);bq2.frustumCulled=false;bs.add(bq2);
@@ -52,10 +52,10 @@ ATA3D.hero=async function(el,{calm=false,skip=false,data}={}){
  /* toate shaderele se compilează o singură dată, în paralel, cât timp modelele încă se despachetează; fiecare material trimite o probă */
  const pm=new T.PMREMGenerator(R),es=envScene();pm._setSize(256);const r0=pm._allocateTargets(),g0=new T.PlaneGeometry(1,1),bl=new T.Mesh(g0,pm._blurMaterial);
  const pr=new T.Group(),pi=new T.Scene(),ps=new T.Scene();scene.environment=pi.environment=r0.texture;pi.add(L1,L2,L3);const s2=sun.clone();ps.add(s2,s2.target,new T.Mesh(g0,new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide})));
- for(const m of['otel','etrier','cauciuc','disc'])pr.add(new T.Mesh(g0,material(m)));for(const m of['otel','vopsea_sus','geam','clar','cauciuc','disc','etrier'])pr.add(new T.Mesh(g0,material(m,{car:true})));for(const m of['otel','etrier','disc'])pi.add(new T.Mesh(g0,material(m,{int:true})));
+ for(const m of['otel','etrier','cauciuc','disc'])pr.add(new T.Mesh(g0,material(m)));for(const m of['otel','vopsea_sus','geam','clar','cauciuc','disc','etrier'])pr.add(new T.Mesh(g0,material(m,{car:true})));for(const m of['otel','etrier','disc'])pi.add(new T.Mesh(g0,material(m,{int:true})));pi.add(new T.Mesh(g0,material('otel',{int:true,u:{v:{value:1},cut:{value:-99}}})));
  pr.add(new T.Sprite(new T.SpriteMaterial({map:softTex('dot'),transparent:true,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false})));
  const early=shaders([()=>{scene.add(pr);R.compile(scene,cam);scene.remove(pr);R.compile(fs,cam);R.compile(bs,cam)},()=>{R.setRenderTarget(rt);R.compile(ps,cam);R.compile(pi,cam);const tm=R.toneMapping;R.toneMapping=T.NoToneMapping;R.setRenderTarget(r0);R.compile(bl,cam);R.compile(es,cam);R.toneMapping=tm;R.setRenderTarget(null)}],()=>matsOf(scene,pr,fs,bs,pi,ps,bl,es));
- const[{roata:DR,masina:DC,interior:DI}]=await Promise.all([data,early]);
+ const[{roata:DR,masina:DC,interior:DI,motor:DM}]=await Promise.all([data,early]);
  const env=pm.fromScene(es,.034,.1,80).texture;scene.environment=env;pm.dispose();r0.dispose();await tick();
 
  /* roata, pe grupe */
@@ -72,27 +72,53 @@ ATA3D.hero=async function(el,{calm=false,skip=false,data}={}){
  const inS=new T.Scene();inS.environment=env;const iw=new T.Group();inS.add(iw);
  {for(const m in DI.parts){const mt=material(m,{int:true});mt.envMapIntensity=m.startsWith('tabla')?.42:.72;iw.add(new T.Mesh(shape(DI.parts[m]),mt))}await tick();
   const g=new T.Group();g.position.set(0,.365,-.812);g.rotation.y=Math.PI;for(const k in geo){const[a,m]=k.split('|');if(['anvelopa','janta','disc','etrier','arc','amortizor','amort_sus','brat','fuzeta'].includes(a)){const q=material(m,{int:true});q.envMapIntensity=.7;g.add(new T.Mesh(geo[k],q))}}iw.add(g)}
+ /* motorul, pe piese: o dată clar, în față, și o dată neclar, în fundal */
+ const Mo=new T.Group(),Mb=new T.Group(),mo={},mb={},UM={},UB={};world.add(Mo);iw.add(Mb);
+ {let c=0;for(const k in DM.parts){const[g,m]=k.split('|');if(!mo[g]){Mo.add(mo[g]=new T.Group());Mb.add(mb[g]=new T.Group());UM[g]={v:{value:0},cut:{value:-99}};UB[g]={v:{value:1},cut:{value:-99}};mo[g].userData.off=new T.Vector3()}
+   const q=shape(DM.parts[k]),a=new T.Mesh(q,material(m,{u:UM[g]})),b=new T.Mesh(q,material(m,{int:true,u:UB[g]}));b.material.envMapIntensity=.72;a.castShadow=a.receiveShadow=true;mo[g].add(a);mb[g].add(b);if(++c%12===0)await tick()}}
+ /* ce se învârte: centrul axului (y,z) și turația */
+ const ZC=.430,GA=[[.052,.028],[.046,.034],[.040,.040],[.034,.046],[.028,.052]],TP=[0,1,2].map(k=>k/3*TAU+Math.PI/2);
+ const RT={arbore1:[ZC+.028,0,1],sincron:[ZC+.028,0,1],arbore2:[ZC-.052,0,-.55],volanta:[ZC,0,.5],disc_a:[ZC,0,.5],placa:[ZC,0,.5],turbo_ti:[.545,.305,7],turbo_ci:[.545,.305,7],comp_a:[ZC,.200,2.2],comp_p:[ZC,.200,2.2],solar:[ZC,0,1.4],port:[ZC,0,1.4*18/66],pachet:[ZC,0,1.4*18/66],vilbrochen:[ZC,0,1.5]};for(let i=0;i<5;i++){RT['ga'+i]=[ZC+.028,0,1];RT['gb'+i]=[ZC-.052,0,-GA[4-i][0]/GA[4-i][1]]}
+ const turn=(g,c,s,th,ph=0)=>{ // rotire în jurul unui ax paralel cu mașina; ph = rotirea pe orbită
+  let y=c,z=s;if(ph){const u=c-ZC;y=ZC+u*Math.cos(ph)-s*Math.sin(ph);z=u*Math.sin(ph)+s*Math.cos(ph)}
+  const C=Math.cos(th),Q=Math.sin(th);g.rotation.x=th;g.position.y+=y-(c*C-s*Q);g.position.z+=z-(c*Q+s*C)};
  L1.position.set(.25,.93,.15);L2.position.set(-.5,.30,.45);L3.position.set(1,2.2,2.6);inS.add(L1,L2,L3);
  /* faruri: halouri */
  const halo=softTex('dot'),HL=[];for(const[x,y,z,s]of[[-.72,.640,.55,.56],[-.56,.655,.74,.40],[-.72,.640,-.55,.44]]){const o=new T.Sprite(new T.SpriteMaterial({map:halo,color:'#dff1ff',transparent:true,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false}));o.position.set(x-.05,y,z);o.scale.setScalar(s*1.5);shell.add(o);HL.push(o)}
 
  /* stările de scroll: poziții [x,y,z] față de butuc și vizibilitate */
  const O={prezoane:[0,0,0,1],janta:[0,0,0,1],anvelopa:[0,0,0,1],etrier:[0,0,0,1],placute:[0,0,0,1],disc:[0,0,0,1],butuc:[0,0,0,1],rulment:[0,0,0,1],fuzeta:[0,0,0,1],planetara:[0,0,0,1],amortizor:[0,0,0,1],amort_sus:[0,0,0,1],arc:[0,0,0,1],brat:[0,0,0,1],bieleta:[0,0,0,1],furtun:[0,0,0,1]};
- const susp=(z,v)=>Object.fromEntries(['fuzeta','planetara','amortizor','amort_sus','arc','brat','bieleta','furtun'].map(k=>[k,[0,0,z,v]]));
+ const ART={...O,prezoane:[0,0,1.3,0],janta:[0,0,1.0,0],anvelopa:[0,0,.62,0],etrier:[-.5,0,.4,0],placute:[-.4,0,.4,0],disc:[0,0,.55,0],butuc:[0,0,.20,1],rulment:[0,0,.105,1],furtun:[0,0,0,0],brat:[0,-.085,0,1],bieleta:[.10,-.02,.07,1],planetara:[0,0,-.06,1]};
+ const NW=Object.fromEntries(Object.entries(ART).map(([k,v])=>[k,[v[0],v[1],v[2],0]]));
+ /* motorul: [x,y,z] = piesă clară, 0 = scoasă din cadru, nimic = rămâne neclară, în fundal */
+ const MG=Object.keys(mo),ms=q=>Object.fromEntries(MG.map(g=>{const k=g in q?g:g.replace(/\d+$/,''),v=q[k];return[g,k in q?(v?[...v,1,0]:[0,0,0,0,0]):[0,0,0,0,1]]})),H0=[0,0,0],NE={galerie:0,turbo_t:0,turbo_ti:0,turbo_m:0,turbo_ci:0,turbo_c:0},NA={aer_b:0,aer_c:0,filtru_aer:0},ND={dist_capac:0,came:0,curea_d:0,pinion_v:0,rola:0,pompa_a:0},NF={filtru_ulei:0,filtru_b:0},NC={compresor:0,comp_p:0,comp_a:0,conducta_ac:0,uscator:0},NB={buson:0,bujii:0},NI={injectoare:0,rampa:0},NQ={cutie_c:0,arbore:0,ga:0,gb:0,sincron:0,coroana_p:0,solar:0,sat:0,port:0,pachet:0},NK={curea_a:0,alternator:0};
+ /* ce stă ascuns sub un capac închis nu se mai desenează */
+ const IN=Object.fromEntries(MG.map(g=>[g,/^(piston|vilbrochen)/.test(g)?'chiuloasa':/^(ga\d|gb\d|arbore|sincron|coroana_p|solar|sat\d|port|pachet|disc_a|placa|rulment_p|volanta)/.test(g)?'cutie_c':/^(came|curea_d|pinion_v|rola|pompa_a)/.test(g)?'dist_capac':0]));
+ const EN={bloc:H0,chiuloasa:H0,capac:H0,baie:H0};
  const S=[
-  {az:-37,el:8,s:.60,m:1.04,t:[.01,.055,0],f:1,o:O},
-  {az:-40,el:11,s:.64,m:1.1,t:[.02,.015,-.02],f:0,o:{...O,...susp(-.44,1),prezoane:[0,0,.47,1],janta:[0,0,.30,1],anvelopa:[0,0,.06,1],etrier:[-.05,0,-.20,1],placute:[-.02,0,-.20,1],disc:[0,0,-.22,1],butuc:[0,0,-.32,1],rulment:[0,0,-.37,1]}},
-  {az:-34,el:12,s:.315,m:1.24,t:[-.045,.0,-.02],f:0,o:{...O,...susp(-.40,1),prezoane:[0,0,1.3,0],janta:[0,0,1.0,0],anvelopa:[0,0,.62,0],etrier:[-.17,.0,.045,1],placute:[-.045,0,.035,1],disc:[.02,0,0,1],butuc:[.02,0,-.20,1],rulment:[.02,0,-.27,1],furtun:[-.10,.02,-.12,1]}},
-  {az:-46,el:13,s:.285,m:1.08,t:[0,.0,-.15],f:0,o:{...O,...susp(-.20,1),prezoane:[0,0,1.3,0],janta:[0,0,1.0,0],anvelopa:[0,0,.62,0],etrier:[-.5,0,.4,0],placute:[-.4,0,.4,0],disc:[0,0,.55,0],butuc:[0,0,.10,1],rulment:[0,0,-.03,1],planetara:[0,0,-.30,1],furtun:[0,0,-.2,0]}},
-  {az:-28,el:7,s:.535,t:[.03,.178,-.12],f:0,o:{...O,...susp(0,1),prezoane:[0,0,1.3,0],janta:[0,0,1.0,0],anvelopa:[0,0,.62,0],etrier:[-.5,0,.4,0],placute:[-.4,0,.4,0],disc:[0,0,.55,0],butuc:[0,0,.0,1],rulment:[0,0,0,1],furtun:[0,0,0,0]}},
-  {az:36,el:6,s:2.24,m:1.18,t:[1.5,.25,-.812],f:1,o:O,w:1}];
+  {az:-37,el:8,s:.60,m:1.04,t:[.01,.055,0],f:1,o:O,k:ms({})},
+  {az:-33,el:7,s:.515,m:1.06,t:[.02,.135,-.10],o:ART,k:ms({})},
+  {az:27,el:17,s:.53,m:1.08,t:[-.08,.285,-.50],o:NW,k:ms({...EN,...NC,...NE,...NK,aer_b:H0,filtru_aer:[0,.10,0],aer_c:[0,.215,0],filtru_ulei:[.02,-.02,.17],filtru_b:[.01,0,.05],bujii:[0,.17,0],buson:[0,.13,0]})},
+  {az:52,el:10,s:.42,m:1.05,t:[-.20,.195,-.76],o:NW,k:ms({...EN,...NA,...NC,...NK,...NE,...NI,buson:H0,bujii:H0,dist_capac:[-.06,-.03,.35],curea_d:[-.075,0,0],came:H0,pinion_v:H0,rola:[-.02,0,0],pompa_a:H0})},
+  {az:24,el:19,s:.40,m:1.12,t:[.075,.41,-.77],o:NW,k:ms({bloc:H0,chiuloasa:H0,capac:H0,...NA,...NE,...NC,...NK,buson:H0,bujii:H0,injectoare:[0,.135,0],rampa:[0,.185,.02]})},
+  {az:25,el:9,s:.74,m:.90,t:[.09,.19,-.80],o:NW,k:ms({...NA,...NE,...NC,...NK,...NF,...ND,...NI,bujii:0,buson:[0,.36,0],capac:[0,.36,0],chiuloasa:[0,.215,0],piston:[0,.10,0],bloc:H0,vilbrochen:[0,-.155,0],baie:[0,-.235,0]})},
+  {az:-9,el:9,s:.37,m:1.10,t:[.455,.175,-.40],o:NW,k:ms({...NA,...NC,galerie:H0,turbo_t:[-.175,0,.12],turbo_ti:[-.08,0,.12],turbo_m:[0,0,.12],turbo_ci:[.075,0,.12],turbo_c:[.175,0,.12]})},
+  {az:29,el:12,s:.47,m:1.08,t:[-.33,.135,-.50],o:NW,k:ms({...NA,...NF,compresor:[.13,0,.04],comp_p:[.055,0,.05],comp_a:[-.02,0,.06],conducta_ac:H0,uscator:H0,condensator:H0})},
+  {az:-47,el:12,s:.37,m:1.05,t:[.61,.065,-.80],o:NW,k:ms({...NE,...NQ,...NA,...NC,bloc:H0,volanta:H0,disc_a:[.115,0,0],placa:[.24,0,0],rulment_p:[.37,0,0]})},
+  {az:-23,el:14,s:.385,m:1.2,t:[.90,.055,-.80],o:NW,k:ms({...NE,...NA,...NC,cutie_c:0,rulment_p:0,arbore1:[0,.03,0],ga:[0,.03,0],sincron:[0,.03,0],arbore2:H0,gb:H0,coroana_p:[.07,0,0],solar:[.07,0,0],sat:[.07,0,0],port:[.115,0,0],pachet:[.165,0,0]})},
+  {az:36,el:6,s:2.24,m:1.18,t:[1.5,.25,-.812],f:1,o:O,k:ms({}),w:1}];
  const SUS=new Set(['fuzeta','planetara','amortizor','amort_sus','arc','brat','bieleta','furtun']);let full=false;const names=Object.keys(O),AX=new T.Vector3(-.0585,.980,-.187).normalize(),B0=new T.Vector3(.012,.135,-.085); // axa amortizorului
- /* etichete ancorate de piese */
+ /* etichete ancorate de piese; la motor, în coordonatele mașinii */
  const TAGS=[[],
-  [['Profil, minimum 1,6 mm','anvelopa',[.10,.352,.02]],['Jantă','janta',[-.12,.215,.10]],['Prezoane','prezoane',[0,-.056,.055]],['Arc și amortizor','arc',[-.05,.33,-.14]]],
-  [['Etrier','etrier',[-.19,.06,.02]],['Plăcuțe','placute',[-.150,.075,-.002]],['Disc ventilat','disc',[.10,.145,-.018]],['Conductă de frână','furtun',[-.165,.10,-.15]]],
-  [['Butuc','butuc',[-.02,.074,-.012]],['Rulment cu bile','rulment',[-.01,.054,-.04]],['Fuzetă','fuzeta',[.10,.035,-.055]],['Burduf și planetară','planetara',[0,.030,-.20]]],
-  [['Flanșă','amort_sus',[-.05,.545,-.165]],['Arc','arc',[-.075,.36,-.13]],['Amortizor','amortizor',[-.012,.262,-.085]],['Braț și pivot','brat',[.09,-.175,-.20]]],[]];
+  [['Arc și amortizor','arc',[-.075,.36,-.13]],['Rulment și butuc','butuc',[-.02,.074,-.012]],['Bieletă','bieleta',[.150,.050,-.27]],['Braț și pivot','brat',[.09,-.175,-.20]]],
+  [['Filtru de aer','filtru_aer',[-.27,.725,.32]],['Bujii','bujii',[.255,.79,-.03]],['Filtru de ulei','filtru_ulei',[.01,.375,.262]],['Ulei de motor','buson',[.345,.795,-.08]]],
+  [['Curea de distribuție','curea_d',[-.262,.60,.088]],['Pinioane','came0',[-.272,.700,.055]],['Rolă întinzătoare','rola',[-.273,.56,-.066]],['Capac','dist_capac',[-.284,.62,.03]]],
+  [['Rampă comună','rampa',[.02,.834,.108]],['Injector','injectoare',[.035,.70,.050]],['Conductă de înaltă presiune','rampa',[.255,.866,.080]],['Senzor de presiune','rampa',[-.262,.822,.110]]],
+  [['Chiulasă','chiuloasa',[.40,.645,.15]],['Pistoane','piston0',[-.185,.575,.04]],['Bloc motor','bloc',[.40,.50,.14]],['Arbore cotit','vilbrochen',[-.27,.43,.01]]],
+  [['Turbina','turbo_t',[.40,.60,.385]],['Ax și palete','turbo_ti',[.408,.565,.31]],['Lagăr cu ulei','turbo_m',[.462,.590,.312]],['Compresor','turbo_c',[.525,.60,.40]]],
+  [['Condensator','condensator',[-.668,.56,.30]],['Filtru uscător','uscator',[-.575,.60,.52]],['Compresor de AC','compresor',[-.20,.455,.248]],['Ambreiaj compresor','comp_a',[-.345,.45,.225]]],
+  [['Volantă','volanta',[.445,.55,.05]],['Disc','disc_a',[.460,.515,.05]],['Placă de presiune','placa',[.485,.32,.075]],['Rulment de presiune','rulment_p',[.53,.455,.02]]],
+  [['Cutie manuală','gb2',[.69,.350,.03]],['Sincroane','sincron',[.656,.490,.026]],['Cutie automată','coroana_p',[.90,.49,.03]],['Lamele','pachet',[.975,.375,.03]]],[]];
  let Wd=0,Hd=0,mob=false,lv0=0;
  const size=()=>{Wd=el.clientWidth;Hd=el.clientHeight;if(!Wd||!Hd)return;mob=Wd<=820;const pr=Math.min(devicePixelRatio||1,mob?1.75:2,Math.sqrt(3.4e6/(Wd*Hd)));if(!lv0)R.setPixelRatio(Math.max(1,pr));lv0=innerWidth;R.setSize(Wd,Hd,false);{const q=R.getPixelRatio()*(small?.55:.66);rt.setSize(Math.round(Wd*q),Math.round(Hd*q))}cam.aspect=Wd/Hd;dm.uniforms.px.value=Math.max(1,pr)*Hd/420};
  new ResizeObserver(size).observe(el);size();el.append(R.domElement);
@@ -112,8 +138,15 @@ ATA3D.hero=async function(el,{calm=false,skip=false,data}={}){
   // piesele
   for(const k of names){const A=a.o[k],B=b.o[k],g=gr[k];if(!g)continue;g.position.set(mix(A[0],B[0],t),mix(A[1],B[1],t),mix(A[2],B[2],t));let v=mix(A[3],B[3],t);if(A[3]!==B[3])v=B[3]?cl((t-.28)/.72):1-cl(t/.72);U[k].v.value=v;g.visible=v>.002&&(full||R0>.001||!SUS.has(k))}
   const sp=spin-roll;for(const k of['anvelopa','janta','prezoane','disc','butuc'])gr[k].rotation.z=sp;gr.placute.rotation.z=gr.etrier.rotation.z=0;
+  // motorul
+  {const pm=ease(cl((u-.12)/.88)),th=calm?0:time;for(const g of MG){const A=a.k[g],B=b.k[g],G_=mo[g],F=(x,y,c,d,h)=>x===y?x:y?cl((h-c)/.45):1-cl((h-d)/.45);
+    const v=F(A[3],B[3],.05,B[4]?.42:.06,t),w=F(A[4],B[4],.35,B[3]?.42:.06,t);UM[g].v.value=v;UB[g].v.value=w;const on=v>.002&&p>.02,z=IN[g],bl=w>.002&&!(z&&a.k[z][4]&&b.k[z][4]);G_.visible=full||on;mb[g].visible=full||bl;if(!on&&!bl&&!full)continue;
+    const o=G_.userData.off.set(mix(A[0],B[0],pm),mix(A[1],B[1],pm),mix(A[2],B[2],pm));G_.position.copy(o);
+    const q=RT[g];if(q)turn(G_,q[0],q[1],on?th*q[2]:0);else if(g.startsWith('sat')){const i=+g[3],fc=on?th*1.4*18/66:0,fs=on?th*1.4:0;turn(G_,ZC+.0398*Math.sin(TP[i]),-.0398*Math.cos(TP[i]),fc-(fs-fc)*1.2,fc)}
+    else if(g.startsWith('piston'))G_.position.y+=.034*(Math.cos(+g[6]*TAU/3+(on?th*1.5:0))-1);
+    mb[g].position.copy(G_.position);mb[g].rotation.x=G_.rotation.x}}
   // arcul lucrează când ajungem la amortizor
-  if(p>3.55&&p<4.6){bounce+=dt}else bounce=0;const bq=calm?0:.055*Math.exp(-bounce*1.15)*Math.cos(bounce*7.2)*cl(bounce*4),cq=(p>3.2&&p<4.9)?bq+.012*Math.sin(time*1.7):0;
+  if(p>.55&&p<1.6){bounce+=dt}else bounce=0;const bq=calm?0:.055*Math.exp(-bounce*1.15)*Math.cos(bounce*7.2)*cl(bounce*4),cq=(p>.4&&p<1.7)?bq+.012*Math.sin(time*1.7):0;
   gr.amort_sus.position.addScaledVector(AX,-cq);{const g=gr.arc,k=1-cq/.27;q0.setFromUnitVectors(v3.set(0,1,0),AX);const zp=g.position.clone();g.matrixAutoUpdate=false;v4.copy(B0).addScaledVector(AX,.181);const m=g.matrix.makeTranslation(zp.x,zp.y,zp.z);const Q=new T.Matrix4().makeRotationFromQuaternion(q0),Qi=Q.clone().invert();m.multiply(new T.Matrix4().makeTranslation(v4.x,v4.y,v4.z)).multiply(Q).multiply(new T.Matrix4().makeScale(1,k,1)).multiply(Qi).multiply(new T.Matrix4().makeTranslation(-v4.x,-v4.y,-v4.z));g.matrixWorldNeedsUpdate=true}
   // camera
   const asp=cam.aspect,az0=mob?58:38,el0=mob?5.5:5,az=T.MathUtils.degToRad(mix(az0-I*1.6,L('az'),zm)-px*16*zm-px*5*(1-zm)),e_=T.MathUtils.degToRad(mix(el0,L('el'),zm)+py*9*zm);
@@ -128,7 +161,7 @@ ATA3D.hero=async function(el,{calm=false,skip=false,data}={}){
   dm.uniforms.t.value=time;dm.uniforms.k.value=lit;
   const fa=cl(1.0-R0/3.2),spun=spinners[1];cam.updateProjectionMatrix();
   for(const o of nmat)o.material.userData.nm&&o.material.userData.nm.value.copy(o.normalMatrix);
-  if(ins){L1.position.x=.25+px*.9;L1.position.y=.93-py*.3;L1.intensity=2.2*(1+.04*Math.sin(time*2.3));G.fog.value.y=D+.1;iw.position.copy(shell.position);const sp2=R.shadowMap.autoUpdate;R.shadowMap.autoUpdate=false;R.setRenderTarget(rt);R.setClearColor(0x051d25,W5?cl(1.15-tc*2.4):ease(cl((zm-.6)/.38)));R.clear();R.render(inS,cam);R.setClearColor(0,0);R.shadowMap.autoUpdate=sp2;bu.b.value=mix(.0,(p>.05||zm>.9)?1:zm,zm)*mix(.45,1,cl(p))*(W5?1-tc:1)*Hd*.0085;bu.px.value.set(1/Wd,1/Hd);bu.l.value=mob?0:zm*(W5?1-tc:1)}
+  if(ins){L1.position.x=.25+px*.9;L1.position.y=.93-py*.3;L1.intensity=2.2*(1+.04*Math.sin(time*2.3));G.fog.value.y=D+.1;iw.position.copy(shell.position);const sp2=R.shadowMap.autoUpdate;R.shadowMap.autoUpdate=false;R.setRenderTarget(rt);R.setClearColor(0x051d25,W5?cl(1.15-tc*2.4):ease(cl((zm-.6)/.38)));R.clear();if(p>1.2&&!W5){cam.near=D*(.74+.17*cl(p-8));cam.updateProjectionMatrix()}R.render(inS,cam);if(p>1.2&&!W5){cam.near=Math.max(.05,D*.08);cam.updateProjectionMatrix()}R.setClearColor(0,0);R.shadowMap.autoUpdate=sp2;bu.b.value=mix(.0,(p>.05||zm>.9)?1:zm,zm)*mix(.45,1,cl(p))*(W5?1-tc:1)*Hd*.0085;bu.px.value.set(1/Wd,1/Hd);bu.l.value=mob?0:zm*(W5?1-tc:1)}
   R.setRenderTarget(null);R.clear();spun[0].parent.visible=!ins;
   if(fa>.01){ // imaginea din podea
    G.mir.value=1;G.flip.value=-1;world.scale.y=-1;const si=sun.intensity;sun.intensity=0;R.shadowMap.autoUpdate=false;dust.visible=false;R.render(scene,cam);world.scale.y=1;G.mir.value=0;G.flip.value=1;sun.intensity=si;R.shadowMap.autoUpdate=true;dust.visible=true;world.updateMatrixWorld(true);
@@ -136,7 +169,7 @@ ATA3D.hero=async function(el,{calm=false,skip=false,data}={}){
   if(ins){const cv=bu.l.value;bu.a.value=cl(R0/.05);R.render(bs,cam);R.clearDepth()}
   R.render(scene,cam);
  }
- function tags(step){const l=TAGS[step]||[];return l.map(([n,g,c])=>{v3.set(...c);if(g==='amort_sus'){}gr[g].updateWorldMatrix(true,false);const r=gr[g].rotation.z;if(r)v3.applyAxisAngle(v4.set(0,0,1),-r);v3.applyMatrix4(gr[g].matrixWorld).project(cam);return[n,(v3.x*.5+.5)*Wd,(-v3.y*.5+.5)*Hd,v3.z]})}
+ function tags(step){const l=TAGS[step]||[];return l.map(([n,g,c])=>{v3.set(...c);if(mo[g]){Mo.updateWorldMatrix(true,false);v3.add(mo[g].userData.off).applyMatrix4(Mo.matrixWorld).project(cam);return[n,(v3.x*.5+.5)*Wd,(-v3.y*.5+.5)*Hd,v3.z]}gr[g].updateWorldMatrix(true,false);const r=gr[g].rotation.z;if(r)v3.applyAxisAngle(v4.set(0,0,1),-r);v3.applyMatrix4(gr[g].matrixWorld).project(cam);return[n,(v3.x*.5+.5)*Wd,(-v3.y*.5+.5)*Hd,v3.z]})}
  /* pregătire înainte de intro: shaderele, modelele și texturile ajung pe placa video cât se vede încărcarea, apoi se alege calitatea */
  async function warm(){
   const c=gx,keep=I,WGS=c.SYNC_GPU_COMMANDS_COMPLETE!==undefined;
