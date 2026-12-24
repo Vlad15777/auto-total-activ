@@ -95,12 +95,12 @@ if(!skip){show.classList.add('wait');stage.style.setProperty('--lit',.16);sp.for
 const poster=()=>{glb.innerHTML='<img src="assets/img/afis.webp" alt="">';glb.classList.add('on');stage.style.removeProperty('--lit');finish()};
 const js=u=>new Promise((r,x)=>{const s=document.createElement('script');s.src='assets/'+u;s.onload=r;s.onerror=x;document.head.append(s)});
 (async()=>{
- const t=setTimeout(()=>{late=true;stage.style.removeProperty('--lit');finish()},4200);
+ const t=setTimeout(()=>{late=true;stage.style.removeProperty('--lit');finish()},7000);
  try{
   const c=document.createElement('canvas');if(!(c.getContext('webgl2'))||!window.DecompressionStream)throw'fără WebGL';
   let n=0;const up=()=>load.style.setProperty('--p',++n/7);up();
   await Promise.all([js('three.min.js').then(up),js('roata.js').then(up),js('masina.js').then(up),js('interior.js').then(up)]);await js('scena.js');await js('erou.js');up();
-  const g=await ATA3D.hero(glb,{calm,skip:skip||late});window.ATA_GL=g;clearTimeout(t);if(!done)row(true);g.draw(pos(),0,.0001);load.classList.add('off');load.addEventListener('transitionend',()=>load.remove());stage.style.removeProperty('--lit');glb.classList.add('on');gl=g;if(skip||late)finish();
+  const g=await ATA3D.hero(glb,{calm,skip:skip||late});await g.warm();if(late)g.seek(g.END);window.ATA_GL=g;clearTimeout(t);if(!done)row(true);g.draw(pos(),0,.0001);load.classList.add('off');load.addEventListener('transitionend',()=>load.remove());stage.style.removeProperty('--lit');glb.classList.add('on');gl=g;if(skip||late)finish();
  }catch(e){console.warn(e);clearTimeout(t);load.remove();poster()}
 })();
 /* unde pun etichetele pieselor: abatere față de ancoră, la 720 px înălțime */
@@ -118,15 +118,15 @@ addEventListener('resize',()=>{if(!done)row(true)});
 
 /* ---------- bucla unică ---------- */
 const work=$('#work'),dash=$('#dash'),bord=$('.bord'),acte=$('#acte'),teanc=$('.teanc'),map=$('#map'),hd=$('header'),bar=$('#bar'),book=$('#book'),con=$('#contact'),ac=$$('.ac'),mart=$('.mart'),hum=$('#hum');
-let last=performance.now(),ls=scrollY,vel=0,sr=0,nf=0;
+let hold=0,held=0,sdt=1/60,last=performance.now(),ls=scrollY,vel=0,sr=0,nf=0;
 const frame=now=>{
  const raw=now-last,dt=Math.min(.05,raw/1000);last=now;lenis&&lenis.raf(now);
  const y=scrollY,V=innerHeight;vel+=((y-ls)-vel)*.18;ls=y;
  const vis=y<show.offsetTop+show.offsetHeight;
  if(vis){const p=pos();
   if(gl&&raw<250&&(gl.intro===undefined||gl.intro>=gl.END)){sr+=raw;if(++nf>=50){if(sr/nf>31)gl.lower?.();sr=nf=0}}
-  if(gl){gl.draw(p,vel,dt);if(!done&&gl.intro>2.95)finish();tags(p,dt)}
-  ttl.style.visibility=y<V*1.2?'':'hidden';if(y<V*1.2){ttl.style.transform=`translate3d(0,${(-y*.86).toFixed(1)}px,0)`;ttl.style.opacity=cl(1.5-y/V*1.9);if(!calm&&y<V*.8&&fine)for(const l of L){const r=l.e.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-mx,r.top+r.height/2-my),g=mix(125,112,cl(d/300))-(mx<0?0:cl((d-300)/600)*5);if(Math.abs(g-l.w)>.05){l.w+=(g-l.w)*.09;l.e.style.setProperty('--w',l.w.toFixed(1))}}}
+  if(gl){sdt+=(dt-sdt)*.2;if(hold<4&&held<700&&!done){held+=raw;hold=raw<40?hold+1:0;sdt=1/60;gl.draw(p,vel,0)}else gl.draw(p,vel,done?dt:sdt);if(!done&&gl.intro>2.95)finish();tags(p,dt)}
+  ttl.style.visibility=y<V*1.2?'':'hidden';if(y<V*1.2){ttl.style.transform=`translate3d(0,${(-y*.86).toFixed(1)}px,0)`;ttl.style.opacity=cl(1.5-y/V*1.9);if(!calm&&done&&y<V*.8&&fine)for(const l of L){const r=l.e.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-mx,r.top+r.height/2-my),g=mix(125,112,cl(d/300))-(mx<0?0:cl((d-300)/600)*5);if(Math.abs(g-l.w)>.05){l.w+=(g-l.w)*.09;l.e.style.setProperty('--w',l.w.toFixed(1))}}}
   const k=Math.round(p);rail.forEach(b=>k===+b.dataset.s?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));$('#rail').classList.toggle('on',p>.55&&p<4.6);
   if(p>2.4&&p<3.6&&!calm)hum.style.transform=`scaleY(${(.86+.14*Math.sin(now/90)).toFixed(3)})`}
  const wr=work.getBoundingClientRect();

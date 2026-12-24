@@ -3,7 +3,7 @@ ATA3D.hero=async function(el,{calm=false,skip=false}={}){
  const{T,cl,mix,ease,TAU,unpack,meshPart,lathePart,merge,material,envScene,softTex,glowMat,G,HEX}=ATA3D,tick=()=>new Promise(r=>setTimeout(r));
  const small=Math.min(innerWidth,innerHeight)<700||(navigator.hardwareConcurrency||8)<=4;
  const R=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
- R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.CustomToneMapping;R.toneMappingExposure=1.25;R.autoClear=false;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+ R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.CustomToneMapping;R.toneMappingExposure=1.25;R.autoClear=false;R.debug.checkShaderErrors=false;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
  const[BW,BC,BI]=await Promise.all([unpack(ATA_ROATA),unpack(ATA_MASINA),unpack(ATA_INTERIOR)]);
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(26,1,.25,90),world=new T.Group();scene.add(world);
  const pm=new T.PMREMGenerator(R);const env=pm.fromScene(envScene(),.012,.1,80).texture;scene.environment=env;pm.dispose();await tick();
@@ -67,7 +67,7 @@ ATA3D.hero=async function(el,{calm=false,skip=false}={}){
   {az:-46,el:13,s:.285,m:1.08,t:[0,.0,-.15],f:0,o:{...O,...susp(-.20,1),prezoane:[0,0,1.3,0],janta:[0,0,1.0,0],anvelopa:[0,0,.62,0],etrier:[-.5,0,.4,0],placute:[-.4,0,.4,0],disc:[0,0,.55,0],butuc:[0,0,.10,1],rulment:[0,0,-.03,1],planetara:[0,0,-.30,1],furtun:[0,0,-.2,0]}},
   {az:-28,el:7,s:.535,t:[.03,.178,-.12],f:0,o:{...O,...susp(0,1),prezoane:[0,0,1.3,0],janta:[0,0,1.0,0],anvelopa:[0,0,.62,0],etrier:[-.5,0,.4,0],placute:[-.4,0,.4,0],disc:[0,0,.55,0],butuc:[0,0,.0,1],rulment:[0,0,0,1],furtun:[0,0,0,0]}},
   {az:36,el:6,s:2.45,m:1.18,t:[1.62,.27,-.812],f:1,o:O,w:1}];
- const names=Object.keys(O),AX=new T.Vector3(-.0585,.980,-.187).normalize(),B0=new T.Vector3(.012,.135,-.085); // axa amortizorului
+ const SUS=new Set(['fuzeta','planetara','amortizor','amort_sus','arc','brat','bieleta','furtun']);let full=false;const names=Object.keys(O),AX=new T.Vector3(-.0585,.980,-.187).normalize(),B0=new T.Vector3(.012,.135,-.085); // axa amortizorului
  /* etichete ancorate de piese */
  const TAGS=[[],
   [['Profil, minimum 1,6 mm','anvelopa',[.10,.352,.02]],['Jantă','janta',[-.12,.215,.10]],['Prezoane','prezoane',[0,-.056,.055]],['Arc și amortizor','arc',[-.05,.33,-.14]]],
@@ -83,7 +83,7 @@ ATA3D.hero=async function(el,{calm=false,skip=false}={}){
  function draw(p,vel=0,dt=.016){
   if(!Wd)return;time+=dt;const i=Math.min(S.length-2,Math.floor(p)),u=cl((p-i-(mob?.36:.12))/(mob?.58:.76)),W5=S[i+1].w,t=W5?ease(cl(u/.46)):ease(u),tc=W5?ease(cl((u-.30)/.70)):t,a=S[i],b=S[i+1],L=(k)=>mix(a[k],b[k],tc);
   I=Math.min(END,I+dt*(p>.03?3.2:1));
-  const lit=cl(I/.55),zm=ease(cl((I-1.35)/1.9)),d0=cl(I/1.18),dx=16*(1-d0)**3.2,op=I<1.3?0:.02+5.2*cl((I-1.3)/1.9)**1.7,R0=W5&&u>.42?mix(5.2,0,cl((u-.42)/.50)**.62):op,inn=R0<5.1,ins=R0>.001;
+  const lit=cl(I/.55),zm=ease(cl((I-1.35)/1.9)),d0=cl(I/1.3),dx=9*(1-d0)**2.5,op=I<1.3?0:.02+5.2*cl((I-1.3)/1.9)**1.7,R0=W5&&u>.42?mix(5.2,0,cl((u-.42)/.50)**.62):op,inn=R0<5.1,ins=R0>.001;
   if(!calm){px+=(mx-px)*.05;py+=(my-py)*.05;spin-=vel*.0016+dt*.10*zm}
   // mașina
   car.visible=inn;car.position.x=dx;const st=Math.max(0,I-.98),pit=I<.98?.004*cl(I*3):.017*Math.exp(-st*3.1)*Math.cos(st*9.5);shell.rotation.z=calm?0:pit;shell.position.y=-Math.abs(pit)*.6;
@@ -91,7 +91,7 @@ ATA3D.hero=async function(el,{calm=false,skip=false}={}){
   const hl=cl((1.05-R0)/.3)*(.85+.15*Math.sin(time*2.1));for(const h of HL)h.material.opacity=hl*.55;
   W.position.x=dx;
   // piesele
-  for(const k of names){const A=a.o[k],B=b.o[k],g=gr[k];if(!g)continue;g.position.set(mix(A[0],B[0],t),mix(A[1],B[1],t),mix(A[2],B[2],t));let v=mix(A[3],B[3],t);if(A[3]!==B[3])v=B[3]?cl((t-.28)/.72):1-cl(t/.72);U[k].v.value=v;g.visible=v>.002}
+  for(const k of names){const A=a.o[k],B=b.o[k],g=gr[k];if(!g)continue;g.position.set(mix(A[0],B[0],t),mix(A[1],B[1],t),mix(A[2],B[2],t));let v=mix(A[3],B[3],t);if(A[3]!==B[3])v=B[3]?cl((t-.28)/.72):1-cl(t/.72);U[k].v.value=v;g.visible=v>.002&&(full||R0>.001||!SUS.has(k))}
   const sp=spin-roll;for(const k of['anvelopa','janta','prezoane','disc','butuc'])gr[k].rotation.z=sp;gr.placute.rotation.z=gr.etrier.rotation.z=0;
   // arcul lucrează când ajungem la amortizor
   if(p>3.55&&p<4.6){bounce+=dt}else bounce=0;const bq=calm?0:.055*Math.exp(-bounce*1.15)*Math.cos(bounce*7.2)*cl(bounce*4),cq=(p>3.2&&p<4.9)?bq+.012*Math.sin(time*1.7):0;
@@ -118,6 +118,18 @@ ATA3D.hero=async function(el,{calm=false,skip=false}={}){
   R.render(scene,cam);
  }
  function tags(step){const l=TAGS[step]||[];return l.map(([n,g,c])=>{v3.set(...c);if(g==='amort_sus'){}gr[g].updateWorldMatrix(true,false);const r=gr[g].rotation.z;if(r)v3.applyAxisAngle(v4.set(0,0,1),-r);v3.applyMatrix4(gr[g].matrixWorld).project(cam);return[n,(v3.x*.5+.5)*Wd,(-v3.y*.5+.5)*Hd,v3.z]})}
+ /* pregătire înainte de intro: shaderele, modelele și texturile ajung pe placa video cât se vede încărcarea, apoi se alege calitatea */
+ async function warm(){
+  const c=R.getContext(),keep=I,all=[],px1=new Uint8Array(4),flush=()=>c.readPixels(0,0,1,1,c.RGBA,c.UNSIGNED_BYTE,px1);
+  const seen=async()=>{const x=c.getExtension('KHR_parallel_shader_compile');if(!x)return;const e=performance.now()+6000;while(performance.now()<e&&R.info.programs.some(q=>q.program&&!c.getProgramParameter(q.program,0x91B1)))await new Promise(r=>setTimeout(r,16))};
+  const pass=async()=>{R.setRenderTarget(null);R.compile(scene,cam);await tick();R.compile(fs,cam);R.compile(bs,cam);R.setRenderTarget(rt);R.compile(inS,cam);R.setRenderTarget(null);await seen();
+   full=true;for(const s of[scene,inS])s.traverse(o=>{if(o.frustumCulled&&(o.isMesh||o.isSprite)){all.push(o);o.frustumCulled=false}});
+   for(const t of[1.15,1.6,END]){I=t;draw(0,0,0);flush();await tick()}
+   full=false;for(const o of all)o.frustumCulled=true;all.length=0};
+  await pass();
+  if(!calm&&!skip)for(let k=0;k<2;k++){const m=[];for(const t of[1,1,1,1.7,1.7,1.7]){I=t;const a=performance.now();draw(0,0,0);flush();m.push(performance.now()-a);await tick()}m.sort((a,b)=>a-b);if(m[3]<(k?24:13))break;lower();if(lvl===2)await pass();else{I=1;draw(0,0,0);flush()}}
+  I=keep;draw(0,0,0);flush();
+ }
  let lvl=0;const lower=()=>{if(++lvl===1)R.setPixelRatio(Math.max(.75,R.getPixelRatio()*.72));else if(lvl===2){R.shadowMap.enabled=false;sun.castShadow=false;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true});R.setPixelRatio(Math.max(.6,R.getPixelRatio()*.8))}size()};
- return{draw,tags,TAGS,lower,seek:t=>{I=t},get intro(){return I},END,R,scene,cam,gr,info:()=>R.info.render};
+ return{draw,warm,tags,TAGS,lower,seek:t=>{I=t},get intro(){return I},END,R,scene,cam,gr,info:()=>R.info.render};
 };
