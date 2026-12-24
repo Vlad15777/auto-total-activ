@@ -37,6 +37,6 @@ Site-ul este static, fără instalare sau build. Ca să îl vezi local, porneșt
 - **Telefonul** apare în ambele pagini și în `assets/index.js`: caută `0740 231 693` și `+40740231693`.
 - **Programul** este la începutul fișierului `assets/index.js` și în subsolul paginilor.
 
-Versiunea dinainte, cu fundal bordo, este păstrată la eticheta `v1-bordo`.
+Versiunea dinainte, cu fundal bordo, este păstrată în ramura `versiunea-bordo`.
 
 Făcut cu [Three.js](https://threejs.org), [Lenis](https://github.com/darkroomengineering/lenis) și fontul [Mona Sans](https://github.com/github/mona-sans). Modelele 3D sunt originale, create în Blender.
