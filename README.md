@@ -8,8 +8,8 @@ Site de prezentare pentru service-ul auto **Auto Total Activ**, Strada Durău 12
 
 ## Ce are
 
-- **Deschidere 3D:** mașina intră în hală, trece prin fața numelui și se dizolvă în hexagoane până rămâne roata
-- **Roata pe piese:** la scroll se desface în anvelopă, frână, rulment și amortizor, cu etichete și câte o fișă tehnică
+- **Deschidere 3D:** o berlină sport intră în hală, aripa se deschide în hexagoane și camera intră în compartimentul motor
+- **Roata pe piese:** la scroll se desface, în interiorul mașinii, în anvelopă, frână, rulment și amortizor, apoi caroseria se închide la loc
 - **Raze X:** o lupă arată ce e sub caroserie și luminează în cupru piesele fiecărei lucrări
 - **Martorii din bord:** ce înseamnă fiecare și ce faci imediat, cu trimitere directă în programare
 - **Drepturile clientului:** comanda, devizul, factura, garanția și piesele vechi
@@ -27,7 +27,7 @@ Merge pe telefon, tabletă și calculator. Respectă setarea „Reduce mișcarea
 | `assets/style.css` | Culori, fonturi, butoane, antet, subsol (comune) |
 | `assets/index.*`, `assets/despre.*` | Stilul și logica fiecărei pagini |
 | `assets/erou.js`, `assets/cheia.js`, `assets/scena.js` | Scenele 3D |
-| `assets/masina.js`, `assets/roata.js`, `assets/cheie.js` | Modelele 3D, comprimate |
+| `assets/masina.js`, `assets/interior.js`, `assets/roata.js`, `assets/cheie.js` | Modelele 3D, comprimate |
 | `assets/img`, `assets/fonts` | Imagini și fontul Mona Sans |
 
 ## Cum îl modifici
@@ -37,6 +37,6 @@ Site-ul este static, fără instalare sau build. Ca să îl vezi local, porneșt
 - **Telefonul** apare în ambele pagini și în `assets/index.js`: caută `0740 231 693` și `+40740231693`.
 - **Programul** este la începutul fișierului `assets/index.js` și în subsolul paginilor.
 
-Versiunea dinainte, cu fundal bordo, este păstrată în ramura `versiunea-bordo`.
+Versiunile dinainte sunt păstrate în ramurile `versiunea-limuzina` și `versiunea-bordo`.
 
 Făcut cu [Three.js](https://threejs.org), [Lenis](https://github.com/darkroomengineering/lenis) și fontul [Mona Sans](https://github.com/github/mona-sans). Modelele 3D sunt originale, create în Blender.
